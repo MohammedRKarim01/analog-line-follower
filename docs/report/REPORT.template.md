@@ -216,16 +216,15 @@ Every hand-calculated quantity was compared with simulation. {{ D.n_calc_rows - 
 
 D8 isolates the motor rail VM from VBAT, and C6/C7 sit *across* the motors, so no capacitor ties VM to ground. When the 555 turns both TIP31Cs off together, the motor loops are referenced only through D8 and junction capacitance. VM then rides above the battery until the next on-phase.
 
-| Case | Peak VM after start-up | Peak VM over the whole run | Wheel speed at 300 ms |
-|---|---|---|---|
-| as built | {{ f(E.as_built.vm_max_run, 2) }} V | {{ f(E.as_built.vm_max, 2) }} V | {{ f(E.as_built.spd_l_300, 2) }} V |
-| + 100 nF VM→GND | {{ f(E.c100n.vm_max_run, 2) }} V | {{ f(E.c100n.vm_max, 2) }} V | {{ f(E.c100n.spd_l_300, 2) }} V |
-| + 10 µF VM→GND | {{ f(E.c10u.vm_max_run, 2) }} V | {{ f(E.c10u.vm_max, 2) }} V | {{ f(E.c10u.spd_l_300, 2) }} V |
-| + 10 µF ∥ 100 nF | {{ f(E.c10u_100n.vm_max_run, 2) }} V | {{ f(E.c10u_100n.vm_max, 2) }} V | {{ f(E.c10u_100n.spd_l_300, 2) }} V |
+| Case | Peak VM | Peak VM above VBAT (running) | Peak TIP31C collector | Wheel speed at 300 ms |
+|---|---|---|---|---|
+{% for key, name in [("as_built", "as built"), ("c100n", "+ 100 nF VM→GND"), ("c10u", "+ 10 µF VM→GND"), ("c10u_100n", "+ 10 µF ∥ 100 nF")] -%}
+| {{ name }} | {{ f(E[key].vm_max, 2) }} V | {{ f(E[key].vm_over_vbat_late, 2) }} V | {{ f(E[key].col_max, 2) }} V | {{ f(E[key].spd_l_300, 2) }} V |
+{% endfor %}
 
-The effect is modest: VM stays far below anything that could harm the parts, and the robot works as built. A bypass capacitor (10 µF electrolytic plus 100 nF, from left-board row 16/17 to the blue rail) is still good practice, and it is the first change planned for Rev D.
+The effect is modest. VM rises about {{ f(E.as_built.vm_over_vbat_late, 1) }} V above the battery, far below anything that could harm the parts, and the robot works as built. A 100 nF capacitor alone halves that rise. 10 µF pins VM below VBAT and leaves the wheel speed unchanged. A bypass capacitor (10 µF electrolytic plus 100 nF, from left-board row 16/17 to the blue rail) is therefore the first change planned for Rev D.
 
-**A lesson in verification.** The first run of this study used a looser solver tolerance (`reltol = 1e-3`) and showed VM spiking to {{ f(E.as_built_loose.vm_max, 0) }} V. The independent review re-ran it with tighter tolerances and showed the spike was a numerical artifact: it moved with the timestep and vanished at `reltol = 1e-4`. All decks now run at the tighter setting.
+**A lesson in verification.** The first run of this study used ngspice's looser `reltol = 1e-3` and showed VM spiking to 92 V. That was presented as a real finding until the independent review re-ran it and showed it was a numerical artifact: the spike moved with the timestep and vanished at `reltol = 1e-4`. At the loose setting the current deck still produces a false {{ f(E.as_built_loose.vm_max, 0) }} V start-up spike, against {{ f(E.as_built.vm_max, 1) }} V at the tight setting. All decks now run at the tighter setting.
 
 # Schematic
 

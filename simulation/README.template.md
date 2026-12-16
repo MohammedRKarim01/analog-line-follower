@@ -37,10 +37,10 @@ Every deck in `decks/` is self-contained and can also be run by hand: `ngspice d
 | TIP31C base current / VCE(sat) | {{ f(R.op_fresh_q5_ib*1000, 1) }} mA / {{ f(R.op_fresh_tip31_vce*1000, 0) }} mV |
 | Line crossing, comparator transitions (left / right) | fresh {{ R.line_fresh_left_transitions }} / {{ R.line_fresh_right_transitions }}, weak {{ R.line_weak_left_transitions }} / {{ R.line_weak_right_transitions }} (expected 2 / 0) |
 | Lowest VL during the run (fresh / weak) | {{ f(R.line_fresh_vl_min) }} / {{ f(R.line_weak_vl_min) }} V (LM358 minimum 3 V) |
-| First failure in the battery sweep | EMF {{ f(R.fail_emf) }} V (TIP31C leaves saturation) |
-| Monte Carlo ({{ R.mc_runs }} runs): rising trip / falling trip / worst TIP31C base current | {{ f(R.mc_rise_min) }}–{{ f(R.mc_rise_max) }} V / {{ f(R.mc_fall_min) }}–{{ f(R.mc_fall_max) }} V / {{ f(R.mc_q5_ib_min*1000, 1) }} mA |
+| Battery sweep | all checks pass to EMF {{ f(R.last_pass_emf) }} V ({{ f(D.last_pass_vbat_loaded) }} V loaded); first failure at EMF {{ f(R.fail_emf) }} V: {{ D.fail_reason_text }} |
+| Monte Carlo ({{ R.mc_runs }} runs, reduced single-channel deck, ideal rails): rising / falling trip, worst TIP31C base current, worst start-up VCE | {{ f(R.mc_rise_min) }}–{{ f(R.mc_rise_max) }} V / {{ f(R.mc_fall_min) }}–{{ f(R.mc_fall_max) }} V / {{ f(R.mc_q5_ib_min*1000, 1) }} mA (nominal {{ f(R.mc_q5_ib_nominal*1000, 1) }}) / {{ f(R.mc_vce_stall_max, 2) }} V |
 
-Hand calculations agree with simulation within a few percent; see [calc vs sim](../docs/design/calc_vs_sim.md).
+{{ D.n_calc_rows - D.n_calc_gaps }} of {{ D.n_calc_rows }} hand-calculated quantities agree with simulation within 10 %; the rest are explained in [calc vs sim](../docs/design/calc_vs_sim.md).
 
 ## What is measured and what is assumed
 
@@ -54,6 +54,8 @@ Hand calculations agree with simulation within a few percent; see [calc vs sim](
 | Motor model (7 Ω, 2 mH, 80 ms) | – | estimate |
 | Transistors, diodes | generic SPICE models | datasheet-typical |
 
-**On the 5.3 V reading.** A pack resistance of {{ f(R.cal_rbat, 1) }} Ω is needed to reproduce 5.3 V during steady running. That is far above what fresh alkaline cells plus a holder and switch would have (around 1 Ω). The reading was most likely taken during start-up, when both motors draw about {{ f(R.motor_start_peak_i, 1) }} A. The fresh-cell model therefore keeps 1 Ω, and the calibrated case is reported separately.
+**On the 5.3 V reading.** With a 1 Ω pack the model predicts {{ f(R.op_fresh_vbat, 2) }} V while running; reproducing the reported 5.3 V needs {{ f(R.cal_rbat, 1) }} Ω. Both are kept as bounding cases (`op_fresh_*` and `op_cal_*`). The motor model (7 Ω winding, 80 ms) is an estimate and may under-predict the real TT-motor current, which would explain the gap without an unusually resistive pack. Measuring VBAT, VL and motor current together (todo T04) resolves it.
+
+**Simulation-only parts.** Besides the battery resistance and the surface sources, every full-robot deck adds `RLK_L_SIM` / `RLK_R_SIM` (100 kΩ, TIP31C collector to ground). When both switches are off, the motor loop is otherwise held only by junction capacitance; these resistors give the solver a DC path. Solver options: `method=gear reltol=1e-4`. A looser `reltol=1e-3` produced false start-up voltage spikes on the motor rail (see [`eco_vm_cap.py`](scripts/eco_vm_cap.py) and the audit).
 
 The behavioural LM358 does not model the input common-mode limit. Over white, the + input sits at about {{ f(C.lm358_vin_white, 1) }} V, above the {{ f(C.lm358_cm_max, 1) }} V limit. TI specifies that the output phase stays correct while the other input (VREF) is in range, which it always is here.

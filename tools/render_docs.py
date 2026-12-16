@@ -131,7 +131,8 @@ def build_pdf():
            "-V", "geometry:margin=2cm", "-V", "mainfont=DejaVu Serif", "-V", "sansfont=DejaVu Sans",
            "-V", "monofont=DejaVu Sans Mono", "-V", "fontsize=10pt", "-V", "colorlinks=true",
            "-V", "linkcolor=blue", "-V", "urlcolor=blue", "--toc", "--toc-depth=2",
-           "-H", rel("tools", "report_header.tex"), "--number-sections"]
+           "-H", rel("tools", "report_header.tex"), "--number-sections",
+           "--lua-filter", rel("tools", "pdf_links.lua")]
     subprocess.run(cmd, check=True, cwd=rel("docs", "report"))
     print("pdf:", os.path.relpath(out, ROOT))
 
