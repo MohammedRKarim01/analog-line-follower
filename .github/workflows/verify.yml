@@ -1,0 +1,42 @@
+name: verify
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install ngspice and KiCad CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ngspice kicad kicad-symbols
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+      - name: Canonical design
+        run: python design/circuit.py
+      - name: Hand calculations
+        run: python analysis/calculations.py
+      - name: Simulations (ngspice)
+        run: python simulation/scripts/run_all.py
+      - name: BOM
+        run: python tools/make_bom.py
+      - name: Render docs from results
+        run: python tools/render_docs.py
+      - name: Verify everything
+        run: python verification/verify_all.py
+      - name: Upload verification report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verification
+          path: |
+            verification/VERIFICATION.md
+            simulation/results/
