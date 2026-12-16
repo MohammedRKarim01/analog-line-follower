@@ -44,7 +44,7 @@ These exist only to make the circuit simulate. They are labelled "SIMULATION ONL
 | Part | Represents |
 |---|---|
 | `Vemf` + `Rbat` (1 Ω) | BT1: the 4×AA pack's EMF and internal resistance |
-| a wire in place of SW1 | the switch, closed |
+| `SW1` as a 0 V source | the switch, closed; click it to plot total battery current |
 | `Vsurf_L`, `Vsurf_R` | the floor under each sensor. The voltage is the surface reflectance (CTR): 0.02 = white, 0.001 = tape |
 | `RV1a/RV1b`, `RV2a/RV2b` | each potentiometer as two resistors meeting at the wiper |
 
