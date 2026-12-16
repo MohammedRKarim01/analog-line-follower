@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "LineFollower")(type "KiCad")(uri "${KIPRJMOD}/LineFollower.kicad_sym")(options "")(descr "Project symbols: TCRT5000, TIP31C, VBAT/VL/VM rails"))
+)

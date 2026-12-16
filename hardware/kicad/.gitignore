@@ -1,0 +1,8 @@
+__pycache__/
+*.bak
+*-bak
+_autosave-*
+fp-info-cache
+*.kicad_prl
+.history/
+.svg_export/
