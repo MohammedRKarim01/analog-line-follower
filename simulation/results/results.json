@@ -1,0 +1,1152 @@
+{
+ "cal_rbat": {
+  "desc": "Pack resistance that makes the running VBAT = 5.3 V at the nominal PWM (fit)",
+  "unit": "ohm",
+  "value": 4.85607
+ },
+ "cal_vbat_100pct_rbat1": {
+  "desc": "Running VBAT with 1 ohm at 100 % duty (pre-555 build)",
+  "unit": "V",
+  "value": 6.0828
+ },
+ "cal_vbat_check": {
+  "desc": "Running VBAT with the calibrated Rbat (check)",
+  "unit": "V",
+  "value": 5.30008
+ },
+ "cal_vbat_nominal_rbat": {
+  "desc": "Running VBAT with the nominal 1 ohm pack (nominal PWM)",
+  "unit": "V",
+  "value": 6.15897
+ },
+ "cal_vbat_startup_min_100pct": {
+  "desc": "VBAT minimum during start-up with 1 ohm at 100 % duty",
+  "unit": "V",
+  "value": 5.21356
+ },
+ "cal_vbat_startup_min_rbat1": {
+  "desc": "VBAT minimum during motor start-up with 1 ohm (nominal PWM)",
+  "unit": "V",
+  "value": 5.23001
+ },
+ "change_cells_v": {
+  "desc": "Recommended: replace cells when VBAT measured with both motors running falls below this (last point with VCE(on) <= 0.15 V, rounded up; hard failure ~4.2 V)",
+  "unit": "V",
+  "value": 4.4
+ },
+ "ctr_margin_tape_fresh": {
+  "desc": "CTR_tape_max / estimated tape CTR (0.001) [fresh]",
+  "unit": "x",
+  "value": 3.20587
+ },
+ "ctr_margin_tape_weak": {
+  "desc": "CTR_tape_max / estimated tape CTR (0.001) [weak]",
+  "unit": "x",
+  "value": 4.47488
+ },
+ "ctr_margin_white_fresh": {
+  "desc": "Estimated white CTR (0.02) / CTR_white_min [fresh]",
+  "unit": "x",
+  "value": 4.56417
+ },
+ "ctr_margin_white_weak": {
+  "desc": "Estimated white CTR (0.02) / CTR_white_min [weak]",
+  "unit": "x",
+  "value": 4.21784
+ },
+ "ctr_sweep_events_fresh": {
+  "desc": "Comparator transitions in the CTR sweep (2 = clean, no chatter) [fresh]",
+  "unit": "",
+  "value": 2
+ },
+ "ctr_sweep_events_weak": {
+  "desc": "Comparator transitions in the CTR sweep (2 = clean, no chatter) [weak]",
+  "unit": "",
+  "value": 2
+ },
+ "ctr_tape_max": {
+  "desc": "Max. surface CTR that still turns the comparator to 'tape' (full robot, fresh)",
+  "unit": "A/A",
+  "value": 0.00320587
+ },
+ "ctr_tape_max_weak": {
+  "desc": "As ctr_tape_max, weak cells",
+  "unit": "A/A",
+  "value": 0.00447488
+ },
+ "ctr_white_min": {
+  "desc": "Min. surface CTR that turns the comparator to 'white' (full robot, fresh, PWM ripple included)",
+  "unit": "A/A",
+  "value": 0.00438196
+ },
+ "ctr_white_min_weak": {
+  "desc": "As ctr_white_min, weak cells",
+  "unit": "A/A",
+  "value": 0.00474176
+ },
+ "fail_emf": {
+  "desc": "Highest battery EMF in the sweep (6.44 -> 4.0 V, Rbat 1 -> 3 ohm) at which a failure criterion trips",
+  "unit": "V",
+  "value": 4.40667
+ },
+ "fail_reason": {
+  "desc": "see battery_sweep.csv status column: TIP31C out of saturation (VCE 1.19 V)",
+  "unit": "",
+  "value": 0
+ },
+ "flyback_d5_peak_i": {
+  "desc": "Peak flyback-diode current",
+  "unit": "A",
+  "value": 0.216151
+ },
+ "flyback_over_vm": {
+  "desc": "Peak collector voltage above VM at turn-off (= D5 forward drop)",
+  "unit": "V",
+  "value": 0.813309
+ },
+ "flyback_peak_v": {
+  "desc": "Peak TIP31C collector voltage at PWM turn-off (D5 clamp)",
+  "unit": "V",
+  "value": 6.40775
+ },
+ "hard_limit_vbat_loaded": {
+  "desc": "Loaded VBAT (rounded up) at the last point that still passes the hard criteria",
+  "unit": "V",
+  "value": 4.2
+ },
+ "hyst_fall": {
+  "desc": "Falling trip (white\u2192tape), unloaded sensor voltage I_ph*R_E",
+  "unit": "V",
+  "value": 1.18646
+ },
+ "hyst_fall_ctr": {
+  "desc": "Surface CTR at the falling trip (ideal-rail deck)",
+  "unit": "A/A",
+  "value": 0.00309996
+ },
+ "hyst_fall_node": {
+  "desc": "Falling trip as seen on the sensor node",
+  "unit": "V",
+  "value": 1.39526
+ },
+ "hyst_rise": {
+  "desc": "Rising trip (tape\u2192white), unloaded sensor voltage I_ph*R_E (fresh rails)",
+  "unit": "V",
+  "value": 1.70963
+ },
+ "hyst_rise_ctr": {
+  "desc": "Surface CTR at the rising trip (ideal-rail deck)",
+  "unit": "A/A",
+  "value": 0.00446689
+ },
+ "hyst_rise_node": {
+  "desc": "Rising trip as seen on the sensor node (row 15/25)",
+  "unit": "V",
+  "value": 1.56965
+ },
+ "hyst_vref": {
+  "desc": "VREF in the hysteresis deck",
+  "unit": "V",
+  "value": 1.49966
+ },
+ "hyst_width": {
+  "desc": "Hysteresis width (unloaded sensor voltage)",
+  "unit": "V",
+  "value": 0.523171
+ },
+ "last_healthy_emf": {
+  "desc": "Lowest EMF where the TIP31C is still deep in saturation (VCE <= 0.15 V)",
+  "unit": "V",
+  "value": 4.81333
+ },
+ "last_healthy_vbat_loaded": {
+  "desc": "Loaded VBAT at that point",
+  "unit": "V",
+  "value": 4.3691
+ },
+ "last_pass_emf": {
+  "desc": "Lowest EMF in the sweep that still passes every criterion",
+  "unit": "V",
+  "value": 4.61
+ },
+ "last_pass_vbat_loaded": {
+  "desc": "Loaded (running) VBAT at the last passing point",
+  "unit": "V",
+  "value": 4.16625
+ },
+ "line_fresh_left_motor_i": {
+  "desc": "Left motor average current before the crossing [fresh]",
+  "unit": "A",
+  "value": 0.148515
+ },
+ "line_fresh_left_off_ms": {
+  "desc": "Left comparator falls (motor off); tape edge starts at 300 ms",
+  "unit": "ms",
+  "value": 304.498
+ },
+ "line_fresh_left_on_ms": {
+  "desc": "Left comparator rises (motor on); tape edge ends from 400 ms",
+  "unit": "ms",
+  "value": 400.883
+ },
+ "line_fresh_left_speed": {
+  "desc": "Left motor speed (back-EMF) before the crossing [fresh]",
+  "unit": "V",
+  "value": 3.14193
+ },
+ "line_fresh_left_speed_after_tape": {
+  "desc": "Left speed at 400 ms after coasting [fresh]",
+  "unit": "V",
+  "value": 2.76953
+ },
+ "line_fresh_left_transitions": {
+  "desc": "Left comparator transitions after 50 ms (expect 2)",
+  "unit": "",
+  "value": 2
+ },
+ "line_fresh_pass": {
+  "desc": "1 = correct steering response [fresh]",
+  "unit": "",
+  "value": 1
+ },
+ "line_fresh_restart_peak_i": {
+  "desc": "Left motor current peak when it restarts after the tape [fresh]",
+  "unit": "A",
+  "value": 0.307794
+ },
+ "line_fresh_right_motor_i": {
+  "desc": "Right motor average current before the crossing [fresh]",
+  "unit": "A",
+  "value": 0.148515
+ },
+ "line_fresh_right_transitions": {
+  "desc": "Right comparator transitions after 50 ms (expect 0)",
+  "unit": "",
+  "value": 0
+ },
+ "line_fresh_sens_tape": {
+  "desc": "Sensor node over tape, average [fresh]",
+  "unit": "V",
+  "value": 0.361501
+ },
+ "line_fresh_sens_tape_ripple": {
+  "desc": "Sensor ripple over tape p-p [fresh]",
+  "unit": "V",
+  "value": 0.0209827
+ },
+ "line_fresh_sens_white_ripple": {
+  "desc": "Sensor ripple over white p-p [fresh]",
+  "unit": "V",
+  "value": 0.558413
+ },
+ "line_fresh_vbat_min": {
+  "desc": "VBAT minimum after 50 ms [fresh]",
+  "unit": "V",
+  "value": 5.47718
+ },
+ "line_fresh_vl_min": {
+  "desc": "VL minimum after 50 ms [fresh]",
+  "unit": "V",
+  "value": 4.75599
+ },
+ "line_fresh_vl_ripple": {
+  "desc": "VL ripple p-p from the PWM [fresh]",
+  "unit": "V",
+  "value": 0.554433
+ },
+ "line_fresh_vref_ripple": {
+  "desc": "VREF ripple p-p from the PWM [fresh]",
+  "unit": "V",
+  "value": 0.0989107
+ },
+ "line_weak_left_motor_i": {
+  "desc": "Left motor average current before the crossing [weak]",
+  "unit": "A",
+  "value": 0.0995574
+ },
+ "line_weak_left_off_ms": {
+  "desc": "Left comparator falls (motor off); tape edge starts at 300 ms",
+  "unit": "ms",
+  "value": 304.148
+ },
+ "line_weak_left_on_ms": {
+  "desc": "Left comparator rises (motor on); tape edge ends from 400 ms",
+  "unit": "ms",
+  "value": 401.15
+ },
+ "line_weak_left_speed": {
+  "desc": "Left motor speed (back-EMF) before the crossing [weak]",
+  "unit": "V",
+  "value": 1.60142
+ },
+ "line_weak_left_speed_after_tape": {
+  "desc": "Left speed at 400 ms after coasting [weak]",
+  "unit": "V",
+  "value": 1.49613
+ },
+ "line_weak_left_transitions": {
+  "desc": "Left comparator transitions after 50 ms (expect 2)",
+  "unit": "",
+  "value": 2
+ },
+ "line_weak_pass": {
+  "desc": "1 = correct steering response [weak]",
+  "unit": "",
+  "value": 1
+ },
+ "line_weak_restart_peak_i": {
+  "desc": "Left motor current peak when it restarts after the tape [weak]",
+  "unit": "A",
+  "value": 0.222781
+ },
+ "line_weak_right_motor_i": {
+  "desc": "Right motor average current before the crossing [weak]",
+  "unit": "A",
+  "value": 0.0995574
+ },
+ "line_weak_right_transitions": {
+  "desc": "Right comparator transitions after 50 ms (expect 0)",
+  "unit": "",
+  "value": 0
+ },
+ "line_weak_sens_tape": {
+  "desc": "Sensor node over tape, average [weak]",
+  "unit": "V",
+  "value": 0.217642
+ },
+ "line_weak_sens_tape_ripple": {
+  "desc": "Sensor ripple over tape p-p [weak]",
+  "unit": "V",
+  "value": 0.0374453
+ },
+ "line_weak_sens_white_ripple": {
+  "desc": "Sensor ripple over white p-p [weak]",
+  "unit": "V",
+  "value": 0.658947
+ },
+ "line_weak_vbat_min": {
+  "desc": "VBAT minimum after 50 ms [weak]",
+  "unit": "V",
+  "value": 3.36341
+ },
+ "line_weak_vl_min": {
+  "desc": "VL minimum after 50 ms [weak]",
+  "unit": "V",
+  "value": 3.33644
+ },
+ "line_weak_vl_ripple": {
+  "desc": "VL ripple p-p from the PWM [weak]",
+  "unit": "V",
+  "value": 0.646689
+ },
+ "line_weak_vref_ripple": {
+  "desc": "VREF ripple p-p from the PWM [weak]",
+  "unit": "V",
+  "value": 0.100491
+ },
+ "mc_chatter_runs": {
+  "desc": "MC runs with anything but 2 clean transitions",
+  "unit": "",
+  "value": 0
+ },
+ "mc_ctr_tape_max_worst": {
+  "desc": "MC worst (lowest) CTR that still reads tape",
+  "unit": "A/A",
+  "value": 0.00279688
+ },
+ "mc_ctr_white_min_worst": {
+  "desc": "MC worst (highest) CTR needed to read white",
+  "unit": "A/A",
+  "value": 0.00480989
+ },
+ "mc_fall_max": {
+  "desc": "MC falling trip, maximum",
+  "unit": "V",
+  "value": 1.33208
+ },
+ "mc_fall_mean": {
+  "desc": "MC falling trip, mean",
+  "unit": "V",
+  "value": 1.19009
+ },
+ "mc_fall_min": {
+  "desc": "MC falling trip, minimum",
+  "unit": "V",
+  "value": 1.07112
+ },
+ "mc_fall_std": {
+  "desc": "MC falling trip, standard deviation",
+  "unit": "V",
+  "value": 0.0484259
+ },
+ "mc_q5_ib_min": {
+  "desc": "MC TIP31C base current while running, minimum",
+  "unit": "A",
+  "value": 0.0308593
+ },
+ "mc_q5_ib_nominal": {
+  "desc": "MC TIP31C base current while running, nominal run",
+  "unit": "A",
+  "value": 0.0359982
+ },
+ "mc_rise_max": {
+  "desc": "MC rising trip, maximum",
+  "unit": "V",
+  "value": 1.83943
+ },
+ "mc_rise_mean": {
+  "desc": "MC rising trip, mean",
+  "unit": "V",
+  "value": 1.71482
+ },
+ "mc_rise_min": {
+  "desc": "MC rising trip, minimum (unloaded sensor V, nominal 20 k scale)",
+  "unit": "V",
+  "value": 1.59863
+ },
+ "mc_rise_std": {
+  "desc": "MC rising trip, standard deviation",
+  "unit": "V",
+  "value": 0.0503754
+ },
+ "mc_runs": {
+  "desc": "Monte Carlo runs (run 0 = nominal)",
+  "unit": "",
+  "value": 200
+ },
+ "mc_vce_run_max": {
+  "desc": "MC worst TIP31C VCE while running",
+  "unit": "V",
+  "value": 0.0738926
+ },
+ "mc_vce_stall_max": {
+  "desc": "MC worst TIP31C VCE at start-up (stall) current",
+  "unit": "V",
+  "value": 0.992774
+ },
+ "mc_width_max": {
+  "desc": "MC hysteresis width, maximum",
+  "unit": "V",
+  "value": 0.560786
+ },
+ "mc_width_min": {
+  "desc": "MC hysteresis width, minimum",
+  "unit": "V",
+  "value": 0.496012
+ },
+ "motor_i_100pct": {
+  "desc": "Average motor current at 100 % duty (pre-555 build reference)",
+  "unit": "A",
+  "value": 0.119257
+ },
+ "motor_run_i": {
+  "desc": "Average running current per motor (fresh, nominal PWM)",
+  "unit": "A",
+  "value": 0.106671
+ },
+ "motor_run_i_on": {
+  "desc": "Motor current during the on-phase (fresh, nominal)",
+  "unit": "A",
+  "value": 0.183141
+ },
+ "motor_settle_95_ms": {
+  "desc": "Time for speed to reach 95 % of final after switch-on",
+  "unit": "ms",
+  "value": 444.4
+ },
+ "motor_start_peak_i": {
+  "desc": "Peak motor current after switch-on (left motor, nominal PWM, fresh)",
+  "unit": "A",
+  "value": 0.580815
+ },
+ "op_cal_cmp_high": {
+  "desc": "Comparator output high, average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 2.96522
+ },
+ "op_cal_cmp_low": {
+  "desc": "Comparator output low [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 0.0500735
+ },
+ "op_cal_ctr_tape_max": {
+  "desc": "Max. surface CTR read as tape (trip formula, simulated rails) [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "A/A",
+  "value": 0.00328348
+ },
+ "op_cal_ctr_white_min": {
+  "desc": "Min. surface CTR read as white (trip formula, simulated rails) [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "A/A",
+  "value": 0.00464985
+ },
+ "op_cal_ibat": {
+  "desc": "Battery current, average, both motors running [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "A",
+  "value": 0.234741
+ },
+ "op_cal_ibat_idle": {
+  "desc": "Battery current with both sensors on tape (motors off) [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "A",
+  "value": 0.0454835
+ },
+ "op_cal_iled": {
+  "desc": "IR LED current, average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "A",
+  "value": 0.016266
+ },
+ "op_cal_motor_i": {
+  "desc": "Motor current, average (one motor) [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "A",
+  "value": 0.0896008
+ },
+ "op_cal_motor_i_on": {
+  "desc": "Motor current during the on-phase (median) [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "A",
+  "value": 0.139713
+ },
+ "op_cal_motor_v": {
+  "desc": "Motor terminal voltage, average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 3.69694
+ },
+ "op_cal_pwm_duty": {
+  "desc": "PWM duty [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "%",
+  "value": 62.1028
+ },
+ "op_cal_pwm_freq": {
+  "desc": "PWM frequency [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "Hz",
+  "value": 154.841
+ },
+ "op_cal_pwm_voh": {
+  "desc": "555 output high level [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 3.11569
+ },
+ "op_cal_q3_p": {
+  "desc": "Q3 (PN2222A) dissipation, average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "W",
+  "value": 0.0186102
+ },
+ "op_cal_q5_ib": {
+  "desc": "TIP31C base current while on (median of on-phase) [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "A",
+  "value": 0.02329
+ },
+ "op_cal_q5_p": {
+  "desc": "Q5 (TIP31C) dissipation, average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "W",
+  "value": 0.0163583
+ },
+ "op_cal_speed": {
+  "desc": "Motor speed as back-EMF, average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 3.07143
+ },
+ "op_cal_tip31_vce": {
+  "desc": "TIP31C VCE while on (median of on-phase) [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 0.0635499
+ },
+ "op_cal_vbat": {
+  "desc": "Battery terminal voltage, average, both motors running [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 5.30008
+ },
+ "op_cal_vbat_on": {
+  "desc": "VBAT during the on-phase [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 4.94216
+ },
+ "op_cal_vbat_start_min": {
+  "desc": "VBAT minimum during the first 100 ms after switch-on (both motors starting) [cal]",
+  "unit": "V",
+  "value": 3.24729
+ },
+ "op_cal_vin_white": {
+  "desc": "LM358 + input over white [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 4.56485
+ },
+ "op_cal_vl": {
+  "desc": "Logic rail VL, average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 4.79339
+ },
+ "op_cal_vl_pp": {
+  "desc": "VL ripple, peak-to-peak [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 1.14713
+ },
+ "op_cal_vl_start_min": {
+  "desc": "VL minimum during start-up [cal]",
+  "unit": "V",
+  "value": 3.48519
+ },
+ "op_cal_vm": {
+  "desc": "Motor rail VM (after D8) while the motors conduct (on-phase median) [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 4.11316
+ },
+ "op_cal_vm_avg": {
+  "desc": "VM time average (off-phase level depends on leakage - see README) [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 4.63773
+ },
+ "op_cal_vref": {
+  "desc": "Threshold VREF, average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 1.32191
+ },
+ "op_cal_vref_pp": {
+  "desc": "VREF ripple, peak-to-peak [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 0.126266
+ },
+ "op_cal_vsens_tape": {
+  "desc": "Sensor node over tape (comparator low), average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 0.359035
+ },
+ "op_cal_vsens_white": {
+  "desc": "Sensor node over white, average [cal cells: EMF 6.44 V, Rbat 4.86 ohm]",
+  "unit": "V",
+  "value": 4.64529
+ },
+ "op_fresh_cmp_high": {
+  "desc": "Comparator output high, average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 3.5917
+ },
+ "op_fresh_cmp_low": {
+  "desc": "Comparator output low [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 0.0500769
+ },
+ "op_fresh_ctr_tape_max": {
+  "desc": "Max. surface CTR read as tape (trip formula, simulated rails) [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "A/A",
+  "value": 0.00307191
+ },
+ "op_fresh_ctr_white_min": {
+  "desc": "Min. surface CTR read as white (trip formula, simulated rails) [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "A/A",
+  "value": 0.00448535
+ },
+ "op_fresh_ibat": {
+  "desc": "Battery current, average, both motors running [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "A",
+  "value": 0.281026
+ },
+ "op_fresh_ibat_idle": {
+  "desc": "Battery current with both sensors on tape (motors off) [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "A",
+  "value": 0.0470876
+ },
+ "op_fresh_iled": {
+  "desc": "IR LED current, average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "A",
+  "value": 0.0191369
+ },
+ "op_fresh_motor_i": {
+  "desc": "Motor current, average (one motor) [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "A",
+  "value": 0.106671
+ },
+ "op_fresh_motor_i_on": {
+  "desc": "Motor current during the on-phase (median) [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "A",
+  "value": 0.183141
+ },
+ "op_fresh_motor_v": {
+  "desc": "Motor terminal voltage, average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 4.54482
+ },
+ "op_fresh_pwm_duty": {
+  "desc": "PWM duty [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "%",
+  "value": 59.7252
+ },
+ "op_fresh_pwm_freq": {
+  "desc": "PWM frequency [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "Hz",
+  "value": 127.626
+ },
+ "op_fresh_pwm_voh": {
+  "desc": "555 output high level [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 4.09048
+ },
+ "op_fresh_q3_p": {
+  "desc": "Q3 (PN2222A) dissipation, average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "W",
+  "value": 0.0342874
+ },
+ "op_fresh_q5_ib": {
+  "desc": "TIP31C base current while on (median of on-phase) [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "A",
+  "value": 0.0332783
+ },
+ "op_fresh_q5_p": {
+  "desc": "Q5 (TIP31C) dissipation, average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "W",
+  "value": 0.0225086
+ },
+ "op_fresh_speed": {
+  "desc": "Motor speed as back-EMF, average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 3.79985
+ },
+ "op_fresh_tip31_vce": {
+  "desc": "TIP31C VCE while on (median of on-phase) [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 0.0694377
+ },
+ "op_fresh_vbat": {
+  "desc": "Battery terminal voltage, average, both motors running [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 6.15897
+ },
+ "op_fresh_vbat_on": {
+  "desc": "VBAT during the on-phase [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 5.99827
+ },
+ "op_fresh_vbat_start_min": {
+  "desc": "VBAT minimum during the first 100 ms after switch-on (both motors starting) [fresh]",
+  "unit": "V",
+  "value": 5.23001
+ },
+ "op_fresh_vin_white": {
+  "desc": "LM358 + input over white [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 5.21234
+ },
+ "op_fresh_vl": {
+  "desc": "Logic rail VL, average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 5.43651
+ },
+ "op_fresh_vl_pp": {
+  "desc": "VL ripple, peak-to-peak [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 0.379549
+ },
+ "op_fresh_vl_start_min": {
+  "desc": "VL minimum during start-up [fresh]",
+  "unit": "V",
+  "value": 4.53412
+ },
+ "op_fresh_vm": {
+  "desc": "Motor rail VM (after D8) while the motors conduct (on-phase median) [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 5.15407
+ },
+ "op_fresh_vm_avg": {
+  "desc": "VM time average (off-phase level depends on leakage - see README) [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 5.50044
+ },
+ "op_fresh_vref": {
+  "desc": "Threshold VREF, average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 1.49932
+ },
+ "op_fresh_vref_pp": {
+  "desc": "VREF ripple, peak-to-peak [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 0.0673014
+ },
+ "op_fresh_vsens_tape": {
+  "desc": "Sensor node over tape (comparator low), average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 0.373103
+ },
+ "op_fresh_vsens_white": {
+  "desc": "Sensor node over white, average [fresh cells: EMF 6.44 V, Rbat 1.00 ohm]",
+  "unit": "V",
+  "value": 5.29389
+ },
+ "op_half_cmp_high": {
+  "desc": "Comparator output high, average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 2.73384
+ },
+ "op_half_cmp_low": {
+  "desc": "Comparator output low [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 0.0500605
+ },
+ "op_half_ctr_tape_max": {
+  "desc": "Max. surface CTR read as tape (trip formula, simulated rails) [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "A/A",
+  "value": 0.00338058
+ },
+ "op_half_ctr_white_min": {
+  "desc": "Min. surface CTR read as white (trip formula, simulated rails) [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "A/A",
+  "value": 0.00472535
+ },
+ "op_half_ibat": {
+  "desc": "Battery current, average, both motors running [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "A",
+  "value": 0.227278
+ },
+ "op_half_ibat_idle": {
+  "desc": "Battery current with both sensors on tape (motors off) [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "A",
+  "value": 0.0391929
+ },
+ "op_half_iled": {
+  "desc": "IR LED current, average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "A",
+  "value": 0.0152202
+ },
+ "op_half_motor_i": {
+  "desc": "Motor current, average (one motor) [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "A",
+  "value": 0.0884381
+ },
+ "op_half_motor_i_on": {
+  "desc": "Motor current during the on-phase (median) [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "A",
+  "value": 0.149276
+ },
+ "op_half_motor_v": {
+  "desc": "Motor terminal voltage, average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 3.74598
+ },
+ "op_half_pwm_duty": {
+  "desc": "PWM duty [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "%",
+  "value": 60.1126
+ },
+ "op_half_pwm_freq": {
+  "desc": "PWM frequency [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "Hz",
+  "value": 127.579
+ },
+ "op_half_pwm_voh": {
+  "desc": "555 output high level [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 3.25677
+ },
+ "op_half_q3_p": {
+  "desc": "Q3 (PN2222A) dissipation, average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "W",
+  "value": 0.0196144
+ },
+ "op_half_q5_ib": {
+  "desc": "TIP31C base current while on (median of on-phase) [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "A",
+  "value": 0.0184105
+ },
+ "op_half_q5_p": {
+  "desc": "Q5 (TIP31C) dissipation, average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "W",
+  "value": 0.0143625
+ },
+ "op_half_speed": {
+  "desc": "Motor speed as back-EMF, average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 3.12828
+ },
+ "op_half_tip31_vce": {
+  "desc": "TIP31C VCE while on (median of on-phase) [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 0.0682669
+ },
+ "op_half_vbat": {
+  "desc": "Battery terminal voltage, average, both motors running [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 5.25908
+ },
+ "op_half_vbat_on": {
+  "desc": "VBAT during the on-phase [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 5.07558
+ },
+ "op_half_vbat_start_min": {
+  "desc": "VBAT minimum during the first 100 ms after switch-on (both motors starting) [half]",
+  "unit": "V",
+  "value": 4.27678
+ },
+ "op_half_vin_white": {
+  "desc": "LM358 + input over white [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 4.32863
+ },
+ "op_half_vl": {
+  "desc": "Logic rail VL, average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 4.55902
+ },
+ "op_half_vl_pp": {
+  "desc": "VL ripple, peak-to-peak [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 0.448552
+ },
+ "op_half_vl_start_min": {
+  "desc": "VL minimum during start-up [half]",
+  "unit": "V",
+  "value": 3.73109
+ },
+ "op_half_vm": {
+  "desc": "Motor rail VM (after D8) while the motors conduct (on-phase median) [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 4.24342
+ },
+ "op_half_vm_avg": {
+  "desc": "VM time average (off-phase level depends on leakage - see README) [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 4.60516
+ },
+ "op_half_vref": {
+  "desc": "Threshold VREF, average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 1.25731
+ },
+ "op_half_vref_pp": {
+  "desc": "VREF ripple, peak-to-peak [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 0.0771255
+ },
+ "op_half_vsens_tape": {
+  "desc": "Sensor node over tape (comparator low), average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 0.30428
+ },
+ "op_half_vsens_white": {
+  "desc": "Sensor node over white, average [half cells: EMF 5.60 V, Rbat 1.50 ohm]",
+  "unit": "V",
+  "value": 4.4088
+ },
+ "op_weak_cmp_high": {
+  "desc": "Comparator output high, average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 1.89699
+ },
+ "op_weak_cmp_low": {
+  "desc": "Comparator output low [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 0.0500448
+ },
+ "op_weak_ctr_tape_max": {
+  "desc": "Max. surface CTR read as tape (trip formula, simulated rails) [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "A/A",
+  "value": 0.00388071
+ },
+ "op_weak_ctr_white_min": {
+  "desc": "Min. surface CTR read as white (trip formula, simulated rails) [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "A/A",
+  "value": 0.00511138
+ },
+ "op_weak_ibat": {
+  "desc": "Battery current, average, both motors running [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "A",
+  "value": 0.177157
+ },
+ "op_weak_ibat_idle": {
+  "desc": "Battery current with both sensors on tape (motors off) [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "A",
+  "value": 0.0316311
+ },
+ "op_weak_iled": {
+  "desc": "IR LED current, average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "A",
+  "value": 0.0114149
+ },
+ "op_weak_motor_i": {
+  "desc": "Motor current, average (one motor) [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "A",
+  "value": 0.0716958
+ },
+ "op_weak_motor_i_on": {
+  "desc": "Motor current during the on-phase (median) [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "A",
+  "value": 0.117836
+ },
+ "op_weak_motor_v": {
+  "desc": "Motor terminal voltage, average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 2.91489
+ },
+ "op_weak_pwm_duty": {
+  "desc": "PWM duty [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "%",
+  "value": 60.8545
+ },
+ "op_weak_pwm_freq": {
+  "desc": "PWM frequency [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "Hz",
+  "value": 128.817
+ },
+ "op_weak_pwm_voh": {
+  "desc": "555 output high level [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 2.41675
+ },
+ "op_weak_q3_p": {
+  "desc": "Q3 (PN2222A) dissipation, average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "W",
+  "value": 0.00649445
+ },
+ "op_weak_q5_ib": {
+  "desc": "TIP31C base current while on (median of on-phase) [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "A",
+  "value": 0.00441328
+ },
+ "op_weak_q5_p": {
+  "desc": "Q5 (TIP31C) dissipation, average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "W",
+  "value": 0.00897253
+ },
+ "op_weak_speed": {
+  "desc": "Motor speed as back-EMF, average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 2.41354
+ },
+ "op_weak_tip31_vce": {
+  "desc": "TIP31C VCE while on (median of on-phase) [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 0.0973226
+ },
+ "op_weak_vbat": {
+  "desc": "Battery terminal voltage, average, both motors running [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 4.35711
+ },
+ "op_weak_vbat_on": {
+  "desc": "VBAT during the on-phase [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 4.15198
+ },
+ "op_weak_vbat_start_min": {
+  "desc": "VBAT minimum during the first 100 ms after switch-on (both motors starting) [weak]",
+  "unit": "V",
+  "value": 3.21775
+ },
+ "op_weak_vin_white": {
+  "desc": "LM358 + input over white [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 3.46214
+ },
+ "op_weak_vl": {
+  "desc": "Logic rail VL, average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 3.70306
+ },
+ "op_weak_vl_pp": {
+  "desc": "VL ripple, peak-to-peak [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 0.550566
+ },
+ "op_weak_vl_start_min": {
+  "desc": "VL minimum during start-up [weak]",
+  "unit": "V",
+  "value": 3.33559
+ },
+ "op_weak_vm": {
+  "desc": "Motor rail VM (after D8) while the motors conduct (on-phase median) [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 3.33312
+ },
+ "op_weak_vm_avg": {
+  "desc": "VM time average (off-phase level depends on leakage - see README) [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 3.71052
+ },
+ "op_weak_vref": {
+  "desc": "Threshold VREF, average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 1.02123
+ },
+ "op_weak_vref_pp": {
+  "desc": "VREF ripple, peak-to-peak [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 0.087269
+ },
+ "op_weak_vsens_tape": {
+  "desc": "Sensor node over tape (comparator low), average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 0.238384
+ },
+ "op_weak_vsens_white": {
+  "desc": "Sensor node over white, average [weak cells: EMF 4.80 V, Rbat 2.50 ohm]",
+  "unit": "V",
+  "value": 3.54075
+ },
+ "pwm_duty_max": {
+  "desc": "PWM duty at Rx = 95 k",
+  "unit": "%",
+  "value": 94.7855
+ },
+ "pwm_duty_min": {
+  "desc": "PWM duty at Rx = 5 k",
+  "unit": "%",
+  "value": 5.90201
+ },
+ "pwm_duty_nominal": {
+  "desc": "PWM duty at Rx = 59 k (fresh)",
+  "unit": "%",
+  "value": 59.6999
+ },
+ "pwm_freq_max": {
+  "desc": "PWM frequency, maximum over Rx 5-95 k (fresh)",
+  "unit": "Hz",
+  "value": 144.698
+ },
+ "pwm_freq_min": {
+  "desc": "PWM frequency, minimum over Rx 5-95 k (fresh)",
+  "unit": "Hz",
+  "value": 125.276
+ },
+ "pwm_freq_nominal": {
+  "desc": "PWM frequency at the nominal Rx = 59 k (fresh)",
+  "unit": "Hz",
+  "value": 127.536
+ },
+ "pwm_th_rx5k": {
+  "desc": "555 high time at Rx = 5 k (cf. student LTspice M19 0.4106 ms)",
+  "unit": "ms",
+  "value": 0.407884
+ },
+ "pwm_voh": {
+  "desc": "555 output high level, nominal, fresh (loaded by both Q3)",
+  "unit": "V",
+  "value": 4.09676
+ },
+ "q3_p_avg": {
+  "desc": "Q3 PN2222A average dissipation (fresh, nominal)",
+  "unit": "W",
+  "value": 0.0342874
+ },
+ "q5_p_avg": {
+  "desc": "Q5 TIP31C average dissipation (fresh, nominal)",
+  "unit": "W",
+  "value": 0.0225086
+ },
+ "rv1_low_sim": {
+  "desc": "RV1 wiper-to-pin-3 resistance giving VREF = 1.5 V on fresh cells (sim trim)",
+  "unit": "ohm",
+  "value": 28902.1
+ },
+ "sim_r_leak": {
+  "desc": "Simulation-only TIP31C off-state leakage resistor (see netlist_gen)",
+  "unit": "ohm",
+  "value": 100000.0
+ },
+ "speed_at_nominal_duty_pct": {
+  "desc": "Wheel speed at the nominal 59 % setting relative to 100 % duty (pre-555 build)",
+  "unit": "%",
+  "value": 87.5125
+ },
+ "tip31_vce_sat": {
+  "desc": "TIP31C VCE(sat) while on (fresh, nominal)",
+  "unit": "V",
+  "value": 0.0694377
+ }
+}
