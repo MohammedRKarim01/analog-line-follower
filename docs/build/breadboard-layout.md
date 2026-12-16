@@ -132,7 +132,7 @@ Notch at row 18. Left legs are in left board column j, right legs in right board
 | 7 (DIS) | right a19 | R17 1k to VBAT; jumper to RV2 wiper |
 | 8 (VCC) | right a18 | Jumper to VBAT; C11 104 to left row 18 |
 
-RV2 B100K speed pot sits on the left board at about rows 24-26 (legs hidden under the knob). Its ends go to the D9 plain end and the D10 stripe end; the wiper goes to pin 7.
+RV2 B100K speed pot sits on the left board, centre half (columns f–j), at about rows 24-26 (legs hidden under the knob; exact rows not recorded). Its ends go to the D9 plain end and the D10 stripe end; the wiper goes to pin 7.
 
 Note that the 555 runs from VBAT while the comparators run from VL. Its output swings 0 to 4.6 V (measured 2026-12-14, see [`data/measurements.csv`](../../data/measurements.csv)).
 

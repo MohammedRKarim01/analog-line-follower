@@ -410,8 +410,8 @@ res("margin_white_v", (VL - VCES_PT) - vr, "V", "White margin in volts (saturate
     "M_w = (V_L - V_{CE(sat)}) - V_{rise}", "%s - %s" % (f(VL - VCES_PT), f(vr)))
 res("margin_tape_v", vfall - vs_tape, "V", "Tape margin in volts (V_fall − tape reading)",
     "M_t = V_{fall} - V_{s0,tape}", "%s - %s" % (f(vfall), f(vs_tape)))
-md("**Robustness reading.** The robot tracks flawlessly, so the real tape CTR is below "
-   "$CTR_{tape,max}$ and the real white CTR above $CTR_{white,min}$. The two estimates "
+md("**Robustness reading.** The robot followed the replica track in the recorded run, which implies the real tape CTR is below "
+   "$CTR_{tape,max}$ and the real white CTR above $CTR_{white,min}$ on that surface. The two estimates "
    "(0.02 and 0.001) sit %.1f× and %.1f× away from those limits." % (
        v("ctr_white") / cw, ct / v("ctr_black")))
 md("")

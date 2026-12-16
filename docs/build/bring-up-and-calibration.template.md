@@ -88,18 +88,14 @@ Record V_white and V_tape for each side: they are the numbers the threshold is s
 
 ## Stage 4: set VREF and check the comparators
 
-1. Calculate the midpoint:
-
-   VREF = (V_white + V_tape) / 2
-
-   VREF is shared by both channels. If the left and right midpoints differ, choose a single value that lies between V_tape and V_white for both sensors.
-2. Power on, put a meter on row 5 and turn RV1 until row 5 reads that midpoint. (The earlier build reached about 1.5 V; the TCRT5000 value should be re-measured and written to `data/measurements.csv`.)
+1. Choose the threshold. The design value is **VREF ≈ 1.5 V**: with the TCRT5000 saturating over white (≈ VL − 0.2 V) and reading a few tenths of a volt over tape, 1.5 V sits near the geometric midpoint of the two reflectances and leaves margin on both sides (see the report's threshold section). If your tape reading is unusually high, keep VREF at least 0.5 V above it; if your white reading is unusually low, keep VREF at least 0.5 V below it. VREF is shared by both channels.
+2. Power on, put a meter on row 5 and turn RV1 until row 5 reads that value. Record it, together with the white and tape readings, in `data/measurements.csv` (todo T01–T03).
 3. Power off. Fit U2 (notch toward row 1; check pins against the table above), C8, the input resistors R5 / R6 (10k), the hysteresis pairs R7 + R22 / R8 + R25 (two 100k in series each) and the VREF jumpers (pins 2 and 6 to row 5).
 4. Power on. With the **drivers still not fitted**, measure the comparator output (pin 7 for the left channel, pin 1 for the right):
 
 | Sensor over | Expected output |
 |---|---|
-| White | High, about 4.4 V (VL minus about 1.8 V; measured 4.4 V on 2026-12-12) |
+| White | High, about VL − 1.1 V (4.4 V measured with VL = 5.5 V on 2026-12-12) |
 | Black tape | Low, about 0.05 V (measured 0.045 to 0.055 V) |
 
 5. The output must flip cleanly, without hovering in between, when you slide the tape under the sensor. The 200 k hysteresis resistors provide a small dead band.
@@ -154,6 +150,6 @@ From [`data/debug_log.csv`](../../data/debug_log.csv).
 | Front (left) motor runs continuously and ignores its sensor | Photo review of the driver rows and rail checks | 470 ohm leg and flyback diode leg swapped between GND and + rails | Move both legs to the correct rails |
 | Motors seem dead after fitting the speed diode | Forced-test sequence: sensor nodes, then driver nodes | Sensors were not seeing a white surface (not a wiring fault) | Test over white |
 | One motor runs inconsistently | Swap test: each driver on each motor | Fault in that motor or its leads (not the circuit) | Fix or replace the motor / leads |
-| Robot runs straight over black after the threshold pot was changed to B100K | Measured row 5 | VREF no longer at the midpoint | Reset VREF (earlier value about 1.5 V) |
+| Robot runs straight over black after the threshold pot was changed to B100K | Measured row 5 | VREF no longer at its set point | Reset VREF to about 1.5 V |
 | Right wheel only runs while the left runs | Annotated photo review | Probably the 100 uF capacitor rubbing the right tyre | Reposition it |
-| Robot does not stop over tape after the sensors moved to the mini board | Row 5 / 15 / 25 measurements and photo review | Discrete LED and phototransistor lay flat, lenses sideways, 6-8 mm high; light leaked from LED to detector | Use TCRT5000 sensors, lens down, about 3 mm above the floor |
+| Robot does not stop over tape after the sensors moved to the mini board | Row 5 / 15 / 25 measurements and photo review | Discrete LED and phototransistor lay flat, lenses sideways, 6-8 mm high; LED light could leak to the detector | Use TCRT5000 sensors, lens down, about 3 mm above the floor |

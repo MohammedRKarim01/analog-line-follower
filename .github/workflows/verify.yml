@@ -19,7 +19,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ngspice kicad kicad-symbols
       - name: Install Python packages
-        run: pip install -r requirements.txt cairosvg
+        run: pip install -r requirements.txt
       - name: Canonical design
         run: python design/circuit.py
       - name: Hand calculations

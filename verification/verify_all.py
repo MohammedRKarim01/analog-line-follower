@@ -54,11 +54,21 @@ pin2net = circuit.pin_to_net()
 # ---------------------------------------------------------------- 2. KiCad
 KICAD_NET = rel("hardware", "kicad", "LineFollower.net")
 KICAD_SCH = rel("hardware", "kicad", "LineFollower.kicad_sch")
-if os.path.exists(KICAD_SCH) and subprocess.call(["which", "kicad-cli"], stdout=subprocess.DEVNULL) == 0:
-    subprocess.run(["kicad-cli", "sch", "export", "netlist", "-o", "/tmp/_verify.net", KICAD_SCH],
-                   stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    if os.path.exists("/tmp/_verify.net"):
-        KICAD_NET = "/tmp/_verify.net"
+KICAD_FRESH = False
+if os.path.exists(KICAD_SCH):
+    tmpnet = "/tmp/_verify_%d.net" % os.getpid()
+    if os.path.exists(tmpnet):
+        os.remove(tmpnet)
+    try:
+        r = subprocess.run(["kicad-cli", "sch", "export", "netlist", "-o", tmpnet, KICAD_SCH],
+                           stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True)
+        KICAD_FRESH = r.returncode == 0 and os.path.exists(tmpnet)
+    except FileNotFoundError:
+        pass
+    check("KiCad netlist exported fresh by kicad-cli", KICAD_FRESH,
+          "" if KICAD_FRESH else "kicad-cli missing or export failed")
+    if KICAD_FRESH:
+        KICAD_NET = tmpnet
 
 
 def kicad_pinmap():
@@ -122,7 +132,7 @@ if os.path.exists(vlt):
     r = subprocess.run([sys.executable, vlt], cwd=rel("hardware", "ltspice"),
                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, timeout=900)
     tail = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
-    check("LTspice schematics: topology + re-simulation", r.returncode == 0, tail[:90])
+    check("LTspice schematics: topology + re-simulation", r.returncode == 0, tail[:200])
 else:
     check("LTspice verifier present", False)
 
@@ -204,21 +214,25 @@ check("Docs: all relative links and images resolve", not broken, "; ".join(broke
 
 # Key-results table in the report must equal results.json (written by render_docs)
 kr = rel("docs", "report", "key_results.json")
+CJ = rel("analysis", "calculations.json")
+CALC = json.load(open(CJ)) if os.path.exists(CJ) else {}
 if os.path.exists(kr) and R:
-    K = json.load(open(kr))
+    KK = json.load(open(kr))
+    K = {("R", k): v for k, v in KK.get("results", {}).items()}
+    K.update({("C", k): v for k, v in KK.get("calculations", {}).items()})
     mism = []
-    for k, shown in K.items():
-        src = R.get(k)
+    for (src_name, k), shown in K.items():
+        src = (R if src_name == "R" else CALC).get(k)
         src = src.get("value") if isinstance(src, dict) else src
         if src is None:
             continue
         try:
             if abs(float(shown) - float(src)) > 1e-9 + 1e-6 * abs(float(src)):
-                mism.append(k)
+                mism.append("%s.%s" % (src_name, k))
         except (TypeError, ValueError):
             if str(shown) != str(src):
-                mism.append(k)
-    check("Report key numbers == results.json", not mism, "%d checked%s" % (
+                mism.append("%s.%s" % (src_name, k))
+    check("Published numbers current with results.json / calculations.json", not mism, "%d checked%s" % (
         len(K), (", mismatched: " + ", ".join(mism)) if mism else ""))
 
 # ---------------------------------------------------------------- summary

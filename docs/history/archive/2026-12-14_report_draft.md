@@ -1,3 +1,5 @@
+> **Archived draft (2026-12-14), kept for history.** Superseded by [the final report](../../report/REPORT.md); some values and claims here (sensor shields, 5.8 V loaded battery, 0.66 V hysteresis with VOH 4.4 V, placeholders) were corrected later.
+
 
 
 # CECS 311 Final Project Report: Analog Line Following Robot

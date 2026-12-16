@@ -2,6 +2,7 @@ id,quantity,where to probe,why it matters
 T01,Sensor voltage over white board (L and R),"rows 15 and 25 to GND, sensors at 3 mm",Replaces the estimated TCRT5000 white reading (model assumes saturation near VL)
 T02,Sensor voltage over 3M tape (L and R),"rows 15 and 25 to GND, sensors at 3 mm",Confirms the tape reading sits below the falling trip point
 T03,VREF after the TCRT5000 swap,row 5 to GND,Final threshold set point (build notes say ~1.5 V)
-T04,VL and VBAT with both motors running,"right red rail, left red rail",Battery-sag model calibration
+T04,"VBAT, VL and motor current with both motors running","left red rail, right red rail; meter in series with one motor lead",Pack-resistance / motor-model calibration (model gives 6.16 V vs 5.3 V reported)
 T05,555 frequency and duty at the running pot setting,"555 pin 3 (scope, or meter Hz/% mode)",Confirms 555 model; meter has Hz/duty functions
 T06,TIP31C collector voltage with motor on,"rows 12 and 27 to GND",Confirms saturation (sim ~0.05-0.1 V)
+T07,Comparator output high and VL at the same moment,"LM358 pin 7 (or 1) and pin 8, sensor over white",Settles the LM358 VOH calibration (VL - 1.1 V used; VL - 1.78 V pessimistic bracket)

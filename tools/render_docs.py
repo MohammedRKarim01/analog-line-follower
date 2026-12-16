@@ -76,8 +76,14 @@ def derived(R, C):
     D["change_cells_rec_v"] = round(thr + 0.05, 1)  # rounded up to 0.1 V
     first_fail = next(r for r in rows if r["status"] != "PASS")
     D["fail_vbat_loaded"] = float(first_fail["vbat_loaded_avg_V"])
-    D["last_pass_vbat_loaded"] = max(float(r["vbat_loaded_avg_V"]) for r in rows if r["status"] == "PASS"
-                                     and float(r["vbat_loaded_avg_V"]) < D["fail_vbat_loaded"] + 0.5)
+    D["fail_reason_text"] = first_fail["status"].replace("FAIL: ", "")
+    D["steering_ok_all"] = all(int(r["left_transitions"]) == 2 and int(r["right_transitions"]) == 0 for r in rows)
+    D["last_pass_vbat_loaded"] = R.last_pass_vbat_loaded
+    D["mc_fail_bound_pct"] = 300.0 / R.mc_runs  # rule of three, 95 % upper bound with 0 failures
+    # Usable capacity to the cell-change point (alkaline AA at ~0.3 A): 1.0 Ah (conservative)
+    # to 1.5 Ah (the hand calculation's assumption).
+    D["runtime_lo_h"] = 1.0 / C.i_total_budget
+    D["runtime_hi_h"] = 1.5 / C.i_total_budget
     cv = list(csv.DictReader(open(rel("simulation", "results", "calc_vs_sim.csv"))))
     cmp_rows = [r for r in cv if (r.get("calc") or "").strip() not in ("", "-", "—") and (r.get("sim") or "").strip() not in ("", "-", "—")]
     D["n_calc_rows"] = len(cmp_rows)
@@ -91,7 +97,8 @@ def derived(R, C):
 def render(pdf=False):
     log = {}
     R = Values(json.load(open(rel("simulation", "results", "results.json"))), log)
-    C = Values(json.load(open(rel("analysis", "calculations.json"))))
+    clog = {}
+    C = Values(json.load(open(rel("analysis", "calculations.json"))), clog)
     P = Values(PARAMS)
     E = json.load(open(rel("simulation", "results", "eco_vm_cap.json")))
     D = Values(derived(R, C))
@@ -109,8 +116,9 @@ def render(pdf=False):
         open(out, "w", encoding="utf-8").write(text)
         done.append(os.path.relpath(out, ROOT))
     os.makedirs(rel("docs", "report"), exist_ok=True)
-    json.dump(log, open(rel("docs", "report", "key_results.json"), "w"), indent=1, sort_keys=True)
-    print("rendered:", ", ".join(done), "| %d result values published" % len(log))
+    json.dump({"results": log, "calculations": clog}, open(rel("docs", "report", "key_results.json"), "w"),
+              indent=1, sort_keys=True)
+    print("rendered:", ", ".join(done), "| %d simulation + %d calculation values published" % (len(log), len(clog)))
     if pdf:
         build_pdf()
 

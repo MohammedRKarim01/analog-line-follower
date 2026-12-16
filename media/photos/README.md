@@ -1,6 +1,6 @@
 # Photos and demo-video stills
 
-All frames come from the replica-track run recorded on 2026-12-14 (`media/video/track_run.mp4`, 16.7 s). The track is a **replica** (black tape on a grey table: an S-bend and two sharp curves), not the official course. Frames are upright 320 x 568 px, taken straight from the source video.
+All frames come from the replica-track run recorded on 2026-12-16 (`media/video/track_run.mp4`, 16.7 s). The track is a **replica** (black tape on a grey table: an S-bend and two sharp curves), not the official course. Frames are upright 320 x 568 px, taken straight from the source video.
 
 | File | Source time | Shows |
 |---|---|---|
@@ -10,7 +10,7 @@ All frames come from the replica-track run recorded on 2026-12-14 (`media/video/
 | `still_04.jpg` | t = 9.0 s | Mid-curve, body rotated about 90 degrees |
 | `still_05.jpg` | t = 11.5 s | Following the second curve |
 
-Related files: `../figures/track_filmstrip.jpg` (six frames with time labels), `../track_run.gif` (looping preview, 280 px wide), `../video/track_run.mp4` (full run, no audio).
+Related files: `../figures/track_filmstrip.jpg` (six frames with time labels), `../track_run.gif` (looping preview, 220 px wide, 6 fps), `../video/track_run.mp4` (full run, no audio).
 
 ## To add (owner)
 

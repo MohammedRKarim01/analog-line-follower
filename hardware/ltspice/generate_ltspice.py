@@ -633,7 +633,7 @@ def build_full():
     S.text((sx - 16, dy + 40), PARAM_LINE, size=2, directive=True)
     S.text((sx + 400, dy + 40), "RV1bot = RV1 below wiper (VREF), Rx = RV2 pin-1 side (duty ~ (1k+Rx)/101k)", size=1)
     S.text((sx - 16, dy + 80), ".tran 0 0.6 0 5u uic", size=2, directive=True)
-    S.text((sx + 400, dy + 80), ".options method=gear", size=2, directive=True)
+    S.text((sx + 400, dy + 80), ".options method=gear reltol=1e-4", size=2, directive=True)
     for i, m in enumerate(FULL_MEAS):
         col, row = divmod(i, 9)
         S.text((sx - 16 + col * 660, dy + 130 + row * 36), m, size=1, directive=True)
@@ -655,18 +655,19 @@ def build_full():
         "switches its motor on.",
         "",
         "Over the black tape the photocurrent drops,",
-        "sens falls below VREF (~1.45 V) and that",
+        "sens falls below VREF (~1.5 V) and that",
         "motor stops, which turns the robot back",
         "over the line.  R7+R22 / R8+R25 (200k) add",
-        "~0.18 V of hysteresis against chatter.",
+        "hysteresis against chatter (~0.18 V at",
+        "the sens node, ~0.5 V of photocurrent x RE).",
         "",
         "The 555 gates the PN2222A collectors, so",
         "RV2 scales the speed of both motors",
         "without changing which one runs.",
         "",
-        "D7 + C3 hold the logic rail VL up when the",
-        "motors pull VBAT down; D8 drops ~0.8 V",
-        "to slow the motors.",
+        "D7 isolates the logic rail VL; C3 smooths",
+        "brush spikes and PWM edges; D8 drops",
+        "~0.8 V to slow the motors.",
     ], size=2, step=36)
     return S
 
@@ -929,7 +930,7 @@ def build_sim4():
     notes(S, x, 330, ["Simulation-only: Vemf, Rbat, Vout_sim, Vpwm_sim, Rleak_Q5,",
                       "Vimot (0 V ammeter: I(Vimot) = motor current).",
                       "Vfly = peak of V(motL) - V(VM) while PWM chops:",
-                      "D5 clamps the TIP31C collector ~1 V above VM."], size=2, step=36)
+                      "D5 clamps the TIP31C collector ~0.8 V above VM."], size=2, step=36)
     return S
 
 

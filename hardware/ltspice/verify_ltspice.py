@@ -339,7 +339,7 @@ def run_ngspice(deck_lines, workdir, tag, vectors=None, op=False):
     ctl += ["quit", ".endc"]
     with open(path, "w") as f:
         f.write("\n".join(deck_lines + ctl + [".end"]) + "\n")
-    p = subprocess.run(["ngspice", "-b", path], cwd=workdir, capture_output=True, text=True, timeout=240)
+    p = subprocess.run(["ngspice", "-b", path], cwd=workdir, capture_output=True, text=True, timeout=900)
     data = None
     if vectors and not op and os.path.exists(os.path.join(workdir, tag + ".txt")):
         data = np.loadtxt(os.path.join(workdir, tag + ".txt"))
@@ -650,7 +650,7 @@ def write_report(full_rows, full_meas, bench_vals, summary):
     for sec, name, detail, ok in results:
         L.append("| %s | %s | %s | %s |" % (sec, name, "PASS" if ok else "**FAIL**", detail.replace("|", "/")))
     L += ["", "## Full robot: extracted schematic vs reference deck", "",
-          "Both decks run `.tran 0 0.6 0 5u uic` with `.options method=gear` (start from rest, caps discharged).  "
+          "Both decks run `.tran 0 0.6 0 5u uic` with `.options method=gear reltol=1e-4` (start from rest, caps discharged).  "
           "*Extracted* = netlist pulled out of `LineFollower_full.asc`; *reference* = deck written directly "
           "from `design/circuit.py`.  Same metric code for both.", "",
           "| Quantity | Extracted .asc | Reference | Difference | |", "|---|---:|---:|---:|---|"]

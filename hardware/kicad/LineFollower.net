@@ -1,7 +1,7 @@
 (export (version "E")
   (design
     (source "LineFollower.kicad_sch")
-    (date "Wed Dec 16 12:04:53 2026")
+    (date "Wed Dec 16 15:32:31 2026")
     (tool "Eeschema 7.0.11+dfsg-1build4")
     (sheet (number "1") (name "/") (tstamps "/")
       (title_block
@@ -901,7 +901,7 @@
         (pin (num "3") (name "C") (type "passive")))))
   (libraries
     (library (logical "LineFollower")
-      (uri "/home/claude/wt/kicad/hardware/kicad/LineFollower.kicad_sym")))
+      (uri "${KIPRJMOD}/LineFollower.kicad_sym")))
   (nets
     (net (code "1") (name "/DIS")
       (node (ref "R17") (pin "2") (pintype "passive"))

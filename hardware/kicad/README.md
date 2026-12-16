@@ -124,7 +124,7 @@ in testing are labelled nets: `SENS_L/R`, `OUT_L/R`, `MOT_L/R`, `VREF`, `PWM`,
 * **U1, C1, C2 are absent.** The 7805 regulator stage was removed in Rev B:
   4 × AA cannot give a 7805 its ~2 V of headroom. D7 + C3 now hold up the logic rail.
 * **D1, D2, Q1, Q2 are absent.** The discrete IR LEDs and phototransistors were
-  replaced by the TCRT5000 modules U4 and U5.
+  replaced by the bare TCRT5000 sensors U4 and U5.
 * **D3, D4** (debug LEDs) were never fitted.
 * Left and right are the **robot's own** sides, with the breadboard end forward.
   Left = U2B = front driver; right = U2A = back driver.

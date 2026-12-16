@@ -28,7 +28,7 @@ Fully wired LTspice versions of the as-built robot (Rev C), generated from [`des
 | Node | Shows |
 |---|---|
 | `sensL`, `sensR` | Sensor voltages: about 5.2 V over white, about 0.36 V over tape |
-| `outL`, `outR` | Comparator outputs: about 3.5 V means motor on, 0.05 V means off |
+| `outL`, `outR` | Comparator outputs: high (≈ VL − 1.1 V) means motor on, 0.05 V means off |
 | `PWM` | 555 output, about 130 Hz at 60 % duty |
 | `spdL`, `spdR` | Motor back-EMF, proportional to wheel speed |
 | `VBAT`, `VL`, `VM` | Battery, logic rail, motor rail |
@@ -47,6 +47,7 @@ These exist only to make the circuit simulate. They are labelled "SIMULATION ONL
 | `SW1` as a 0 V source | the switch, closed; click it to plot total battery current |
 | `Vsurf_L`, `Vsurf_R` | the floor under each sensor. The voltage is the surface reflectance (CTR): 0.02 = white, 0.001 = tape |
 | `RV1a/RV1b`, `RV2a/RV2b` | each potentiometer as two resistors meeting at the wiper |
+| `Rleak_Q5`, `Rleak_Q6` (100 kΩ) | TIP31C collector leakage to ground. When both switches are off, the motor loop is otherwise held only by junction capacitance; this gives the solver a DC path |
 
 ## Verification
 

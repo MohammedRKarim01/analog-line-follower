@@ -328,7 +328,7 @@ def power_block(L, X, Y):
     W(L, L.pin("D8", "K"), (flx, d8y), (vlx, d8y))
     L.flag(flx, d8y)
     L.rail("VM", vlx, d8y)
-    L.sh.text("D7 + C3 hold VL up while the motors start.", X + 22.86, Y + 48.26, italic=True)
+    L.sh.text("D7 isolates VL; C3 smooths motor and PWM dips.", X + 22.86, Y + 48.26, italic=True)
     L.sh.text("D8 drops ~0.7 V to slow the motors (speed diode).", X + 22.86, Y + 51.435, italic=True)
 
 

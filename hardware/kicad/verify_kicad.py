@@ -71,6 +71,7 @@ def export_netlist():
         with open(NET) as f:                 # keep the committed file free of local paths
             text = f.read()
         text = text.replace('(source "%s")' % SCH, '(source "LineFollower.kicad_sch")')
+        text = text.replace('(uri "%s")' % os.path.join(HERE, "LineFollower.kicad_sym"), '(uri "${KIPRJMOD}/LineFollower.kicad_sym")')
         with open(NET, "w") as f:
             f.write(text)
         ver = subprocess.run([exe, "version"], capture_output=True, text=True).stdout.strip()
