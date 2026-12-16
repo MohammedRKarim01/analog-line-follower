@@ -4,7 +4,7 @@
 * Run:  cd simulation/decks && ngspice -b C_ctr_sweep_weak.cir
 * Left CTR: 0.05 until 0.3 s, log ramp to 1e-4 at 1.3 s, back to 0.05 at 2.3 s.
 * Right sensor on white throughout (right motor running, PWM active).
-* Battery EMF 4.800 V, Rbat 2.500 ohm; RV1 71097.9/28902.1; RV2 Rx 59000 / Ry 41000
+* Battery EMF 4.800 V, Rbat 2.500 ohm; RV1 71059.4/28940.6; RV2 Rx 59000 / Ry 41000
 .include ../models/robot_models.lib
 
 * ---- real parts (refs as in design/circuit.py) ----
@@ -16,8 +16,8 @@ C4 VL 0 100n
 D8 VBAT VM D1N4007
 * [reference]
 R9 VL VREF_TOP 10k
-RV1a VREF_TOP VREF 71097.9   ; pot 100k, pin 1 - wiper
-RV1b VREF VREF_BOT 28902.1   ; pot 100k, wiper - pin 3
+RV1a VREF_TOP VREF 71059.4   ; pot 100k, pin 1 - wiper
+RV1b VREF VREF_BOT 28940.6   ; pot 100k, wiper - pin 3
 R10 VREF_BOT 0 2k
 C9 VREF 0 100n
 * [comparator]
@@ -84,7 +84,7 @@ Vsurf_R REFL_R 0 DC 0.02
 RLK_L_SIM MOT_L 0 100000
 RLK_R_SIM MOT_R 0 100000
 
-.options method=gear reltol=1e-3 abstol=1e-10 vntol=1e-5 itl4=50
+.options method=gear reltol=1e-4 abstol=1e-11 vntol=1e-6 itl4=100
 .tran 20u 2.3 0 20u uic
 .control
 set wr_singlescale

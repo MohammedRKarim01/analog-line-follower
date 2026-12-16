@@ -3,7 +3,7 @@
 * (Rev C, as built 2026-12-16) and design/parameters.py - do not edit by hand.
 * Run:  cd simulation/decks && ngspice -b D_pwm_rx95k.cir
 * Both sensors on white, fresh cells; power-on at t = 0; averages over 1.2-1.4 s.
-* Battery EMF 6.440 V, Rbat 1.000 ohm; RV1 71097.9/28902.1; RV2 Rx 95000 / Ry 5000
+* Battery EMF 6.440 V, Rbat 1.000 ohm; RV1 71059.4/28940.6; RV2 Rx 95000 / Ry 5000
 .include ../models/robot_models.lib
 
 * ---- real parts (refs as in design/circuit.py) ----
@@ -15,8 +15,8 @@ C4 VL 0 100n
 D8 VBAT VM D1N4007
 * [reference]
 R9 VL VREF_TOP 10k
-RV1a VREF_TOP VREF 71097.9   ; pot 100k, pin 1 - wiper
-RV1b VREF VREF_BOT 28902.1   ; pot 100k, wiper - pin 3
+RV1a VREF_TOP VREF 71059.4   ; pot 100k, pin 1 - wiper
+RV1b VREF VREF_BOT 28940.6   ; pot 100k, wiper - pin 3
 R10 VREF_BOT 0 2k
 C9 VREF 0 100n
 * [comparator]
@@ -83,7 +83,7 @@ Vsurf_R REFL_R 0 DC 0.02
 RLK_L_SIM MOT_L 0 100000
 RLK_R_SIM MOT_R 0 100000
 
-.options method=gear reltol=1e-3 abstol=1e-10 vntol=1e-5 itl4=50
+.options method=gear reltol=1e-4 abstol=1e-11 vntol=1e-6 itl4=100
 .tran 10u 1.4 0 10u uic
 .control
 set wr_singlescale

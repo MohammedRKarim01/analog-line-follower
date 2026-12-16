@@ -22,18 +22,18 @@ R23 E3_L B5_L 100
 R15 B5_L 0 470
 Q5 MOT_L B5_L 0 TIP31C
 R9 VL VREF_TOP 10k
-RV1a VREF_TOP VREF 71097.9   ; pot 100k, pin 1 - wiper
-RV1b VREF VREF_BOT 28902.1   ; pot 100k, wiper - pin 3
+RV1a VREF_TOP VREF 71059.4   ; pot 100k, pin 1 - wiper
+RV1b VREF VREF_BOT 28940.6   ; pot 100k, wiper - pin 3
 R10 VREF_BOT 0 2k
 C9 VREF 0 100n
 XU2B INP_L VREF VL 0 OUT_L LM358_BEH   ; half B = left channel
 
 * ---- simulation-only boundary elements ----
-VL_SIM VL 0 DC 5.43651        ; logic rail (from full-robot op)
-VPWM_SIM PWM 0 DC 4.09048     ; 555 output high (on-phase)
-VM_SIM VM 0 DC 5.15407        ; motor rail after D8
+VL_SIM VL 0 DC 5.42974        ; logic rail (from full-robot op)
+VPWM_SIM PWM 0 DC 4.01505     ; 555 output high (on-phase)
+VM_SIM VM 0 DC 5.14425        ; motor rail after D8
 RMOT_SIM VM MOTW_SIM 7  ; M1 winding resistance
-VEMF_SIM MOTW_SIM MOT_L DC 3.79985 ; M1 back-EMF (on-phase)
+VEMF_SIM MOTW_SIM MOT_L DC 3.7962 ; M1 back-EMF (on-phase)
 Vsurf_L REFL_L 0 PWL(0 0.0001 0.1 0.008 0.2 0.0001)
 
 .options method=gear reltol=1e-4 abstol=1e-11 vntol=1e-6

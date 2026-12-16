@@ -1,15 +1,15 @@
 case,rbat_ohm,vbat_V,note
-bisection,8.0000,4.7686,"running average, nominal PWM"
-bisection,4.5000,5.3692,"running average, nominal PWM"
-bisection,6.2500,5.0478,"running average, nominal PWM"
-bisection,5.3750,5.2036,"running average, nominal PWM"
-bisection,4.9375,5.2850,"running average, nominal PWM"
-bisection,4.7188,5.3269,"running average, nominal PWM"
-bisection,4.8281,5.3056,"running average, nominal PWM"
-bisection,4.8828,5.2954,"running average, nominal PWM"
-bisection,4.8555,5.3001,"running average, nominal PWM"
-calibrated,4.8561,5.3001,target 5.30 V (M18)
-"nominal pack, running",1.0,6.1590,nominal PWM
-"nominal pack, 100% duty",1.0,6.0828,pre-555 build
-"nominal pack, start-up min",1.0,5.2300,first 100 ms
-"nominal pack, start-up min 100%",1.0,5.2136,first 100 ms
+bisection,8.0000,4.7322,"running average, nominal PWM"
+bisection,4.5000,5.3431,"running average, nominal PWM"
+bisection,6.2500,5.0157,"running average, nominal PWM"
+bisection,5.3750,5.1741,"running average, nominal PWM"
+bisection,4.9375,5.2572,"running average, nominal PWM"
+bisection,4.7188,5.2999,"running average, nominal PWM"
+bisection,4.6094,5.3216,"running average, nominal PWM"
+bisection,4.6641,5.3105,"running average, nominal PWM"
+bisection,4.6914,5.3054,"running average, nominal PWM"
+calibrated,4.7180,5.3000,target 5.30 V (M18)
+"nominal pack, running",1.0,6.1522,nominal PWM
+"nominal pack, 100% duty",1.0,6.0621,pre-555 build
+"nominal pack, start-up min",1.0,5.2166,first 100 ms
+"nominal pack, start-up min 100%",1.0,5.1917,first 100 ms
