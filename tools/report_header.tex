@@ -1,0 +1,10 @@
+\usepackage{float}
+\floatplacement{figure}{H}
+\usepackage{caption}
+\captionsetup{font=small,labelfont=bf}
+\usepackage{etoolbox}
+\AtBeginEnvironment{longtable}{\small}
+\setlength{\emergencystretch}{3em}
+\usepackage{titlesec}
+\titleformat{\section}{\Large\bfseries\color[HTML]{1F4E79}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color[HTML]{1F4E79}}{\thesubsection}{0.6em}{}

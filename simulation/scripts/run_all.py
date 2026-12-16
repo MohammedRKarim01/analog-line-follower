@@ -909,7 +909,7 @@ def figure_G(rows, fail_emf, change_v, healthy_emf):
     ax.legend(loc="upper left", fontsize=8)
     if fail_emf is not None:
         axs[0, 0].text(fail_emf + 0.05, 6.6, "fails ≤ %.2f V EMF" % fail_emf, ha="right", fontsize=8.5, color=S.AMBER)
-    fig.suptitle("Battery-life sweep (Rbat 1 → 3 Ω): change cells when loaded VBAT < %.1f V" % change_v,
+    fig.suptitle("Battery-life sweep (Rbat 1 → 3 Ω): TIP31C stays saturated (typical parts) down to loaded VBAT ≈ %.1f V" % change_v,
                  x=0.01, ha="left", fontsize=12, fontweight="bold")
     fig.tight_layout()
     S.save(fig, "sim_battery_sweep")
@@ -1297,7 +1297,7 @@ def main():
         "Lowest EMF where the TIP31C is still deep in saturation (VCE <= %.2f V)" % VCE_HEALTHY)
     put("last_healthy_vbat_loaded", last_healthy["vbat_avg"], "V", "Loaded VBAT at that point")
     put("change_cells_v", change_v, "V",
-        "Recommended: replace cells when VBAT measured with both motors running falls below this "
+        "Typical-part limit (TIP31C still saturated) on VBAT measured with both motors running; the report's worst-case rule is derived in tools/render_docs.py "
         "(last point with VCE(on) <= %.2f V, rounded up; hard failure ~%.1f V)" % (
             VCE_HEALTHY, math.ceil(last_pass["vbat_avg"] * 10) / 10))
     figure_G(Grows, fail_emf, change_v, last_healthy["emf"])

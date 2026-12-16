@@ -13,6 +13,7 @@ calc: design       ## hand calculations -> analysis/calculations.json, docs/desi
 
 sim: design        ## all ngspice analyses -> simulation/results, media/figures/sim_*
 	$(PY) simulation/scripts/run_all.py
+	$(PY) simulation/scripts/eco_vm_cap.py
 
 kicad: design      ## regenerate + verify the KiCad schematic and exports
 	cd hardware/kicad && $(PY) generate_kicad.py && $(PY) verify_kicad.py
@@ -20,8 +21,9 @@ kicad: design      ## regenerate + verify the KiCad schematic and exports
 ltspice: design    ## regenerate + verify the LTspice schematics
 	cd hardware/ltspice && $(PY) generate_ltspice.py && $(PY) verify_ltspice.py
 
-bom: design
+bom: design       ## BOM + figures drawn from the design/results
 	$(PY) tools/make_bom.py
+	$(PY) tools/make_block_diagram.py
 
 docs:              ## fill report/README numbers from results.json
 	$(PY) tools/render_docs.py

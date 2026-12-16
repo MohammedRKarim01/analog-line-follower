@@ -5,6 +5,12 @@ The SVG is laid out by hand-picked coordinates; this script only keeps the
 repetitive boxes consistent.  Run from the repo root:  python3 tools/make_block_diagram.py
 """
 import os
+import json as _json
+try:
+    _R = _json.load(open(os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "simulation", "results", "results.json")))
+    PWM_TEXT = "≈ %.0f Hz (sim)" % _R["pwm_freq_nominal"]["value"]
+except Exception:
+    PWM_TEXT = "≈ 125–145 Hz"
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "media", "figures")
@@ -157,7 +163,7 @@ arrow(RCX, MY + MH, RCX, rby, "VREF", RCX + 30, MY + MH + 66)
 PCX = XP + 105
 PX2, PW2 = 1055, 490
 box(PX2, MY, PW2, MH, "pwm", "NE555 astable PWM (U3)",
-    ["≈ 130 Hz, duty set by RV2 speed pot (100 kΩ)", "R17 1 kΩ, steering diodes D9 / D10, C10 100 nF", "pin 3 gates the PN2222A collectors of both channels"], tag="VBAT")
+    ["%s, duty set by RV2 speed pot (100 kΩ)" % PWM_TEXT, "R17 1 kΩ, steering diodes D9 / D10, C10 100 nF", "pin 3 gates the PN2222A collectors of both channels"], tag="VBAT")
 arrow(PCX, MY, PCX, lby + lbh, "PWM", PCX + 28, MY - 52)
 arrow(PCX, MY + MH, PCX, rby, "PWM", PCX + 28, MY + MH + 66)
 

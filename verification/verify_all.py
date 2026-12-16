@@ -100,12 +100,13 @@ if os.path.exists(KICAD_NET):
                 groups.append(g)
         want = [set(v) for v in want_nets.values()]
         missing = [w for w in want if w not in groups]
-        extra = [g for g in groups if g not in want]
+        nc = {tuple(x) for x in circuit.NO_CONNECT}
+        extra = [g for g in groups if g not in want and not g <= nc]
         parts = {r for g in groups for r, _ in g}
         ok = not missing and not extra and not bad and len(parts) == len(circuit.PARTS)
         check("KiCad netlist == canonical (independent parse)", ok,
               "%d parts, %d nets, %d missing, %d extra, %d unmapped pins" % (
-                  len(parts), len(groups), len(missing), len(extra), len(bad)))
+                  len(parts), len([g for g in groups if not g <= nc]), len(missing), len(extra), len(bad)))
 else:
     check("KiCad netlist present", False, "hardware/kicad/LineFollower.net not found")
 
@@ -174,7 +175,7 @@ if os.path.exists(cvs):
         expl = (row.get("explanation") or row.get("note") or "").strip()
         if d > 10 and not expl:
             unexplained.append(row.get("quantity", "?"))
-    check("Hand calcs vs simulation (>10 %% gaps explained)", not unexplained,
+    check("Hand calcs vs simulation (>10 % gaps explained)", not unexplained,
           "%d rows%s" % (len(rows), (", unexplained: " + ", ".join(unexplained)) if unexplained else ""))
 
 # ---------------------------------------------------------------- 7. docs

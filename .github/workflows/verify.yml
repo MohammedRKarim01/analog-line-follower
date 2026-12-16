@@ -19,13 +19,15 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends ngspice kicad kicad-symbols
       - name: Install Python packages
-        run: pip install -r requirements.txt
+        run: pip install -r requirements.txt cairosvg
       - name: Canonical design
         run: python design/circuit.py
       - name: Hand calculations
         run: python analysis/calculations.py
       - name: Simulations (ngspice)
         run: python simulation/scripts/run_all.py
+      - name: Design-review study (motor-rail capacitor)
+        run: python simulation/scripts/eco_vm_cap.py
       - name: BOM
         run: python tools/make_bom.py
       - name: Render docs from results

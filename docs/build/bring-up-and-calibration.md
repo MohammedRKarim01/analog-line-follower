@@ -138,7 +138,7 @@ Start with the **BACK driver (RIGHT channel)** and repeat for the FRONT driver (
    2. a **gentle curve**;
    3. a **sharp curve** and an S-bend (the demo run, [`track_run.mp4`](../../media/video/track_run.mp4), used a replica track, not the official course);
    4. again with **partly used cells**.
-4. Change the cells when VBAT under load falls below {{change_cells_v}} (see simulation results).
+4. Change the cells when VBAT under load falls below 4.6 V (worst-case parts; see the battery-life simulation).
 5. Keep the right wheel clear of the 100 uF capacitor: a rubbing capacitor made the right wheel run only when the left one did (2026-12-14).
 
 ## Troubleshooting table

@@ -30,7 +30,7 @@
   "value": 5.23001
  },
  "change_cells_v": {
-  "desc": "Recommended: replace cells when VBAT measured with both motors running falls below this (last point with VCE(on) <= 0.15 V, rounded up; hard failure ~4.2 V)",
+  "desc": "Typical-part limit (TIP31C still saturated) on VBAT measured with both motors running; the report's worst-case rule is derived in tools/render_docs.py (last point with VCE(on) <= 0.15 V, rounded up; hard failure ~4.2 V)",
   "unit": "V",
   "value": 4.4
  },

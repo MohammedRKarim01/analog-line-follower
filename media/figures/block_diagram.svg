@@ -152,7 +152,7 @@
 <text x="880.0" y="701" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >VREF</text>
 <rect x="1055" y="465" width="490" height="170" rx="14" fill="#fde9d9" stroke="#c05621" stroke-width="2.2"/>
 <text x="1300.0" y="522.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >NE555 astable PWM (U3)</text>
-<text x="1300.0" y="547.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >≈ 130 Hz, duty set by RV2 speed pot (100 kΩ)</text>
+<text x="1300.0" y="547.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >≈ 128 Hz (sim), duty set by RV2 speed pot (100 kΩ)</text>
 <text x="1300.0" y="568.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >R17 1 kΩ, steering diodes D9 / D10, C10 100 nF</text>
 <text x="1300.0" y="589.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >pin 3 gates the PN2222A collectors of both channels</text>
 <rect x="1486.2" y="453" width="50.8" height="24" rx="12" fill="#c0392b"/>
