@@ -4,38 +4,38 @@
 
 | Quantity | Calc | Sim | Measured | Unit | % diff | Note |
 |---|---:|---:|---:|---|---:|---|
-| VBAT, running average (fresh) | 6.14 | 6.16 | 5.3 | V | +0.4 | Measured 5.3 V (M18) is lower than both: see the calibration row - the reading matches start-up or a higher pack resistance, not steady running with 1 ohm. |
-| VBAT during two-motor start-up (fresh, 1 ohm) | 5.09 | 5.23 | 5.3 | V | +2.7 | Calc uses stalled motors with no 555 chopping; the sim start is PWM-chopped and inrush into C5 is excluded (window starts at 2 ms). |
-| VL, running average | 5.44 | 5.44 | — | V | -0.0 | M04 (5.5 V, 2026-12-12) was taken with the old sensors and no PWM, so it is not listed as a match. |
-| VREF | 1.5 | 1.5 | 1.5 | V | -0.0 | RV1 trimmed to 1.5 V in both (M05). |
-| IR LED current | 19.3 | 19.1 | — | mA | -0.6 |  |
-| Sensor over white (saturated) | 5.24 | 5.29 | — | V | +1.1 | Not yet measured with the TCRT5000 (todo T01). |
-| Sensor node over tape (output low) | 0.356 | 0.373 | — | V | +4.8 | Estimated tape CTR 0.001; not yet measured (todo T02). |
-| Comparator output high | 3.66 | 3.59 | 4.4 | V | -1.8 | Measured 4.4 V at VL = 6.18 V (light load, 12-12); VOH = VL - 1.78 V reproduces it by construction. |
-| Comparator output low | 0.05 | 0.0501 | 0.05 | V | +0.2 |  |
+| VBAT, running average (fresh) | 6.12 | 6.15 | 5.3 | V | +0.5 | Measured 5.3 V (M18, motors running) is lower than both. Two bounding cases: the nominal 1 ohm pack (this row) and the fitted 4.7 ohm that reproduces 5.3 V (pack-resistance row). The motor model (7 ohm winding, estimated) is unvalidated: a motor drawing more current than modelled closes the gap at a lower pack resistance. Todo T04 (VBAT and VL with both motors running) resolves it. |
+| VBAT during two-motor start-up (fresh, 1 ohm) | 5.07 | 5.22 | 5.3 | V | +2.8 | Calc uses stalled motors with no 555 chopping; the sim start is PWM-chopped and inrush into C5 is excluded (window starts at 2 ms). The dip lasts tens of ms, too short for a meter's averaged reading, so it is not offered as the explanation of M18. |
+| VL, running average | 5.42 | 5.43 | — | V | +0.1 | M04 (5.5 V, 2026-12-12) was taken with the old sensors and no PWM, so it is not listed as a match. |
+| VREF | 1.5 | 1.5 | 1.5 | V | -0.0 | Input, not an independent check: RV1 is trimmed to the 1.5 V set point in calc and sim. M05 was taken with the old 10 k pot and discrete sensors (re-measure: todo T03). |
+| IR LED current | 19.2 | 19.1 | — | mA | -0.5 |  |
+| Sensor over white (saturated) | 5.22 | 5.29 | — | V | +1.3 | Not yet measured with the TCRT5000 (todo T01). |
+| Sensor node over tape (output low) | 0.355 | 0.373 | — | V | +5.1 | Estimated tape CTR 0.001; not yet measured (todo T02). |
+| Comparator output high | 4.32 | 4.25 | 4.4 | V | -1.7 | Input, not an independent check: VOH = VL - 1.1 V is calibrated on this reading (4.4 V, M13, with VL 5.5 V, M04, both 12-12 with the old sensors). The sim value is a time average over the PWM ripple. |
+| Comparator output low | 0.05 | 0.0501 | 0.05 | V | +0.2 | Input, not an independent check: the model output-low level is set to the measured 0.05 V. |
 | Rising trip (unloaded sensor V) | 1.72 | 1.71 | — | V | -0.5 |  |
-| Falling trip (unloaded sensor V) | 1.18 | 1.19 | — | V | +0.8 |  |
-| Hysteresis width | 0.541 | 0.523 | — | V | -3.3 |  |
+| Falling trip (unloaded sensor V) | 1.08 | 1.09 | — | V | +0.9 |  |
+| Hysteresis width | 0.641 | 0.623 | — | V | -2.8 |  |
 | Rising trip at the sensor node | 1.57 | 1.57 | — | V | -0.2 |  |
-| Falling trip at the sensor node | 1.39 | 1.4 | — | V | +0.2 |  |
-| CTR_white_min (fresh) | 4.46e-03 | 4.38e-03 | — | A/A | -1.7 | Sim includes PWM ripple on VL/VREF/LED current: the switch happens at a ripple extreme. |
-| CTR_tape_max (fresh) | 3.05e-03 | 3.21e-03 | — | A/A | +5.0 | Same ripple effect as above. |
-| PWM frequency, nominal | 128 | 128 | — | Hz | -0.1 | Agreement needs both the 1N4148 drop and the load-dependent 555 supply (VBAT sags while the motors conduct); the ideal formula gives 143 Hz. |
-| PWM duty, nominal | 60.4 | 59.7 | — | % | -1.1 |  |
-| 555 high time at Rx = 5 k | — | 0.408 | 0.411 | ms | -0.7 | Measured value is the student's LTspice cursor reading (M19), not a bench measurement. |
-| 555 output high | 4.27 | 4.1 | 4.6 | V | -4.0 | M17 (4.6 V) was taken before the drivers were connected (no load, VBAT ~6.4 V). |
-| Motor current, on-phase | 0.177 | 0.183 | — | A | +3.5 | Calc ignores the D8/TIP31C drops' current dependence and the current that keeps flowing through D5 after turn-off; see the speed row. |
-| Motor current, average | 0.107 | 0.107 | — | A | -0.2 |  |
-| Motor back-EMF (speed), nominal | 3.93 | 3.8 | — | V | -3.3 | 1N4007 model drop at 0.5 A is ~0.85 V vs 0.7 V in the calc, so VM is lower in the sim. |
-| Speed at nominal duty vs 100 % | 90.5 | 87.5 | — | % | -3.3 |  |
-| Motor start peak current | 0.613 | 0.581 | — | A | -5.3 | Sim start is from switch-on with VL still rising and the 555 chopping the first pulses. |
-| TIP31C base current | 36.5 | 33.3 | — | mA | -8.9 | VL sags during the on-phase in the sim, lowering VOH and hence the base drive. |
-| TIP31C VCE(sat) | 0.1 | 0.0694 | — | V | -30.6 ⚠ | Calc uses a round datasheet-typical 0.1 V; the model at forced beta ~5 gives 0.07 V. Both are deep saturation (todo T06 will settle it). |
-| Q3 dissipation, average | 34.7 | 34.3 | — | mW | -1.2 |  |
-| Flyback clamp peak | 5.97 | 6.41 | — | V | +7.4 | Calc uses 0.7 V for D5; the model drop at the switched current is higher. |
-| Battery current, average (running) | 0.303 | 0.281 | — | A | -7.3 |  |
-| VREF ripple from PWM | 0.0509 | 0.0673 | — | V | +32.1 ⚠ | Calc = first-harmonic attenuation x VREF/VL x simulated VL p-p; the ripple is not sinusoidal. |
-| Pack resistance matching 5.3 V running | 5.1 | 4.86 | — | ohm | -4.9 | Both far above a fresh 4xAA pack (~1 ohm): the 5.3 V reading most likely came from start-up/stall. |
+| Falling trip at the sensor node | 1.36 | 1.36 | — | V | +0.2 |  |
+| CTR_white_min (fresh) | 4.47e-03 | 4.37e-03 | — | A/A | -2.4 | Sim includes PWM ripple on VL/VREF/LED current: the switch happens at a ripple extreme. |
+| CTR_tape_max (fresh) | 2.80e-03 | 3.06e-03 | — | A/A | +9.0 | Same ripple effect as above. |
+| PWM frequency, nominal | 128 | 128 | — | Hz | -0.4 | Agreement needs both the 1N4148 drop and the load-dependent 555 supply (VBAT sags while the motors conduct); the ideal formula gives 143 Hz. |
+| PWM duty, nominal | 60.5 | 59.7 | — | % | -1.2 |  |
+| 555 high time at Rx = 5 k | — | 0.408 | 0.411 | ms | -0.5 | Measured value is the student's LTspice cursor reading (M19), not a bench measurement. |
+| 555 output high | 4.24 | 4.02 | 4.6 | V | -5.2 | M17 (4.6 V) was taken before the drivers were connected (no load, VBAT ~6.4 V). |
+| Motor current, on-phase | 0.176 | 0.183 | — | A | +3.8 | Calc ignores the D8/TIP31C drops' current dependence and the current that keeps flowing through D5 after turn-off; see the speed row. |
+| Motor current, average | 0.106 | 0.107 | — | A | +0.1 |  |
+| Motor back-EMF (speed), nominal | 3.91 | 3.8 | — | V | -3.0 | 1N4007 model drop at 0.5 A is ~0.85 V vs 0.7 V in the calc, so VM is lower in the sim. |
+| Speed at nominal duty vs 100 % | 90.5 | 87.7 | — | % | -3.1 |  |
+| Motor start peak current | 0.611 | 0.581 | — | A | -4.8 | Sim start is from switch-on with VL still rising and the 555 chopping the first pulses. |
+| TIP31C base current | 48.6 | 44.2 | — | mA | -9.1 | VL sags during the on-phase in the sim, lowering VOH and hence the base drive. |
+| TIP31C VCE(sat) | 0.1 | 0.0656 | — | V | -34.4 ⚠ | Calc uses a round datasheet-typical 0.1 V; the model at forced beta ~5 gives 0.07 V. Both are deep saturation (todo T06 will settle it). |
+| Q3 dissipation, average | 26.6 | 26.9 | — | mW | +1.3 |  |
+| Flyback clamp peak | 5.94 | 6.4 | — | V | +7.7 | Calc uses 0.7 V for D5; the model drop at the switched current is higher. |
+| Battery current, average (running) | 0.317 | 0.288 | — | A | -9.2 |  |
+| VREF ripple from PWM | 0.052 | 0.0686 | — | V | +32.1 ⚠ | Calc = first-harmonic attenuation x VREF/VL x simulated VL p-p; the ripple is not sinusoidal. |
+| Pack resistance matching 5.3 V running | 4.78 | 4.72 | — | ohm | -1.4 | Upper bounding case (fit), far above a fresh 4xAA pack (~1 ohm, the lower bounding case). With the unvalidated motor model this lumps pack, holder, switch and wiring resistance together with any motor current the model misses; T04 decides between the cases. |
 | VL implied by old VREF range (0.50 V end) | 5.5 | — | 5.5 | V | +0.0 | Historical cross-check vs M04. |
 | VL implied by old VREF range (3.08 V end) | 5.65 | — | 5.5 | V | -2.6 | Historical cross-check vs M04; 2.7 % high is within 5 % resistor tolerance. |
 

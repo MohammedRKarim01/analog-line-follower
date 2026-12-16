@@ -2,7 +2,11 @@
 """
 run_all.py - every simulation analysis for the Rev C robot, end to end.
 
-    python3 simulation/scripts/run_all.py            (about 2 minutes on 2 cores)
+    python3 simulation/scripts/run_all.py            (about 5 minutes on 2 cores)
+
+Solver options (netlist_gen.py): gear, reltol = 1e-4, abstol = 1e-11, vntol = 1e-6.  The
+earlier reltol = 1e-3 produced a spurious ~30-90 V spike on VM during motor start-up
+(see eco_vm_cap.py, case as_built_loose).
 
 Builds the decks with netlist_gen.py, runs ngspice 42 in batch mode, and writes
   simulation/decks/*.cir             one self-contained deck per case
@@ -430,21 +434,26 @@ def analysis_B(op):
             (axs[1], "sens_l", "(b) vs. sensor-node voltage, row 15 (meter view)", res["rise_node"], res["fall_node"])):
         ax.plot(r[xk][up], r["out_l"][up], color=S.BLUE, label="CTR rising (tape → white)")
         ax.plot(r[xk][dn], r["out_l"][dn], color=S.RED, ls="--", label="CTR falling (white → tape)")
+        ytop = res["voh"]
         for x_, c_, lab in ((rt, S.BLUE, "rise %.3f V" % rt), (ft, S.RED, "fall %.3f V" % ft)):
             ax.axvline(x_, color=c_, lw=0.8, ls=":")
-            ax.annotate(lab, (x_, 2.0), xytext=(6 if c_ == S.BLUE else -6, 0), textcoords="offset points",
-                        ha="left" if c_ == S.BLUE else "right", fontsize=8.5, color="#333333")
+            ax.annotate(lab, (x_, ytop + 0.3), xytext=(4 if c_ == S.BLUE else -4, 0), textcoords="offset points",
+                        ha="left" if c_ == S.BLUE else "right", va="bottom", fontsize=8.5, color=c_)
         ax.axvline(res["vref"], color=S.GREY, lw=0.8)
-        ax.text(res["vref"], 4.05, "VREF %.2f V" % res["vref"], ha="center", fontsize=8.5, color=S.GREY)
+        ax.text(res["vref"], ytop + 0.85, "VREF %.2f V" % res["vref"], ha="center", va="bottom", fontsize=8.5,
+                color=S.GREY, bbox=dict(fc="white", ec="none", pad=1.0))
         ax.set_xlim(0.6, 2.4)
-        ax.set_ylim(-0.2, 4.3)
+        ax.set_ylim(-0.2, ytop + 1.35)
         ax.set_title(title, fontsize=10)
         ax.set_xlabel("Sensor voltage (V)")
     axs[0].set_ylabel("Comparator output V(OUT_L) (V)")
     axs[0].legend(loc="center right", bbox_to_anchor=(1.0, 0.33))
-    S.note(axs[0], "hysteresis %.3f V" % res["width"], xy=(0.03, 0.9), ha="left", va="top")
-    S.note(axs[1], "node jumps when the output switches\n(feedback current through $R_5$)",
-           xy=(0.97, 0.55), ha="right", va="center")
+    axs[0].annotate("", xy=(res["fall"], 3.0), xytext=(res["rise"], 3.0),
+                    arrowprops=dict(arrowstyle="<->", color="#404040", lw=0.8))
+    axs[0].text(0.5 * (res["fall"] + res["rise"]), 3.1, "hysteresis %.3f V" % res["width"], ha="center",
+                va="bottom", fontsize=8.5, color="#404040", bbox=dict(fc="white", ec="none", pad=1.0))
+    S.note(axs[1], "node jumps when\nthe output switches\n(feedback current\nthrough $R_5$)",
+           xy=(0.98, 0.05), ha="right", va="bottom")
     fig.suptitle("Comparator hysteresis - left channel, fresh-cell rails (VL %.2f V)" % op["vl"],
                  x=0.01, ha="left", fontsize=11, fontweight="bold")
     fig.tight_layout()
@@ -524,21 +533,23 @@ def figure_C(runs, outs, ops):
         ax.axvspan(lo, hi, color=S.LIGHT, alpha=0.6, lw=0)
         ax.axvline(lo, color=S.RED, lw=0.9, ls=":")
         ax.axvline(hi, color=S.BLUE, lw=0.9, ls=":")
-        ax.text(math.sqrt(lo * hi), 5.75, "dead band\n(holds state)", ha="center", va="top", fontsize=8, color="#404040")
-        ax.text(lo / 1.15, 0.5 if tag == "fresh" else 0.5, "tape if\nCTR < %.4f" % lo, ha="right", fontsize=8.5,
-                color=S.RED)
-        ax.text(hi * 1.15, 3.0, "white if\nCTR > %.4f" % hi, ha="left", fontsize=8.5, color=S.BLUE)
+        ax.text(math.sqrt(lo * hi), 5.75, "dead band\n(holds state)", ha="center", va="top", fontsize=8, color="#404040",
+                bbox=dict(fc="white", ec="none", pad=1.0, alpha=0.9))
+        ax.text(lo / 1.12, 2.3, "tape if\nCTR < %.4f" % lo, ha="right", va="bottom", fontsize=8.5, color=S.RED,
+                bbox=dict(fc="white", ec="none", pad=1.0))
+        ax.text(hi * 1.15, 0.35, "white if\nCTR > %.4f" % hi, ha="left", va="bottom", fontsize=8.5, color=S.BLUE)
         for cx, lab in ((EST_TAPE, "tape est.\n%.3g" % EST_TAPE), (EST_WHITE, "white est.\n%.2g" % EST_WHITE)):
             ax.axvline(cx, color=S.GREY, lw=0.8, ls="-.")
-            ax.text(cx, -0.15, lab, ha="center", va="top", fontsize=8, color=S.GREY)
+            ax.text(cx, -0.15, lab, ha="center", va="top", fontsize=8, color=S.GREY,
+                    bbox=dict(fc="white", ec="none", pad=1.0))
         ax.set_xscale("log")
         ax.set_xlim(C_LO, C_HI)
         ax.set_ylim(-0.95, 6.0)
         ax.set_xlabel("Surface current-transfer ratio CTR (A/A, log)")
         ax.set_title("(%s) %s cells: VL %.2f V, I$_{LED}$ %.1f mA" % (
             "a" if tag == "fresh" else "b", tag, o["vl"], o["iled"] * 1e3), fontsize=10)
-        ax.text(0.98, 0.04, "margins: white ×%.1f, tape ×%.1f" % (EST_WHITE / hi, lo / EST_TAPE),
-                transform=ax.transAxes, ha="right", fontsize=8.5, color="#202020")
+        ax.text(0.02, 0.56, "margins vs. estimates:\nwhite ×%.1f, tape ×%.1f" % (EST_WHITE / hi, lo / EST_TAPE),
+                transform=ax.transAxes, ha="left", va="center", fontsize=8.5, color="#202020")
     axs[0].set_ylabel("Sensor node V(SENS_L) (V)")
     axs[0].legend(loc="upper left")
     fig.suptitle("Sensor transfer and robustness - TCRT5000 at 3 mm, 20 kΩ load (PWM-period average; "
@@ -637,8 +648,8 @@ def figure_E(rows, ref, rnom, calc):
     ax.set_ylim(0, 105)
     ax.legend(loc="lower right")
     i59 = RX_LIST.index(v("pwm_rx_nominal"))
-    ax.annotate("as run: %.0f %% duty → %.0f %% speed" % (d_[i59], sp[i59]), (d_[i59], sp[i59]),
-                xytext=(-10, -40), textcoords="offset points", ha="right", fontsize=8.5,
+    ax.annotate("as run: %.0f %% duty\n→ %.0f %% speed" % (d_[i59], sp[i59]), (d_[i59], sp[i59]),
+                xytext=(4, 92), textcoords="data", ha="left", va="bottom", fontsize=8.5,
                 arrowprops=dict(arrowstyle="-", color="#555555", lw=0.7))
     ax = axs[1]
     ax.plot(d_, im, color=S.BLUE, marker="o", ms=5, label="ngspice, average per motor")
@@ -663,20 +674,29 @@ def figure_E(rows, ref, rnom, calc):
     fe = crossings(r.t[mk], r["pwm"][mk], lvl, -1)[2]
     w = r.m(fe - 0.15e-3, fe + 0.6e-3)
     tz = (r.t[w] - fe) * 1e6
-    fig, axs = plt.subplots(2, 1, figsize=(8.5, 5.2), sharex=True, gridspec_kw=dict(height_ratios=[1.6, 1]))
+    fig, axs = plt.subplots(2, 1, figsize=(8.5, 6.0), sharex=True, gridspec_kw=dict(height_ratios=[1.8, 1]))
     ax = axs[0]
     ax.plot(tz, r["mot_l"][w], color=S.RED, label="TIP31C collector V(MOT_L)")
     ax.plot(tz, r["vm"][w], color=S.BLUE, ls="--", label="motor rail V(VM)")
     ax.plot(tz, r["pwm"][w], color=S.GREY, lw=1.0, label="555 output V(PWM)")
-    pk = float(r["mot_l"][w].max())
-    tpk = tz[np.argmax(r["mot_l"][w])]
-    vm_at = float(np.interp(tpk, tz, r["vm"][w]))
-    ax.annotate("clamp peak %.2f V\n= VM + %.2f V (D5)" % (pk, pk - vm_at), (tpk, pk), xytext=(30, -5),
-                textcoords="offset points", fontsize=8.5, va="top",
-                arrowprops=dict(arrowstyle="-", color="#555555", lw=0.7))
+    # clamp: collector peak during the D5 conduction interval, and the collector-to-VM drop there
+    # (the same quantity as results.json flyback_over_vm, which is the maximum over 1.2-1.4 s)
+    d5on = r["d5_id"][w] > 1e-3
+    col, vmw = r["mot_l"][w], r["vm"][w]
+    i_pk = int(np.argmax(np.where(d5on, col, -np.inf)))
+    pk, tpk = float(col[i_pk]), tz[i_pk]
+    over_all = float((r["mot_l"] - r["vm"])[r.m(a, b)].max())
+    i_vm = int(np.argmax(vmw))
+    ytxt = max(pk, vmw.max()) + 0.7
+    ax.annotate("collector peak %.2f V while D5 conducts\n(collector − VM, max over 1.2–1.4 s: %.2f V = D5 drop)"
+                % (pk, over_all), (tpk, pk), xytext=(tz[0] + 5, ytxt), textcoords="data", fontsize=8.5,
+                va="bottom", ha="left", arrowprops=dict(arrowstyle="-", color="#555555", lw=0.7))
+    ax.annotate("VM peak %.2f V after D5 stops conducting:\nthe motor loop floats and VM rings above VBAT" % vmw[i_vm],
+                (tz[i_vm], vmw[i_vm]), xytext=(tz[i_vm] + 170, ytxt), textcoords="data", fontsize=8.5,
+                va="bottom", ha="left", arrowprops=dict(arrowstyle="-", color="#555555", lw=0.7))
     ax.set_ylabel("Voltage (V)")
-    ax.set_ylim(-0.5, max(pk, 7) + 0.8)
-    ax.legend(loc="center right", ncol=1)
+    ax.set_ylim(-0.5, ytxt + 3.6)
+    ax.legend(loc="upper left", ncol=3)
     ax.set_title("(a) Q5 turns off: D5 clamps the collector one diode drop above VM", fontsize=10)
     ax = axs[1]
     ax.plot(tz, r["imot_l"][w] * 1e3, color=S.BLUE, label="motor current")
@@ -685,7 +705,10 @@ def figure_E(rows, ref, rnom, calc):
     ax.set_ylabel("Current (mA)")
     ax.set_xlabel("Time from 555 falling edge (µs)")
     ax.legend(loc="upper right")
-    ax.set_title("(b) Current hands over to D5 and decays with τe = L/R ≈ 0.29 ms", fontsize=10)
+    t_d5 = tz[d5on]
+    t_zero = float(t_d5[-1]) if len(t_d5) else float("nan")
+    ax.set_title("(b) D5 takes the current, which ramps ~linearly to zero in ≈ %.0f µs (L·di/dt ≈ −(E + V$_F$));\n"
+                 "afterwards the winding only rings with its 100 nF capacitor (C6)" % t_zero, fontsize=10)
     fig.suptitle("Flyback clamp at PWM turn-off - nominal setting, fresh cells", x=0.01, ha="left",
                  fontsize=11, fontweight="bold")
     fig.tight_layout()
@@ -747,6 +770,7 @@ def analysis_F_run(tag, emf, rbat, name=None, tape=F_TAPE, stop=F_STOP, win=(0.2
              mL_spd_tape_end=r.at("spd_l", tape[1]), mR_i_tape=r.avg("imot_r", *tw),
              restart_peak=r.mx("imot_l", tape[1], tape[1] + 0.05),
              tip31_vce=float(np.median(r["mot_l"][mk])), q5_ib=float(np.median(r["q5_ib"][mk])),
+             motor_i_on=float(np.median(r["imot_l"][mk])),
              motor_v=r.avg("vm", a, b) - r.avg("mot_l", a, b))
     o["ok"] = (o["nL"] == 2 and o["nR"] == 0 and [k for _, k in evL] == ["fall", "rise"])
     o["t_off"] = evL[0][0] if len(evL) > 0 else float("nan")
@@ -764,8 +788,6 @@ def figure_F(r, o, tag, op):
                             gridspec_kw=dict(height_ratios=[1.25, 1, 1, 1]))
     for ax in axs:
         ax.axvspan(F_TAPE[0] * 1e3, F_TAPE[1] * 1e3, color=S.TAPE, alpha=0.35, lw=0)
-    axs[0].text((F_TAPE[0] + F_TAPE[1]) / 2 * 1e3, 0.80, "left sensor over black tape",
-                transform=axs[0].get_xaxis_transform(), ha="center", va="center", fontsize=9, color="#404040")
     # (a) sensors
     ax = axs[0]
     ax.plot(t, r["sens_l"][w], color=S.BLUE, lw=1.0, label="left sensor V(SENS_L)")
@@ -775,24 +797,27 @@ def figure_F(r, o, tag, op):
     vrn = o["vref"] + (o["vref"] - v("lm358_vol")) * R_IN / R_H
     vfn = o["vref"] - (o["voh"] - o["vref"]) * R_IN / R_H
     ax.axhspan(vfn, vrn, color=S.GREEN, alpha=0.15, lw=0)
-    ax.text(b * 1e3 - 2, vrn + 0.35, "trip band at the node %.2f–%.2f V" % (vfn, vrn), ha="right",
-            va="bottom", fontsize=8.5, color="#2f6b45")
+    ax.text(b * 1e3 - 2, vrn + 0.35, "trip band at the node %.2f–%.2f V\n(at the simulated average VREF %.3f V)"
+            % (vfn, vrn, o["vref"]), ha="right", va="bottom", fontsize=8.5, color="#2f6b45")
     ax.plot(t, r["vref"][w], color=S.GREY, lw=0.9, label="VREF")
+    smax, swhite_min = float(r["sens_r"][w].max()), float(r["sens_r"][w].min())
+    ax.text((F_TAPE[0] + F_TAPE[1]) / 2 * 1e3, 0.5 * (vrn + swhite_min), "left sensor over black tape",
+            ha="center", va="center", fontsize=9, color="#404040")
     ax.set_ylabel("Sensor (V)")
-    ax.set_ylim(-0.2, 6.3)
-    ax.legend(loc="center left", ncol=1, bbox_to_anchor=(0.0, 0.62))
+    ax.set_ylim(-0.2, smax + 1.3)
+    ax.legend(loc="upper left", ncol=3)
     ax.set_title("(a) Sensor nodes and the comparator trip band", fontsize=10)
     # (b) comparator outputs
     ax = axs[1]
     ax.plot(t, r["out_l"][w], color=S.BLUE, lw=1.2, label="left  V(OUT_L)")
     ax.plot(t, r["out_r"][w], color=S.RED, lw=1.2, ls="--", label="right V(OUT_R)")
     for te, kind in o["evL"]:
-        ax.annotate("%s %.1f ms" % ("OFF" if kind == "fall" else "ON", te * 1e3), (te * 1e3, 1.9),
+        ax.annotate("%s %.1f ms" % ("OFF" if kind == "fall" else "ON", te * 1e3), (te * 1e3, 1.2),
                     xytext=(5, 0), textcoords="offset points", fontsize=8.5, color=S.BLUE,
                     ha="left", va="center")
     ax.set_ylabel("Comparator (V)")
-    ax.set_ylim(-0.3, 4.6)
-    ax.legend(loc="lower right", ncol=2)
+    ax.set_ylim(-0.3, 4.8)
+    ax.legend(loc="lower left", ncol=2)
     ax.set_title("(b) Comparator outputs: left %d transitions, right %d (after 50 ms)" % (o["nL"], o["nR"]),
                  fontsize=10)
     # (c) speeds
@@ -801,17 +826,18 @@ def figure_F(r, o, tag, op):
     ax.plot(t, r["spd_r"][w], color=S.RED, ls="--", label="right motor")
     ax.set_ylabel("Speed, back-EMF (V)")
     ax.legend(loc="lower right", ncol=2)
-    ax.set_title("(c) Motor speed: left coasts over the tape, robot pivots back onto the line", fontsize=10)
+    ax.set_title("(c) Motor speed: left motor coasts while its sensor is over the tape (no robot motion simulated)",
+                 fontsize=10)
     ax.set_ylim(0, max(r["spd_r"][w].max(), r["spd_l"][w].max()) * 1.25)
     # (d) rails
     ax = axs[3]
     ax.plot(t, r["vbat"][w], color=S.BLUE, lw=0.8, label="VBAT")
     ax.plot(t, r["vl"][w], color=S.GREEN, lw=0.8, label="VL (logic)")
     ax.axhline(v("lm358_vcc_min"), color=S.GREY, ls=":", lw=1.0)
-    ax.text(a * 1e3 + 2, v("lm358_vcc_min") + 0.05, "LM358 minimum 3 V", fontsize=8, color=S.GREY, va="bottom")
+    ax.text(a * 1e3 + 2, v("lm358_vcc_min") - 0.06, "LM358 minimum 3 V", fontsize=8, color=S.GREY, va="top")
     ax.set_ylabel("Supply (V)")
     ax.set_xlabel("Time (ms)")
-    ax.set_ylim(2.5, 7.0)
+    ax.set_ylim(2.5, max(7.0, float(r["vbat"][w].max()) + 1.1))
     ax.legend(loc="upper right", ncol=2)
     ax.set_title("(d) Supply: VBAT min %.2f V, VL min %.2f V; PWM ripple on VL %.2f V p-p" % (
         o["vbat_min"], o["vl_min"], o["vl_pp"]), fontsize=10)
@@ -848,30 +874,48 @@ VCE_SAT_LIMIT = 0.5    # V: TIP31C "on" with more than this is out of saturation
 VCE_HEALTHY = 0.15     # V: "healthy" drive - still deep in saturation (recommendation margin)
 
 
+G_CRIT = [  # key, short label for figures
+    ("steer", "wrong comparator transitions"),
+    ("vl", "VL min < LM358 %.1f V" % v("lm358_vcc_min")),
+    ("ne555", "loaded VBAT < NE555 rated %.1f V" % v("ne555_vcc_min")),
+    ("vce", "TIP31C VCE(on) > %.1f V" % VCE_SAT_LIMIT),
+    ("white", "white CTR below rising trip"),
+    ("tape", "tape CTR above falling trip"),
+]
+
+
 def g_eval(o):
-    fails = []
+    """Failure criteria of the battery sweep -> list of messages; o["fail_keys"] gets the keys."""
+    fails, keys = [], []
     if not o["ok"]:
+        keys.append("steer")
         fails.append("wrong comparator transitions (L %d, R %d)" % (o["nL"], o["nR"]))
     if o["vl_min"] < v("lm358_vcc_min"):
-        fails.append("VL < %.1f V" % v("lm358_vcc_min"))
+        keys.append("vl")
+        fails.append("VL < %.1f V (min %.2f V)" % (v("lm358_vcc_min"), o["vl_min"]))
     if o["vbat_avg"] < v("ne555_vcc_min"):
+        keys.append("ne555")
         fails.append("NE555 below its rated %.1f V supply (VBAT %.2f V)" % (v("ne555_vcc_min"), o["vbat_avg"]))
     if o["tip31_vce"] > VCE_SAT_LIMIT:
+        keys.append("vce")
         fails.append("TIP31C out of saturation (VCE %.2f V)" % o["tip31_vce"])
     if o["ctr_white_min"] > EST_WHITE:
+        keys.append("white")
         fails.append("white below rising trip")
     if o["ctr_tape_max"] < EST_TAPE:
+        keys.append("tape")
         fails.append("tape above falling trip")
+    o["fail_keys"] = keys
     return fails
 
 
-def figure_G(rows, fail_emf, change_v, healthy_emf):
+def figure_G(rows, fail_emf, change_v, last_pass):
     emf = np.array([o["emf"] for o in rows])
-    fig, axs = plt.subplots(2, 2, figsize=(10.5, 7.2), sharex=True)
+    fig, axs = plt.subplots(2, 2, figsize=(10.5, 7.6), sharex=True)
     for ax in axs.flat:
         if fail_emf is not None:
-            ax.axvspan(3.9, fail_emf + 0.1, color=S.AMBER, alpha=0.10, lw=0)
-            ax.axvline(fail_emf + 0.1, color=S.AMBER, lw=1.0, ls="--")
+            ax.axvspan(3.9, fail_emf, color=S.AMBER, alpha=0.10, lw=0)
+            ax.axvline(fail_emf, color=S.AMBER, lw=1.0, ls="--")
         ax.set_xlim(6.55, 3.9)
     ax = axs[0, 0]
     ax.plot(emf, [o["vbat_avg"] for o in rows], color=S.BLUE, marker="o", ms=4, label="VBAT (loaded, avg)")
@@ -879,10 +923,15 @@ def figure_G(rows, fail_emf, change_v, healthy_emf):
     ax.plot(emf, [o["vl_min"] for o in rows], color=S.GREEN, ls=":", lw=1.2, label="VL (min)")
     ax.plot(emf, [o["voh"] for o in rows], color=S.RED, marker="^", ms=4, ls="--", label="comparator high")
     ax.plot(emf, [o["vref"] for o in rows], color=S.GREY, marker="d", ms=4, label="VREF")
-    ax.axhline(v("lm358_vcc_min"), color=S.GREY, lw=0.8, ls=":")
+    for lvl, lab, x_, ha in ((v("ne555_vcc_min"), "NE555 min %.1f V" % v("ne555_vcc_min"), 3.95, "right"),
+                             (v("lm358_vcc_min"), "LM358 min %.1f V" % v("lm358_vcc_min"), 6.5, "left")):
+        ax.axhline(lvl, color=S.GREY, lw=0.8, ls=":")
+        ax.text(x_, lvl + 0.05, lab, fontsize=8, color=S.GREY, va="bottom", ha=ha)
+    ax.set_ylim(0.5, 7.9)
     ax.set_ylabel("Voltage (V)")
     ax.set_title("(a) Rails sag with the cells; VREF tracks VL", fontsize=10)
-    ax.legend(loc="upper right", fontsize=8)
+    ax.legend(loc="upper right", fontsize=8, ncol=3, columnspacing=1.0, handlelength=1.8, frameon=True,
+              framealpha=1.0, edgecolor="white")
     ax = axs[0, 1]
     ax.plot(emf, [o["ctr_white_min"] for o in rows], color=S.BLUE, marker="o", ms=4, label="CTR$_{white,min}$")
     ax.plot(emf, [o["ctr_tape_max"] for o in rows], color=S.RED, marker="s", ms=4, ls="--", label="CTR$_{tape,max}$")
@@ -893,8 +942,8 @@ def figure_G(rows, fail_emf, change_v, healthy_emf):
     ax.set_yscale("log")
     ax.set_ylim(5e-4, 5e-2)
     ax.set_ylabel("Surface CTR (A/A)")
-    ax.set_title("(b) Sensing margins barely move (ratiometric VREF)", fontsize=10)
-    ax.legend(loc="center right", fontsize=8)
+    ax.set_title("(b) CTR limits drift up as VL falls, still inside the estimates", fontsize=10)
+    ax.legend(loc="center", bbox_to_anchor=(0.5, 0.66), ncol=2, fontsize=8)
     ax = axs[1, 0]
     ax.plot(emf, [o["q5_ib"] * 1e3 for o in rows], color=S.BLUE, marker="o", ms=4, label="TIP31C base current")
     ax.set_ylabel("I$_{B5}$, on-phase (mA)")
@@ -902,17 +951,42 @@ def figure_G(rows, fail_emf, change_v, healthy_emf):
     ax.set_xlabel("Battery EMF, open circuit (V)  ← fresh … drained →")
     ax.legend(loc="upper right", fontsize=8)
     ax = axs[1, 1]
-    ax.plot(emf, [o["tip31_vce"] for o in rows], color=S.RED, marker="s", ms=4, label="TIP31C VCE (on)")
+    vce = np.array([o["tip31_vce"] for o in rows])
+    ax.plot(emf, vce, color=S.RED, marker="s", ms=4, label="TIP31C VCE (on, median)")
     ax.axhline(VCE_SAT_LIMIT, color=S.GREY, ls=":", lw=1.0)
-    ax.text(6.5, VCE_SAT_LIMIT + 0.03, "saturation limit used: %.1f V" % VCE_SAT_LIMIT, fontsize=8, color=S.GREY)
+    ax.text(6.5, VCE_SAT_LIMIT - 0.02, "fail limit used: VCE(on) > %.1f V" % VCE_SAT_LIMIT, fontsize=8,
+            color=S.GREY, va="top")
+    ax.axhline(VCE_HEALTHY, color=S.GREY, ls="-.", lw=0.8)
+    ax.text(6.5, VCE_HEALTHY + 0.01, "deep saturation: ≤ %.2f V" % VCE_HEALTHY, fontsize=8, color=S.GREY,
+            va="bottom")
+    ax.set_ylim(0, max(0.62, vce.max() * 1.1))
     ax.set_ylabel("VCE while on (V)")
     ax.set_xlabel("Battery EMF, open circuit (V)  ← fresh … drained →")
-    ax.set_title("(d) Low-side switch leaves saturation on drained cells", fontsize=10)
-    ax.legend(loc="upper left", fontsize=8)
+    ax.set_title("(d) TIP31C saturation and failure criteria (typical β)" if vce.max() <= VCE_HEALTHY
+                 else "(d) Low-side switch leaves saturation on drained cells", fontsize=10)
+    ax.legend(loc="lower left", fontsize=8)
+    # failure reasons: first EMF at which each criterion trips
+    first = []
+    for key, lab in G_CRIT:
+        hit = [o for o in rows if key in o["fail_keys"]]
+        if hit:
+            first.append((hit[0]["emf"], lab))
+    lines = ["%s: from EMF %.2f V" % (lab, e) for e, lab in sorted(first, reverse=True)]
+    if not lines:
+        lines = ["no criterion trips down to EMF %.2f V" % emf.min()]
+    ax.text(0.97, 0.72, "Failure criteria tripped (shaded):\n" + "\n".join(lines), transform=ax.transAxes,
+            ha="right", va="top", fontsize=8, color="#404040",
+            bbox=dict(boxstyle="round,pad=0.35", fc="white", ec=S.LIGHT, lw=0.8))
     if fail_emf is not None:
-        axs[0, 0].text(fail_emf + 0.05, 6.6, "fails ≤ %.2f V EMF" % fail_emf, ha="right", fontsize=8.5, color=S.AMBER)
-    fig.suptitle("Battery-life sweep (Rbat 1 → 3 Ω): TIP31C stays saturated (typical parts) down to loaded VBAT ≈ %.1f V" % change_v,
-                 x=0.01, ha="left", fontsize=12, fontweight="bold")
+        axs[0, 0].annotate("first failure\nEMF %.2f V" % fail_emf, xy=(fail_emf, 0.72), xycoords=("data", "axes fraction"),
+                           xytext=(4, 0), textcoords="offset points", ha="left", va="center", fontsize=8.5,
+                           color=S.AMBER)
+    crit = "; ".join(last_pass.get("next_fail", [])) or "none"
+    fig.suptitle("Battery-life sweep (Rbat 1 → 3 Ω), typical parts: last pass at loaded VBAT %.2f V (EMF %.2f V) → "
+                 "change cells ≈ %.1f V\nFirst failure at EMF %.2f V: %s" % (
+                     last_pass["vbat_avg"], last_pass["emf"], change_v,
+                     fail_emf if fail_emf is not None else float("nan"), crit),
+                 x=0.01, ha="left", fontsize=11, fontweight="bold")
     fig.tight_layout()
     S.save(fig, "sim_battery_sweep")
 
@@ -1011,8 +1085,8 @@ def figure_I(outs):
         ax.axvline(x_, color=c_, lw=0.9, ls=":")
     ax.set_xlabel("Trip point, unloaded sensor voltage $I_{ph}R_E$ (V)")
     ax.set_ylabel("Runs")
-    ax.set_title("(a) Trip points: rise %.3f–%.3f V, fall %.3f–%.3f V" % (
-        rise.min(), rise.max(), fall.min(), fall.max()), fontsize=10)
+    ax.set_title("(a) Trip points: rise %.3f–%.3f V, fall %.3f–%.3f V;\nhysteresis width %.3f–%.3f V" % (
+        rise.min(), rise.max(), fall.min(), fall.max(), (rise - fall).min(), (rise - fall).max()), fontsize=10)
     ax.legend(loc="upper center")
     ax = axs[0, 1]
     lb = np.logspace(-4, -1.5, 60)
@@ -1026,20 +1100,36 @@ def figure_I(outs):
     ax.set_xlabel("Surface CTR limit (A/A)")
     ax.set_title("(b) Worst-case margins: white ×%.1f, tape ×%.1f" % (EST_WHITE / cw.max(), ct.min() / EST_TAPE),
                  fontsize=10)
-    ax.legend(loc="upper left")
+    ax.legend(loc="center left")
     ax = axs[1, 0]
     ax.hist(ib, bins=30, color=S.BLUE, alpha=0.85, edgecolor="white", lw=0.5)
     ax.axvline(ib[0], color=S.GREY, ls=":", lw=0.9)
     ax.set_xlabel("TIP31C base current while running (mA)")
     ax.set_ylabel("Runs")
-    ax.set_title("(c) Q5 base drive: min %.1f mA, nominal %.1f mA" % (ib.min(), ib[0]), fontsize=10)
+    ax.set_title("(c) Q5 base drive, running: min %.1f mA, nominal %.1f mA" % (ib.min(), ib[0]), fontsize=10)
+    ax.set_xlabel("TIP31C base current while running (mA; dotted = MC nominal run)")
     ax = axs[1, 1]
-    ax.scatter(b5, vst, s=12, color=S.RED, alpha=0.7, edgecolor="none")
+    vrun = np.array([o["vce_run"] for o in outs])
+    ax.scatter(b5, vst, s=12, color=S.RED, alpha=0.7, edgecolor="none", label="stalled motor (start-up, EMF = 0)")
+    ax.scatter(b5, vrun, s=12, color=S.BLUE, alpha=0.7, edgecolor="none", label="running (nominal EMF)")
+    iw = int(np.argmax(vst))
+    ax.annotate("worst start-up VCE %.2f V\n(β = %.1f, I$_C$ = %.2f A)" % (vst[iw], b5[iw], outs[iw]["ic_stall"]),
+                (b5[iw], vst[iw]), xytext=(b5[iw] + 4, vst.max() * 1.15), textcoords="data", fontsize=8.5,
+                va="bottom",
+                arrowprops=dict(arrowstyle="-", color="#555555", lw=0.7))
+    ax.axhline(VCE_HEALTHY, color=S.GREY, ls="-.", lw=0.8)
+    ax.text(60, VCE_HEALTHY + 0.008, "deep saturation ≤ %.2f V" % VCE_HEALTHY, ha="right", va="bottom",
+            fontsize=8, color=S.GREY)
+    ax.set_ylim(0, max(vst.max() * 1.65, VCE_HEALTHY * 1.8))
     ax.set_xlabel("TIP31C current gain β (sampled 25–60)")
-    ax.set_ylabel("VCE at start-up current (V)")
-    ax.set_title("(d) Start-up saturation: worst VCE %.2f V" % vst.max(), fontsize=10)
-    fig.suptitle("Tolerance Monte Carlo - %d runs (resistors ±5 %%, VREF ±50 mV, β ranges)" % len(outs),
-                 x=0.01, ha="left", fontsize=12, fontweight="bold")
+    ax.set_ylabel("TIP31C VCE while on (V)")
+    ax.set_title("(d) TIP31C VCE: running ≤ %.2f V, start-up (stall) ≤ %.2f V" % (vrun.max(), vst.max()),
+                 fontsize=10)
+    ax.legend(loc="upper right", fontsize=8)
+    fig.suptitle("Tolerance Monte Carlo - %d runs on a reduced deck: left channel only, ideal DC rails\n"
+                 "(no PWM ripple, no TCRT5000 gain spread); resistors ±5 %%, VREF ±50 mV, β PN2222A %.0f–300, "
+                 "TIP31C %.0f–60" % (len(outs), v("hfe_pn2222_min"), v("hfe_tip31_min")),
+                 x=0.01, ha="left", fontsize=11.5, fontweight="bold")
     fig.tight_layout()
     S.save(fig, "sim_monte_carlo")
 
@@ -1271,38 +1361,64 @@ def main():
         if o["fails"] and fail_emf is None:
             fail_emf = float(e)
     last_pass = [o for o in Grows if not o["fails"] and (fail_emf is None or o["emf"] > fail_emf)][-1]
-    healthy = [o for o in Grows if not o["fails"] and o["tip31_vce"] <= VCE_HEALTHY]
+    healthy = [o for o in Grows if not o["fails"] and o["tip31_vce"] <= VCE_HEALTHY
+               and (fail_emf is None or o["emf"] > fail_emf)]
     last_healthy = healthy[-1]
     change_v = math.ceil(last_healthy["vbat_avg"] * 10) / 10
+    first_fail = Grows[[o["emf"] for o in Grows].index(fail_emf)] if fail_emf is not None else None
+    last_pass["next_fail"] = first_fail["fails"] if first_fail else []
+    crit_txt = ("steering (L 2 / R 0 comparator transitions), VL min >= %.1f V (LM358), loaded VBAT >= %.1f V "
+                "(NE555 rated supply), TIP31C VCE(on) <= %.1f V, CTR limits inside the white/tape estimates"
+                % (v("lm358_vcc_min"), v("ne555_vcc_min"), VCE_SAT_LIMIT))
+    bind = "; ".join(first_fail["fails"]) if first_fail else "none"
+    # loaded VBAT crosses the NE555 rated supply: interpolate EMF between sweep points
+    vb = np.array([o["vbat_avg"] for o in Grows])
+    em = np.array([o["emf"] for o in Grows])
+    ne555_emf = float(np.interp(v("ne555_vcc_min"), vb[::-1], em[::-1])) if vb.min() < v("ne555_vcc_min") else float("nan")
     with open(os.path.join(RES, "battery_sweep.csv"), "w", newline="") as fh:
         w = csv.writer(fh)
         w.writerow(["emf_V", "rbat_ohm", "vbat_loaded_avg_V", "vbat_min_V", "vl_avg_V", "vl_min_V", "vref_V",
                     "cmp_high_V", "iled_mA", "ctr_white_min", "ctr_tape_max", "left_transitions",
                     "right_transitions", "q5_ib_mA", "tip31_vce_V", "motor_v_avg_V", "speed_emf_V",
-                    "speed_pct_of_fresh", "status"])
+                    "speed_pct_of_fresh", "motor_i_on_mA", "status"])
         for o in Grows:
             w.writerow(["%.3f" % o["emf"], "%.3f" % o["rbat"], "%.4f" % o["vbat_avg"], "%.4f" % o["vbat_min"],
                         "%.4f" % o["vl_avg"], "%.4f" % o["vl_min"], "%.4f" % o["vref"], "%.4f" % o["voh"],
                         "%.3f" % (o["iled"] * 1e3), "%.5f" % o["ctr_white_min"], "%.5f" % o["ctr_tape_max"],
                         o["nL"], o["nR"], "%.3f" % (o["q5_ib"] * 1e3), "%.4f" % o["tip31_vce"],
                         "%.4f" % o["motor_v"], "%.4f" % o["mL_spd"], "%.1f" % o["speed_pct"],
+                        "%.1f" % (o["motor_i_on"] * 1e3),
                         "PASS" if not o["fails"] else "FAIL: " + "; ".join(o["fails"])])
     put("fail_emf", fail_emf if fail_emf is not None else float("nan"), "V",
-        "Highest battery EMF in the sweep (6.44 -> 4.0 V, Rbat 1 -> 3 ohm) at which a failure criterion trips")
-    put("fail_reason", 0, "", "see battery_sweep.csv status column: " +
-        ("; ".join(Grows[[o["emf"] for o in Grows].index(fail_emf)]["fails"]) if fail_emf else "none"))
-    put("last_pass_emf", last_pass["emf"], "V", "Lowest EMF in the sweep that still passes every criterion")
-    put("last_pass_vbat_loaded", last_pass["vbat_avg"], "V", "Loaded (running) VBAT at the last passing point")
+        "Highest battery EMF in the sweep (6.44 -> 4.0 V in 13 steps, Rbat 1 -> 3 ohm) at which any failure "
+        "criterion trips. Criteria: " + crit_txt)
+    put("fail_reason", 0, "", "Criteria tripped at the first failing sweep point (EMF %s V, loaded VBAT %s V): %s" % (
+        "%.2f" % fail_emf if fail_emf is not None else "-",
+        "%.2f" % first_fail["vbat_avg"] if first_fail else "-", bind))
+    put("fail_vbat_loaded", first_fail["vbat_avg"] if first_fail else float("nan"), "V",
+        "Loaded (running) VBAT at the first failing sweep point")
+    put("last_pass_emf", last_pass["emf"], "V", "Lowest EMF in the sweep (above the first failure) that passes every "
+        "criterion: " + crit_txt)
+    put("last_pass_vbat_loaded", last_pass["vbat_avg"], "V",
+        "Loaded VBAT (both motors running, average) at the last passing sweep point (same criteria as last_pass_emf)")
     put("hard_limit_vbat_loaded", math.ceil(last_pass["vbat_avg"] * 10) / 10, "V",
-        "Loaded VBAT (rounded up) at the last point that still passes the hard criteria")
+        "last_pass_vbat_loaded rounded up to 0.1 V")
+    put("ne555_limit_emf", ne555_emf, "V", "EMF at which the loaded VBAT falls to the NE555 rated %.1f V "
+        "(linear interpolation between sweep points)" % v("ne555_vcc_min"))
     put("last_healthy_emf", last_healthy["emf"], "V",
-        "Lowest EMF where the TIP31C is still deep in saturation (VCE <= %.2f V)" % VCE_HEALTHY)
+        "Lowest passing EMF where the TIP31C is also deep in saturation (VCE(on) <= %.2f V)" % VCE_HEALTHY)
     put("last_healthy_vbat_loaded", last_healthy["vbat_avg"], "V", "Loaded VBAT at that point")
     put("change_cells_v", change_v, "V",
-        "Typical-part limit (TIP31C still saturated) on VBAT measured with both motors running; the report's worst-case rule is derived in tools/render_docs.py "
-        "(last point with VCE(on) <= %.2f V, rounded up; hard failure ~%.1f V)" % (
-            VCE_HEALTHY, math.ceil(last_pass["vbat_avg"] * 10) / 10))
-    figure_G(Grows, fail_emf, change_v, last_healthy["emf"])
+        "Typical-part cell-change level, VBAT measured with both motors running: loaded VBAT at the last sweep point "
+        "that passes every criterion (%s) and keeps TIP31C VCE(on) <= %.2f V, rounded up to 0.1 V. The next sweep "
+        "point fails on: %s. The report's worst-case-beta rule is derived separately in tools/render_docs.py." % (
+            crit_txt, VCE_HEALTHY, bind))
+    put("motor_i_on_last_pass", last_pass["motor_i_on"], "A",
+        "Left motor on-phase current (median) at the last passing battery-sweep point")
+    put("motor_i_on_weak", ops["weak"]["motor_i_on"], "A",
+        "Motor on-phase current (median) at the weak-cell operating point (EMF %.2f V, Rbat %.2f ohm)" % (
+            ops["weak"]["emf"], ops["weak"]["rbat"]))
+    figure_G(Grows, fail_emf, change_v, last_pass)
 
     # ---- H
     put("cal_rbat", cal["rcal"], "ohm", "Pack resistance that makes the running VBAT = 5.3 V at the nominal PWM (fit)")
@@ -1327,7 +1443,8 @@ def main():
     fall = np.array([o["fall"] for o in mc])
     wid = rise - fall
     ib = np.array([o["q5_ib_run"] for o in mc])
-    put("mc_runs", len(mc), "", "Monte Carlo runs (run 0 = nominal)")
+    put("mc_runs", len(mc), "", "Monte Carlo runs (run 0 = nominal) on the reduced deck: left channel only, ideal DC "
+        "rails (no PWM ripple), no TCRT5000 gain spread; resistors +-5 %, VREF +-50 mV, transistor beta ranges")
     put("mc_rise_min", rise.min(), "V", "MC rising trip, minimum (unloaded sensor V, nominal 20 k scale)")
     put("mc_rise_max", rise.max(), "V", "MC rising trip, maximum")
     put("mc_fall_min", fall.min(), "V", "MC falling trip, minimum")
@@ -1342,7 +1459,8 @@ def main():
     put("mc_q5_ib_nominal", ib[0], "A", "MC TIP31C base current while running, nominal run")
     put("mc_ctr_white_min_worst", max(o["rise_ctr"] for o in mc), "A/A", "MC worst (highest) CTR needed to read white")
     put("mc_ctr_tape_max_worst", min(o["fall_ctr"] for o in mc), "A/A", "MC worst (lowest) CTR that still reads tape")
-    put("mc_vce_stall_max", max(o["vce_stall"] for o in mc), "V", "MC worst TIP31C VCE at start-up (stall) current")
+    put("mc_vce_stall_max", max(o["vce_stall"] for o in mc), "V",
+        "MC worst TIP31C VCE at start-up (stalled motor, EMF = 0) current, reduced deck with ideal rails")
     put("mc_vce_run_max", max(o["vce_run"] for o in mc), "V", "MC worst TIP31C VCE while running")
     put("mc_chatter_runs", sum(1 for o in mc if o["n_events"] != 2), "", "MC runs with anything but 2 clean transitions")
     figure_I(mc)
@@ -1367,22 +1485,29 @@ def calc_vs_sim(calc, ops, hyst, Couts, onom, ref, F, cal, Drows):
     rows = [
         # quantity, unit, calc, sim, measured, explanation
         ("VBAT, running average (fresh)", "V", c["vbat_avg"], of["vbat"], 5.3,
-         "Measured 5.3 V (M18) is lower than both: see the calibration row - the reading matches start-up "
-         "or a higher pack resistance, not steady running with 1 ohm."),
+         "Measured 5.3 V (M18, motors running) is lower than both. Two bounding cases: the nominal 1 ohm pack "
+         "(this row) and the fitted %.1f ohm that reproduces 5.3 V (pack-resistance row). The motor model (7 ohm "
+         "winding, estimated) is unvalidated: a motor drawing more current than modelled closes the gap at a lower "
+         "pack resistance. Todo T04 (VBAT and VL with both motors running) resolves it." % cal["rcal"]),
         ("VBAT during two-motor start-up (fresh, 1 ohm)", "V", c["vbat_start_dip"], of["vbat_start_min"], 5.3,
          "Calc uses stalled motors with no 555 chopping; the sim start is PWM-chopped and inrush into C5 "
-         "is excluded (window starts at 2 ms)."),
+         "is excluded (window starts at 2 ms). The dip lasts tens of ms, too short for a meter's averaged reading, "
+         "so it is not offered as the explanation of M18."),
         ("VL, running average", "V", c["vl"], of["vl"], None,
          "M04 (5.5 V, 2026-12-12) was taken with the old sensors and no PWM, so it is not listed as a match."),
-        ("VREF", "V", v("vref_set"), of["vref"], 1.5, "RV1 trimmed to 1.5 V in both (M05)."),
+        ("VREF", "V", v("vref_set"), of["vref"], 1.5,
+         "Input, not an independent check: RV1 is trimmed to the 1.5 V set point in calc and sim. M05 was taken "
+         "with the old 10 k pot and discrete sensors (re-measure: todo T03)."),
         ("IR LED current", "mA", c["i_led"] * 1e3, of["iled"] * 1e3, None, ""),
         ("Sensor over white (saturated)", "V", c["vsens_white"], of["vsens_white"], None,
          "Not yet measured with the TCRT5000 (todo T01)."),
         ("Sensor node over tape (output low)", "V", vs_tape_node_calc, of["vsens_tape"], None,
          "Estimated tape CTR 0.001; not yet measured (todo T02)."),
         ("Comparator output high", "V", c["voh"], of["cmp_high"], 4.4,
-         "Measured 4.4 V with VL = 5.5 V (M04, sensors running, 12-12); VOH = VL - 1.1 V reproduces it by construction (input, not an independent check)."),
-        ("Comparator output low", "V", v("lm358_vol"), of["cmp_low"], 0.05, ""),
+         "Input, not an independent check: VOH = VL - 1.1 V is calibrated on this reading (4.4 V, M13, with "
+         "VL 5.5 V, M04, both 12-12 with the old sensors). The sim value is a time average over the PWM ripple."),
+        ("Comparator output low", "V", v("lm358_vol"), of["cmp_low"], 0.05,
+         "Input, not an independent check: the model output-low level is set to the measured 0.05 V."),
         ("Rising trip (unloaded sensor V)", "V", c["v_rise"], hyst["rise"], None, ""),
         ("Falling trip (unloaded sensor V)", "V", c["v_fall"], hyst["fall"], None, ""),
         ("Hysteresis width", "V", c["v_hyst"], hyst["width"], None, ""),
@@ -1421,7 +1546,9 @@ def calc_vs_sim(calc, ops, hyst, Couts, onom, ref, F, cal, Drows):
         ("VREF ripple from PWM", "V", c["c9_atten_pwm"] * c["vref_ratio"] * of["vl_pp"], of["vref_pp"], None,
          "Calc = first-harmonic attenuation x VREF/VL x simulated VL p-p; the ripple is not sinusoidal."),
         ("Pack resistance matching 5.3 V running", "ohm", c["rbat_for_5p3_avg"], cal["rcal"], None,
-         "Both far above a fresh 4xAA pack (~1 ohm): the 5.3 V reading most likely came from start-up/stall."),
+         "Upper bounding case (fit), far above a fresh 4xAA pack (~1 ohm, the lower bounding case). With the "
+         "unvalidated motor model this lumps pack, holder, switch and wiring resistance together with any "
+         "motor current the model misses; T04 decides between the cases."),
         ("VL implied by old VREF range (0.50 V end)", "V", c["hist_vl_from_vref_min"], None, 5.5,
          "Historical cross-check vs M04."),
         ("VL implied by old VREF range (3.08 V end)", "V", c["hist_vl_from_vref_max"], None, 5.5,
