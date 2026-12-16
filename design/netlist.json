@@ -1,0 +1,943 @@
+{
+ "revision": "C (as built, 2026-12-16)",
+ "parts": [
+  {
+   "ref": "BT1",
+   "kind": "BATTERY",
+   "value": "4xAA",
+   "desc": "4 x AA alkaline holder (about 6 V)",
+   "block": "power"
+  },
+  {
+   "ref": "SW1",
+   "kind": "SWITCH",
+   "value": "SPST",
+   "desc": "Chassis rocker switch, in the negative lead",
+   "block": "power"
+  },
+  {
+   "ref": "C5",
+   "kind": "CPOL",
+   "value": "100u",
+   "desc": "VBAT bulk, 100 uF electrolytic",
+   "block": "power"
+  },
+  {
+   "ref": "D7",
+   "kind": "DIODE",
+   "value": "1N4007",
+   "desc": "Logic-rail isolation / peak-hold diode",
+   "block": "power"
+  },
+  {
+   "ref": "C3",
+   "kind": "CPOL",
+   "value": "100u",
+   "desc": "VL bulk, 100 uF electrolytic",
+   "block": "power"
+  },
+  {
+   "ref": "C4",
+   "kind": "C",
+   "value": "100n",
+   "desc": "VL decoupling (104)",
+   "block": "power"
+  },
+  {
+   "ref": "D8",
+   "kind": "DIODE",
+   "value": "1N4007",
+   "desc": "Series speed diode, motor supply (VBAT -> VM)",
+   "block": "power"
+  },
+  {
+   "ref": "R9",
+   "kind": "R",
+   "value": "10k",
+   "desc": "Reference divider, top",
+   "block": "reference"
+  },
+  {
+   "ref": "RV1",
+   "kind": "POT",
+   "value": "100k",
+   "desc": "Threshold pot B100K (VREF)",
+   "block": "reference"
+  },
+  {
+   "ref": "R10",
+   "kind": "R",
+   "value": "2k",
+   "desc": "Reference divider, bottom",
+   "block": "reference"
+  },
+  {
+   "ref": "C9",
+   "kind": "C",
+   "value": "100n",
+   "desc": "VREF filter (104)",
+   "block": "reference"
+  },
+  {
+   "ref": "U2",
+   "kind": "LM358",
+   "value": "LM358P",
+   "desc": "Dual op-amp used as two comparators",
+   "block": "comparator"
+  },
+  {
+   "ref": "C8",
+   "kind": "C",
+   "value": "100n",
+   "desc": "LM358 supply decoupling (104)",
+   "block": "comparator"
+  },
+  {
+   "ref": "U3",
+   "kind": "NE555",
+   "value": "NE555P",
+   "desc": "Astable PWM, gates the PN2222A collectors",
+   "block": "pwm"
+  },
+  {
+   "ref": "R17",
+   "kind": "R",
+   "value": "1k",
+   "desc": "555 Ra (VBAT -> discharge)",
+   "block": "pwm"
+  },
+  {
+   "ref": "RV2",
+   "kind": "POT",
+   "value": "100k",
+   "desc": "Speed pot B100K (duty cycle)",
+   "block": "pwm"
+  },
+  {
+   "ref": "D9",
+   "kind": "DIODE",
+   "value": "1N4148",
+   "desc": "555 charge-steering diode",
+   "block": "pwm"
+  },
+  {
+   "ref": "D10",
+   "kind": "DIODE",
+   "value": "1N4148",
+   "desc": "555 discharge-steering diode",
+   "block": "pwm"
+  },
+  {
+   "ref": "C10",
+   "kind": "C",
+   "value": "100n",
+   "desc": "555 timing capacitor (104)",
+   "block": "pwm"
+  },
+  {
+   "ref": "C11",
+   "kind": "C",
+   "value": "100n",
+   "desc": "555 supply decoupling (104)",
+   "block": "pwm"
+  },
+  {
+   "ref": "U4",
+   "kind": "TCRT5000",
+   "value": "TCRT5000",
+   "desc": "Reflective IR sensor (LED + phototransistor) - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "U5",
+   "kind": "TCRT5000",
+   "value": "TCRT5000",
+   "desc": "Reflective IR sensor (LED + phototransistor) - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R1",
+   "kind": "R",
+   "value": "220",
+   "desc": "IR LED current limit - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R2",
+   "kind": "R",
+   "value": "220",
+   "desc": "IR LED current limit - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R3",
+   "kind": "R",
+   "value": "10k",
+   "desc": "Sensor load RE, first half (2 x 10k = 20k) - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R4",
+   "kind": "R",
+   "value": "10k",
+   "desc": "Sensor load RE, first half (2 x 10k = 20k) - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R21",
+   "kind": "R",
+   "value": "10k",
+   "desc": "Sensor load RE, second half - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R24",
+   "kind": "R",
+   "value": "10k",
+   "desc": "Sensor load RE, second half - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R5",
+   "kind": "R",
+   "value": "10k",
+   "desc": "Comparator input resistor - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R6",
+   "kind": "R",
+   "value": "10k",
+   "desc": "Comparator input resistor - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R7",
+   "kind": "R",
+   "value": "100k",
+   "desc": "Hysteresis, first half (2 x 100k = 200k) - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R8",
+   "kind": "R",
+   "value": "100k",
+   "desc": "Hysteresis, first half (2 x 100k = 200k) - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R22",
+   "kind": "R",
+   "value": "100k",
+   "desc": "Hysteresis, second half - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R25",
+   "kind": "R",
+   "value": "100k",
+   "desc": "Hysteresis, second half - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R11",
+   "kind": "R",
+   "value": "1k",
+   "desc": "PN2222A base resistor - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R12",
+   "kind": "R",
+   "value": "1k",
+   "desc": "PN2222A base resistor - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "Q3",
+   "kind": "NPN",
+   "value": "PN2222A",
+   "desc": "Driver, emitter follower - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "Q4",
+   "kind": "NPN",
+   "value": "PN2222A",
+   "desc": "Driver, emitter follower - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R13",
+   "kind": "R",
+   "value": "100",
+   "desc": "TIP31C base resistor (100 || 100 = 50) - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R14",
+   "kind": "R",
+   "value": "100",
+   "desc": "TIP31C base resistor (100 || 100 = 50) - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R23",
+   "kind": "R",
+   "value": "100",
+   "desc": "TIP31C base resistor, parallel half - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R26",
+   "kind": "R",
+   "value": "100",
+   "desc": "TIP31C base resistor, parallel half - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "R15",
+   "kind": "R",
+   "value": "470",
+   "desc": "TIP31C base pull-down - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "R16",
+   "kind": "R",
+   "value": "470",
+   "desc": "TIP31C base pull-down - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "Q5",
+   "kind": "NPN",
+   "value": "TIP31C",
+   "desc": "Low-side motor switch - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "Q6",
+   "kind": "NPN",
+   "value": "TIP31C",
+   "desc": "Low-side motor switch - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "D5",
+   "kind": "DIODE",
+   "value": "1N4007",
+   "desc": "Motor flyback diode - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "D6",
+   "kind": "DIODE",
+   "value": "1N4007",
+   "desc": "Motor flyback diode - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "C6",
+   "kind": "C",
+   "value": "100n",
+   "desc": "Motor brush-noise capacitor (104) - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "C7",
+   "kind": "C",
+   "value": "100n",
+   "desc": "Motor brush-noise capacitor (104) - right channel",
+   "block": "right"
+  },
+  {
+   "ref": "M1",
+   "kind": "MOTOR",
+   "value": "TT gear motor",
+   "desc": "Drive motor - left channel",
+   "block": "left"
+  },
+  {
+   "ref": "M2",
+   "kind": "MOTOR",
+   "value": "TT gear motor",
+   "desc": "Drive motor - right channel",
+   "block": "right"
+  }
+ ],
+ "nets": {
+  "GND": [
+   [
+    "SW1",
+    "2"
+   ],
+   [
+    "C5",
+    "-"
+   ],
+   [
+    "C3",
+    "-"
+   ],
+   [
+    "C4",
+    "2"
+   ],
+   [
+    "R10",
+    "2"
+   ],
+   [
+    "C9",
+    "2"
+   ],
+   [
+    "U2",
+    "4"
+   ],
+   [
+    "C8",
+    "2"
+   ],
+   [
+    "U3",
+    "1"
+   ],
+   [
+    "C10",
+    "2"
+   ],
+   [
+    "C11",
+    "2"
+   ],
+   [
+    "U4",
+    "K"
+   ],
+   [
+    "U5",
+    "K"
+   ],
+   [
+    "R21",
+    "2"
+   ],
+   [
+    "R24",
+    "2"
+   ],
+   [
+    "R15",
+    "2"
+   ],
+   [
+    "R16",
+    "2"
+   ],
+   [
+    "Q5",
+    "E"
+   ],
+   [
+    "Q6",
+    "E"
+   ]
+  ],
+  "BATN": [
+   [
+    "BT1",
+    "-"
+   ],
+   [
+    "SW1",
+    "1"
+   ]
+  ],
+  "VBAT": [
+   [
+    "BT1",
+    "+"
+   ],
+   [
+    "C5",
+    "+"
+   ],
+   [
+    "D7",
+    "A"
+   ],
+   [
+    "D8",
+    "A"
+   ],
+   [
+    "U3",
+    "8"
+   ],
+   [
+    "U3",
+    "4"
+   ],
+   [
+    "C11",
+    "1"
+   ],
+   [
+    "R17",
+    "1"
+   ]
+  ],
+  "VM": [
+   [
+    "D8",
+    "K"
+   ],
+   [
+    "M1",
+    "+"
+   ],
+   [
+    "M2",
+    "+"
+   ],
+   [
+    "D5",
+    "K"
+   ],
+   [
+    "D6",
+    "K"
+   ],
+   [
+    "C6",
+    "2"
+   ],
+   [
+    "C7",
+    "2"
+   ]
+  ],
+  "VL": [
+   [
+    "D7",
+    "K"
+   ],
+   [
+    "C3",
+    "+"
+   ],
+   [
+    "C4",
+    "1"
+   ],
+   [
+    "U2",
+    "8"
+   ],
+   [
+    "C8",
+    "1"
+   ],
+   [
+    "R9",
+    "1"
+   ],
+   [
+    "R1",
+    "1"
+   ],
+   [
+    "R2",
+    "1"
+   ],
+   [
+    "U4",
+    "C"
+   ],
+   [
+    "U5",
+    "C"
+   ]
+  ],
+  "VREF_TOP": [
+   [
+    "R9",
+    "2"
+   ],
+   [
+    "RV1",
+    "1"
+   ]
+  ],
+  "VREF": [
+   [
+    "RV1",
+    "W"
+   ],
+   [
+    "C9",
+    "1"
+   ],
+   [
+    "U2",
+    "2"
+   ],
+   [
+    "U2",
+    "6"
+   ]
+  ],
+  "VREF_BOT": [
+   [
+    "RV1",
+    "3"
+   ],
+   [
+    "R10",
+    "1"
+   ]
+  ],
+  "PWM": [
+   [
+    "U3",
+    "3"
+   ],
+   [
+    "Q3",
+    "C"
+   ],
+   [
+    "Q4",
+    "C"
+   ]
+  ],
+  "THR": [
+   [
+    "U3",
+    "2"
+   ],
+   [
+    "U3",
+    "6"
+   ],
+   [
+    "C10",
+    "1"
+   ],
+   [
+    "D9",
+    "K"
+   ],
+   [
+    "D10",
+    "A"
+   ]
+  ],
+  "DIS": [
+   [
+    "U3",
+    "7"
+   ],
+   [
+    "R17",
+    "2"
+   ],
+   [
+    "RV2",
+    "W"
+   ]
+  ],
+  "SPD_A": [
+   [
+    "RV2",
+    "1"
+   ],
+   [
+    "D9",
+    "A"
+   ]
+  ],
+  "SPD_B": [
+   [
+    "RV2",
+    "3"
+   ],
+   [
+    "D10",
+    "K"
+   ]
+  ],
+  "LED_L": [
+   [
+    "R1",
+    "2"
+   ],
+   [
+    "U4",
+    "A"
+   ]
+  ],
+  "SENS_L": [
+   [
+    "U4",
+    "E"
+   ],
+   [
+    "R3",
+    "1"
+   ],
+   [
+    "R5",
+    "1"
+   ]
+  ],
+  "RE_MID_L": [
+   [
+    "R3",
+    "2"
+   ],
+   [
+    "R21",
+    "1"
+   ]
+  ],
+  "INP_L": [
+   [
+    "R5",
+    "2"
+   ],
+   [
+    "R7",
+    "1"
+   ],
+   [
+    "U2",
+    "5"
+   ]
+  ],
+  "HYS_MID_L": [
+   [
+    "R7",
+    "2"
+   ],
+   [
+    "R22",
+    "1"
+   ]
+  ],
+  "OUT_L": [
+   [
+    "U2",
+    "7"
+   ],
+   [
+    "R22",
+    "2"
+   ],
+   [
+    "R11",
+    "1"
+   ]
+  ],
+  "B3_L": [
+   [
+    "R11",
+    "2"
+   ],
+   [
+    "Q3",
+    "B"
+   ]
+  ],
+  "E3_L": [
+   [
+    "Q3",
+    "E"
+   ],
+   [
+    "R13",
+    "1"
+   ],
+   [
+    "R23",
+    "1"
+   ]
+  ],
+  "B5_L": [
+   [
+    "R13",
+    "2"
+   ],
+   [
+    "R23",
+    "2"
+   ],
+   [
+    "R15",
+    "1"
+   ],
+   [
+    "Q5",
+    "B"
+   ]
+  ],
+  "MOT_L": [
+   [
+    "Q5",
+    "C"
+   ],
+   [
+    "M1",
+    "-"
+   ],
+   [
+    "D5",
+    "A"
+   ],
+   [
+    "C6",
+    "1"
+   ]
+  ],
+  "LED_R": [
+   [
+    "R2",
+    "2"
+   ],
+   [
+    "U5",
+    "A"
+   ]
+  ],
+  "SENS_R": [
+   [
+    "U5",
+    "E"
+   ],
+   [
+    "R4",
+    "1"
+   ],
+   [
+    "R6",
+    "1"
+   ]
+  ],
+  "RE_MID_R": [
+   [
+    "R4",
+    "2"
+   ],
+   [
+    "R24",
+    "1"
+   ]
+  ],
+  "INP_R": [
+   [
+    "R6",
+    "2"
+   ],
+   [
+    "R8",
+    "1"
+   ],
+   [
+    "U2",
+    "3"
+   ]
+  ],
+  "HYS_MID_R": [
+   [
+    "R8",
+    "2"
+   ],
+   [
+    "R25",
+    "1"
+   ]
+  ],
+  "OUT_R": [
+   [
+    "U2",
+    "1"
+   ],
+   [
+    "R25",
+    "2"
+   ],
+   [
+    "R12",
+    "1"
+   ]
+  ],
+  "B3_R": [
+   [
+    "R12",
+    "2"
+   ],
+   [
+    "Q4",
+    "B"
+   ]
+  ],
+  "E3_R": [
+   [
+    "Q4",
+    "E"
+   ],
+   [
+    "R14",
+    "1"
+   ],
+   [
+    "R26",
+    "1"
+   ]
+  ],
+  "B5_R": [
+   [
+    "R14",
+    "2"
+   ],
+   [
+    "R26",
+    "2"
+   ],
+   [
+    "R16",
+    "1"
+   ],
+   [
+    "Q6",
+    "B"
+   ]
+  ],
+  "MOT_R": [
+   [
+    "Q6",
+    "C"
+   ],
+   [
+    "M2",
+    "-"
+   ],
+   [
+    "D6",
+    "A"
+   ],
+   [
+    "C7",
+    "1"
+   ]
+  ]
+ },
+ "no_connect": [
+  [
+   "U3",
+   "5"
+  ]
+ ]
+}

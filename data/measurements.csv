@@ -1,0 +1,22 @@
+id,date,quantity,channel,value,unit,conditions,sensor_hw,instrument,source
+M01,2026-12-12,Battery open-circuit voltage (VBAT),-,6.44,V,"switch on, no load",-,Crenova MS8233D,bench log
+M02,2026-12-12,Battery with switch off,-,0.0,V,switch off,-,Crenova MS8233D,bench log
+M03,2026-12-12,VL (logic rail),-,6.18,V,"light load, motors not wired",-,Crenova MS8233D,bench log
+M04,2026-12-12,LM358 pin 8 (VL),-,5.5,V,"both sensors running",-,Crenova MS8233D,bench log
+M05,2026-12-12,VREF set point,-,1.5,V,"10k pot at the time",-,Crenova MS8233D,bench log
+M06,2026-12-12,VREF adjustment range,-,0.50 to 3.08,V,"10k pot + 10k / 2k divider",-,Crenova MS8233D,bench log
+M07,2026-12-12,Sensor voltage - nothing underneath,L,0.09,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M08,2026-12-12,Sensor voltage - nothing underneath,R,0.13,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M09,2026-12-12,Sensor voltage - white paper,L,2.6,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M10,2026-12-12,Sensor voltage - white paper,R,2.7,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M11,2026-12-12,Sensor voltage - navy binder (dark stand-in),L,0.35,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M12,2026-12-12,Sensor voltage - navy binder (dark stand-in),R,0.30,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M13,2026-12-12,Comparator output - white,L,4.4,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M14,2026-12-12,Comparator output - white,R,4.4,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M15,2026-12-12,Comparator output - dark,L,0.055,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M16,2026-12-12,Comparator output - dark,R,0.045,V,~7 mm,discrete IR LED + phototransistor,Crenova MS8233D,bench log
+M17,2026-12-14,555 pin 3 output swing,-,0 to 4.6,V,"pin 3 test before connecting the drivers",-,Crenova MS8233D,bench log
+M18,2026-12-14,VBAT under load,-,5.3,V,"fresh AA cells, motors running",-,Crenova MS8233D,bench log
+M19,2026-12-15,555 high time in LTspice (Rx = 5k),-,0.4106,ms,"LTspice cursor reading, whole-robot schematic",-,LTspice,student simulation
+M20,2026-12-16,Sensor height above floor,-,3,mm,approximate,TCRT5000,ruler / estimate,build log
+M21,2026-12-16,Track test,-,PASS,-,"replica track: S-bend + two sharp curves, ~1.5 m, completed end to end without losing the line (video media/video/track_run.mp4)",TCRT5000,video,demo video
