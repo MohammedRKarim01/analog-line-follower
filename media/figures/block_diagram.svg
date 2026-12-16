@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1860 1080" width="1860" height="1080" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3e4c59"/></marker></defs>
+<rect width="1860" height="1080" fill="#ffffff"/>
+<text x="40" y="52" font-size="28" font-weight="700" fill="#1f2933" text-anchor="start" >All-analog line-following robot: system block diagram</text>
+<text x="40" y="80" font-size="15" font-weight="400" fill="#52606d" text-anchor="start" >Rev C, as built 2026-12-16  |  CSULB CECS 311  |  left / right are the robot's own sides, wide (breadboard) end forward</text>
+<rect x="80" y="120" width="220" height="84" rx="14" fill="#fde8e8" stroke="#c0392b" stroke-width="2.2"/>
+<text x="190.0" y="155.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >4 x AA battery</text>
+<text x="190.0" y="180.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >BT1, 6.44 V open circuit</text>
+<line x1="190" y1="204" x2="190" y2="250" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="80" y="250" width="220" height="70" rx="14" fill="#fde8e8" stroke="#c0392b" stroke-width="2.2"/>
+<text x="190.0" y="278.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >SW1</text>
+<text x="190.0" y="303.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >rocker switch, negative lead</text>
+<line x1="190" y1="320" x2="190" y2="366" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="50" y="366" width="280" height="70" rx="14" fill="#fde8e8" stroke="#c0392b" stroke-width="2.2"/>
+<text x="190.0" y="394.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >VBAT rail</text>
+<text x="190.0" y="419.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >C5 100 uF bulk</text>
+<line x1="110" y1="436" x2="110" y2="490" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<line x1="275" y1="436" x2="275" y2="490" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="35" y="490" width="150" height="76" rx="14" fill="#fde8e8" stroke="#c0392b" stroke-width="2.2"/>
+<text x="110.0" y="520.0" font-size="17" font-weight="700" fill="#1f2933" text-anchor="middle" >D7 1N4007</text>
+<text x="110.0" y="545.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >logic isolation</text>
+<rect x="205" y="490" width="150" height="76" rx="14" fill="#fde8e8" stroke="#c0392b" stroke-width="2.2"/>
+<text x="280.0" y="520.0" font-size="17" font-weight="700" fill="#1f2933" text-anchor="middle" >D8 1N4007</text>
+<text x="280.0" y="545.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >speed diode</text>
+<line x1="110" y1="566" x2="110" y2="616" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<line x1="280" y1="566" x2="280" y2="616" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<rect x="35" y="616" width="150" height="84" rx="14" fill="#fde8e8" stroke="#c0392b" stroke-width="2.2"/>
+<text x="110.0" y="639.5" font-size="17" font-weight="700" fill="#1f2933" text-anchor="middle" >VL rail</text>
+<text x="110.0" y="664.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >C3 100 uF</text>
+<text x="110.0" y="685.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >C4 100 nF</text>
+<rect x="205" y="616" width="150" height="84" rx="14" fill="#fde8e8" stroke="#c0392b" stroke-width="2.2"/>
+<text x="280.0" y="650.0" font-size="17" font-weight="700" fill="#1f2933" text-anchor="middle" >VM rail</text>
+<text x="280.0" y="675.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >motor supply</text>
+<rect x="52.0" y="604" width="32.4" height="24" rx="12" fill="#b7791f"/>
+<text x="68.2" y="621" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VL</text>
+<rect x="222.0" y="604" width="32.4" height="24" rx="12" fill="#6b46c1"/>
+<text x="238.2" y="621" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VM</text>
+<text x="190" y="358" font-size="1" font-weight="400" fill="#1f2933" text-anchor="middle" ></text>
+<text x="50" y="800" font-size="15" font-weight="700" fill="#3e4c59" text-anchor="start" >Supply tags</text>
+<rect x="50.0" y="814" width="50.8" height="24" rx="12" fill="#c0392b"/>
+<text x="75.4" y="831" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VBAT</text>
+<text x="124" y="831" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >battery, 6.44 V open circuit</text>
+<rect x="50.0" y="848" width="32.4" height="24" rx="12" fill="#b7791f"/>
+<text x="66.2" y="865" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VL</text>
+<text x="124" y="865" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >logic rail, through D7</text>
+<rect x="50.0" y="882" width="32.4" height="24" rx="12" fill="#6b46c1"/>
+<text x="66.2" y="899" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VM</text>
+<text x="124" y="899" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >motor rail, through D8</text>
+<text x="50" y="940" font-size="15" font-weight="700" fill="#3e4c59" text-anchor="start" >Subsystem colours</text>
+<rect x="50" y="956" width="22" height="16" rx="4" fill="#e3f4e6" stroke="#2f855a" stroke-width="1.8"/>
+<text x="80" y="969" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >sensing</text>
+<rect x="200" y="956" width="22" height="16" rx="4" fill="#e1ecfb" stroke="#2b6cb0" stroke-width="1.8"/>
+<text x="230" y="969" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >comparison</text>
+<rect x="50" y="984" width="22" height="16" rx="4" fill="#efe6fa" stroke="#6b46c1" stroke-width="1.8"/>
+<text x="80" y="997" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >driver</text>
+<rect x="200" y="984" width="22" height="16" rx="4" fill="#e8ecef" stroke="#52606d" stroke-width="1.8"/>
+<text x="230" y="997" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >motor</text>
+<rect x="50" y="1012" width="22" height="16" rx="4" fill="#fff4d6" stroke="#b7791f" stroke-width="1.8"/>
+<text x="80" y="1025" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >reference</text>
+<rect x="200" y="1012" width="22" height="16" rx="4" fill="#fde9d9" stroke="#c05621" stroke-width="1.8"/>
+<text x="230" y="1025" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >PWM</text>
+<rect x="50" y="1040" width="22" height="16" rx="4" fill="#fde8e8" stroke="#c0392b" stroke-width="1.8"/>
+<text x="80" y="1053" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="start" >power</text>
+<rect x="370" y="100" width="1470" height="230" rx="18" fill="#f7f9fb" stroke="#cbd2d9" stroke-width="1.6" stroke-dasharray="3 6"/>
+<text x="390" y="130" font-size="16" font-weight="700" fill="#3e4c59" text-anchor="start" letter-spacing="0.4">LEFT CHANNEL  |  LM358 half B (pins 5/6/7)  |  FRONT driver</text>
+<rect x="395" y="162" width="250" height="140" rx="14" fill="#e3f4e6" stroke="#2f855a" stroke-width="2.2"/>
+<text x="520.0" y="204.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >TCRT5000 IR sensor</text>
+<text x="520.0" y="229.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >U4, ~3 mm above floor</text>
+<text x="520.0" y="250.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >IR LED R1 220 Ω</text>
+<text x="520.0" y="271.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >load R3 + R21 = 20 kΩ</text>
+<rect x="604.6" y="150" width="32.4" height="24" rx="12" fill="#b7791f"/>
+<text x="620.8000000000001" y="167" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VL</text>
+<rect x="715" y="162" width="270" height="140" rx="14" fill="#e1ecfb" stroke="#2b6cb0" stroke-width="2.2"/>
+<text x="850.0" y="204.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >LM358 comparator (U2B)</text>
+<text x="850.0" y="229.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >input R5 10 kΩ</text>
+<text x="850.0" y="250.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >hysteresis R7 + R22 = 200 kΩ</text>
+<text x="850.0" y="271.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >threshold = shared VREF</text>
+<rect x="944.6" y="150" width="32.4" height="24" rx="12" fill="#b7791f"/>
+<text x="960.8000000000001" y="167" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VL</text>
+<rect x="1055" y="162" width="210" height="140" rx="14" fill="#efe6fa" stroke="#6b46c1" stroke-width="2.2"/>
+<text x="1160.0" y="214.5" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >PN2222A</text>
+<text x="1160.0" y="239.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >emitter follower</text>
+<text x="1160.0" y="260.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >Q3, base R11 1 kΩ</text>
+<rect x="1335" y="162" width="210" height="140" rx="14" fill="#efe6fa" stroke="#6b46c1" stroke-width="2.2"/>
+<text x="1440.0" y="204.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >TIP31C</text>
+<text x="1440.0" y="229.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >low-side switch, Q5</text>
+<text x="1440.0" y="250.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >base R13 || R23 = 50 Ω</text>
+<text x="1440.0" y="271.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >pull-down R15 470 Ω</text>
+<rect x="1615" y="162" width="205" height="140" rx="14" fill="#e8ecef" stroke="#52606d" stroke-width="2.2"/>
+<text x="1717.5" y="214.5" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >TT gear motor M1</text>
+<text x="1717.5" y="239.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >flyback D5 1N4007</text>
+<text x="1717.5" y="260.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >+ C6 100 nF</text>
+<rect x="1779.6" y="150" width="32.4" height="24" rx="12" fill="#6b46c1"/>
+<text x="1795.8" y="167" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VM</text>
+<line x1="645" y1="232.0" x2="715" y2="232.0" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="680.0" y="223.0" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >sense</text>
+<line x1="985" y1="232.0" x2="1055" y2="232.0" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="1020.0" y="223.0" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >out</text>
+<line x1="1265" y1="232.0" x2="1335" y2="232.0" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="1300.0" y="223.0" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >drive</text>
+<line x1="1545" y1="232.0" x2="1615" y2="232.0" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="1580.0" y="223.0" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >sinks</text>
+<rect x="370" y="740" width="1470" height="230" rx="18" fill="#f7f9fb" stroke="#cbd2d9" stroke-width="1.6" stroke-dasharray="3 6"/>
+<text x="390" y="956" font-size="16" font-weight="700" fill="#3e4c59" text-anchor="start" letter-spacing="0.4">RIGHT CHANNEL  |  LM358 half A (pins 1/2/3)  |  BACK driver</text>
+<rect x="395" y="766" width="250" height="140" rx="14" fill="#e3f4e6" stroke="#2f855a" stroke-width="2.2"/>
+<text x="520.0" y="808.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >TCRT5000 IR sensor</text>
+<text x="520.0" y="833.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >U5, ~3 mm above floor</text>
+<text x="520.0" y="854.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >IR LED R2 220 Ω</text>
+<text x="520.0" y="875.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >load R4 + R24 = 20 kΩ</text>
+<rect x="604.6" y="754" width="32.4" height="24" rx="12" fill="#b7791f"/>
+<text x="620.8000000000001" y="771" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VL</text>
+<rect x="715" y="766" width="270" height="140" rx="14" fill="#e1ecfb" stroke="#2b6cb0" stroke-width="2.2"/>
+<text x="850.0" y="808.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >LM358 comparator (U2A)</text>
+<text x="850.0" y="833.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >input R6 10 kΩ</text>
+<text x="850.0" y="854.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >hysteresis R8 + R25 = 200 kΩ</text>
+<text x="850.0" y="875.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >threshold = shared VREF</text>
+<rect x="944.6" y="754" width="32.4" height="24" rx="12" fill="#b7791f"/>
+<text x="960.8000000000001" y="771" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VL</text>
+<rect x="1055" y="766" width="210" height="140" rx="14" fill="#efe6fa" stroke="#6b46c1" stroke-width="2.2"/>
+<text x="1160.0" y="818.5" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >PN2222A</text>
+<text x="1160.0" y="843.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >emitter follower</text>
+<text x="1160.0" y="864.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >Q4, base R12 1 kΩ</text>
+<rect x="1335" y="766" width="210" height="140" rx="14" fill="#efe6fa" stroke="#6b46c1" stroke-width="2.2"/>
+<text x="1440.0" y="808.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >TIP31C</text>
+<text x="1440.0" y="833.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >low-side switch, Q6</text>
+<text x="1440.0" y="854.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >base R14 || R26 = 50 Ω</text>
+<text x="1440.0" y="875.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >pull-down R16 470 Ω</text>
+<rect x="1615" y="766" width="205" height="140" rx="14" fill="#e8ecef" stroke="#52606d" stroke-width="2.2"/>
+<text x="1717.5" y="818.5" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >TT gear motor M2</text>
+<text x="1717.5" y="843.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >flyback D6 1N4007</text>
+<text x="1717.5" y="864.5" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >+ C7 100 nF</text>
+<rect x="1779.6" y="754" width="32.4" height="24" rx="12" fill="#6b46c1"/>
+<text x="1795.8" y="771" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VM</text>
+<line x1="645" y1="836.0" x2="715" y2="836.0" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="680.0" y="827.0" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >sense</text>
+<line x1="985" y1="836.0" x2="1055" y2="836.0" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="1020.0" y="827.0" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >out</text>
+<line x1="1265" y1="836.0" x2="1335" y2="836.0" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="1300.0" y="827.0" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >drive</text>
+<line x1="1545" y1="836.0" x2="1615" y2="836.0" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="1580.0" y="827.0" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >sinks</text>
+<rect x="715" y="465" width="270" height="170" rx="14" fill="#fff4d6" stroke="#b7791f" stroke-width="2.2"/>
+<text x="850.0" y="522.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >Shared threshold (VREF)</text>
+<text x="850.0" y="547.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >R9 10 kΩ - RV1 100 kΩ pot - R10 2 kΩ</text>
+<text x="850.0" y="568.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >RV1 wiper ≈ 1.5 V (row 5)</text>
+<text x="850.0" y="589.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >C9 100 nF filter</text>
+<rect x="944.6" y="453" width="32.4" height="24" rx="12" fill="#b7791f"/>
+<text x="960.8000000000001" y="470" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VL</text>
+<line x1="850.0" y1="465" x2="850.0" y2="302" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="880.0" y="413" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >VREF</text>
+<line x1="850.0" y1="635" x2="850.0" y2="766" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="880.0" y="701" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >VREF</text>
+<rect x="1055" y="465" width="490" height="170" rx="14" fill="#fde9d9" stroke="#c05621" stroke-width="2.2"/>
+<text x="1300.0" y="522.0" font-size="19" font-weight="700" fill="#1f2933" text-anchor="middle" >NE555 astable PWM (U3)</text>
+<text x="1300.0" y="547.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >≈ 130 Hz, duty set by RV2 speed pot (100 kΩ)</text>
+<text x="1300.0" y="568.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >R17 1 kΩ, steering diodes D9 / D10, C10 100 nF</text>
+<text x="1300.0" y="589.0" font-size="14.5" font-weight="400" fill="#52606d" text-anchor="middle" >pin 3 gates the PN2222A collectors of both channels</text>
+<rect x="1486.2" y="453" width="50.8" height="24" rx="12" fill="#c0392b"/>
+<text x="1511.6000000000001" y="470" font-size="13" font-weight="700" fill="#fff" text-anchor="middle" >VBAT</text>
+<line x1="1160" y1="465" x2="1160" y2="302" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="1188" y="413" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >PWM</text>
+<line x1="1160" y1="635" x2="1160" y2="766" stroke="#3e4c59" stroke-width="2.2" marker-end="url(#ah)"/>
+<text x="1188" y="701" font-size="12.5" font-weight="600" fill="#52606d" text-anchor="middle" >PWM</text>
+<rect x="395" y="485" width="250" height="130" rx="12" fill="#ffffff" stroke="#9aa5b1" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="520.0" y="527" font-size="17" font-weight="700" fill="#2f855a" text-anchor="middle" >white  →  motor ON</text>
+<text x="520.0" y="557" font-size="17" font-weight="700" fill="#c0392b" text-anchor="middle" >tape  →  motor OFF</text>
+<text x="520.0" y="585" font-size="13.5" font-weight="400" fill="#52606d" text-anchor="middle" >each side steers itself</text>
+<rect x="395" y="1000" width="1425" height="52" rx="26" fill="#1f2933"/>
+<text x="1107.5" y="1033" font-size="20" font-weight="700" fill="#ffffff" text-anchor="middle" >Comparators decide WHICH motor,  the 555 decides HOW HARD.</text>
+</svg>

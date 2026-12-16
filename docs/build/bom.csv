@@ -1,0 +1,21 @@
+qty,refs,value,kind,description,notes
+2,U4 U5,TCRT5000,Reflective IR sensor,"Bare reflective sensor (LED + phototransistor), not a breakout module","Bare TCRT5000 parts per course rule; mounted on the mini breadboard, lens down, about 3 mm above the floor."
+1,U2,LM358P,IC,Dual op-amp used as two comparators (DIP-8),
+1,U3,NE555P,IC,Bipolar 555 astable PWM (DIP-8),
+2,Q3 Q4,PN2222A,NPN transistor,"Driver stage, emitter follower (TO-92)",Pin order E-B-C; verify with a diode test.
+2,Q5 Q6,TIP31C,NPN transistor,Low-side motor switch (TO-220),Pin order B-C-E (face forward); tab is the collector.
+4,D5 D6 D7 D8,1N4007,Diode,"Logic isolation D7, speed diode D8, motor flyback D5/D6",D7/D8 carry supply current; D5/D6 are flyback.
+2,D9 D10,1N4148,Diode,555 charge/discharge steering D9/D10,Small-signal; steers the 555 timing current through the two halves of RV2.
+4,R13 R14 R23 R26,100 Ohm,Resistor,"TIP31C base resistors, two in parallel per channel (R13||R23, R14||R26 = 50 Ohm)",R13||R23 and R14||R26 are parallel pairs (50 Ohm).
+4,R7 R8 R22 R25,100 kOhm,Resistor,"Hysteresis halves (R7+R22, R8+R25 = 200 k each side)",R7+R22 and R8+R25 are series pairs (200 k hysteresis).
+7,R3 R4 R5 R6 R9 R21 R24,10 kOhm,Resistor,"Sensor load halves (R3+R21, R4+R24 = 20 k each side), comparator input (R5, R6), reference divider top (R9)",R3+R21 and R4+R24 are series pairs (20 k load). R5/R6 are single input resistors.
+3,R11 R12 R17,1 kOhm,Resistor,"PN2222A base resistors (R11, R12), 555 Ra (R17)",
+2,R1 R2,220 Ohm,Resistor,IR LED current limit (one per sensor),
+1,R10,2 kOhm,Resistor,Reference divider bottom,
+2,R15 R16,470 Ohm,Resistor,TIP31C base pull-down,
+2,RV1 RV2,100 kOhm,Potentiometer,"B100K: RV1 threshold (VREF), RV2 speed (PWM duty)",
+7,C4 C6 C7 C8 C9 C10 C11,100 nF (104),Capacitor (non-polar),"Decoupling, VREF filter, motor brush noise, 555 timing and supply (marked 104)",Marked 104.
+2,C3 C5,100 uF,Capacitor (electrolytic),Bulk capacitors on VBAT (C5) and VL (C3),Observe polarity.
+2,M1 M2,TT gear motor,DC motor,"Drive motors (left M1, right M2)",
+1,BT1,4 x AA,Battery,"4 x AA alkaline holder, 6.44 V open circuit when fresh",
+1,SW1,SPST,Switch,"Chassis rocker switch, in the negative lead",
