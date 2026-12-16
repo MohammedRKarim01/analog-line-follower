@@ -2,16 +2,16 @@
 
 # All-Analog Line-Following Robot
 
-**A line follower built entirely from discrete analog parts: no microcontroller, no code. It is designed, simulated, verified and documented like a real hardware product.**
+**A line follower built entirely from discrete analog parts: no microcontroller, no firmware. It is designed, simulated, verified and documented like a real hardware product.**
 
-[![verify](https://img.shields.io/badge/verification-make%20verify-2ea44f)](verification/VERIFICATION.md)
+<!-- After the first push, add the live CI badge: [![verify](https://github.com/<user>/<repo>/actions/workflows/verify.yml/badge.svg)](https://github.com/<user>/<repo>/actions/workflows/verify.yml) -->
 ![KiCad](https://img.shields.io/badge/KiCad-7-314cb0)
 ![ngspice](https://img.shields.io/badge/ngspice-42-orange)
 ![LTspice](https://img.shields.io/badge/LTspice-wired%20schematics-blue)
 ![license](https://img.shields.io/badge/license-MIT-lightgrey)
 
 <p align="center">
-  <img src="media/track_run.gif" alt="The robot following a curved tape track" width="260">
+  <img src="media/track_run.gif" alt="The robot following a curved tape track" width="240">
   &nbsp;&nbsp;
   <img src="media/figures/block_diagram.png" alt="System block diagram" width="560">
 </p>
@@ -23,23 +23,25 @@ CSULB **CECS 311** final project (Dec 2026). Two TCRT5000 reflective sensors →
 ## Highlights
 
 - **One source of truth.** A single Python netlist ([`design/circuit.py`](design/circuit.py), 52 parts, 33 nets) *generates* the KiCad schematic, the wired LTspice schematics, every ngspice deck and the BOM. Nothing is drawn twice, so nothing can drift.
-- **Verified, not just drawn.** KiCad's own netlist export matches the canonical netlist pin for pin. The LTspice schematic is parsed, re-netlisted and re-simulated, and agrees with the reference within 0.01 %. One command, [`verify_all.py`](verification/verify_all.py), checks everything, including that every number in the report equals the simulation output. It runs on every push via GitHub Actions.
-- **Simulated like a product.** 9 ngspice analyses on the full robot: operating points across battery life, the hysteresis loop, sensor-reflectance limits, the PWM sweep, motor start-up, the line crossing at fresh and weak cells (**0 false triggers**), a battery-life sweep and a 200-run Monte Carlo over part tolerances.
+- **Verified, not just drawn.** KiCad's own netlist export matches the canonical netlist pin for pin. The LTspice schematic is parsed, re-netlisted and re-simulated, and agrees with the reference within 0.01 %. One command, [`verify_all.py`](verification/verify_all.py), runs every check, including that every simulation and calculation value published in the docs is current with the result files. It runs on every push via GitHub Actions.
+- **Simulated like a product.** 9 ngspice analyses (most on the full robot): operating points across battery life, the hysteresis loop, sensor-reflectance limits, the PWM sweep, motor start-up, the line crossing at fresh and weak cells (**0 false triggers**), a battery-life sweep and a 200-run Monte Carlo over part tolerances.
 - **Every value has a source.** Each parameter is tagged *measured*, *datasheet*, *design*, *calibrated* or *estimate*. Hand calculations are compared with simulation and with bench measurements ([calc vs sim](docs/design/calc_vs_sim.md)).
 - **Honest engineering record.** A dated [project log](docs/history/project-log.md), the [design decisions](docs/history/design-history.md) across 3 revisions, a [debugging log](data/debug_log.csv) including a 5-hour wiring fault and a swap test, and a [to-measure list](data/todo_measurements.csv) for the values still estimated.
-- **Design review found a real issue.** Simulation showed the motor rail floating when PWM switches both motors off (spikes to 92 V in the model). One 100 nF capacitor removes it ([details](docs/report/REPORT.md#design-review-finding-motor-rail-capacitor)).
+- **Independently audited.** A fresh reviewer re-ran the work before release ([audit](verification/AUDIT_2026-12-16.md)). It caught a solver-tolerance artifact (a false 92 V spike), a battery-limit bug and a mis-paired calibration. All were fixed, and the design review that remains (no bypass capacitor on the motor rail) is [documented](docs/report/REPORT.md#design-review-the-motor-rail-has-no-bypass-capacitor).
 
 ## Results at a glance
 
+The track run is the hardware evidence. The electrical figures are **simulated or hand-calculated** for the Rev C build; the bench readings that would confirm them are [listed here](data/todo_measurements.csv).
+
 | | |
 |---|---|
-| Track test | Replica track (S-bend + two sharp curves) completed end to end, line never lost |
-| Comparator trip points | 1.71 V rise / 1.19 V fall: 0.52 V of hysteresis |
-| Sensor margins | white needs CTR ≥ 0.44 %, tape must be ≤ 0.32 % (×4.6 / ×3.2 margin on the estimates) |
+| Track test (video) | Replica track (S-bend + two sharp curves) completed end to end in the recorded run |
+| Comparator trip points | 1.71 V rise / 1.09 V fall: 0.62 V of hysteresis |
+| Sensor margins | white needs CTR ≥ 0.44 %, tape must be ≤ 0.31 % (×4.6 / ×3.1 margin on the estimates) |
 | PWM speed control | 125–145 Hz, 6–95 % duty |
-| Motor drive | TIP31C base 33 mA, VCE(sat) 69 mV; worst Monte-Carlo base drive 31 mA |
-| Battery | works to ≈ 4.4 V under load; change cells below 4.6 V (worst-case parts) |
-| Run time | ≈ 5 h on alkaline AAs (estimate) |
+| Motor drive | TIP31C base 44 mA, VCE(sat) 66 mV; Monte Carlo base drive 47 mA nominal, 40 mA worst |
+| Battery | all checks pass to 4.58 V under load; change cells below 4.6 V (NE555 supply limit) |
+| Run time | ≈ 3–5 h on alkaline AAs (estimate) |
 
 <p align="center">
   <img src="media/figures/sim_line_crossing_fresh.png" alt="Full-robot line-crossing simulation" width="720">

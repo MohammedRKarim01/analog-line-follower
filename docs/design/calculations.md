@@ -273,7 +273,7 @@ $$= 5.22 - 1.72 = \mathbf{3.505\,V}$$
 $$M_t = V_{fall} - V_{s0,tape}$$
 $$= 1.08 - 0.384 = \mathbf{0.6927\,V}$$
 
-**Robustness reading.** The robot tracks flawlessly, so the real tape CTR is below $CTR_{tape,max}$ and the real white CTR above $CTR_{white,min}$. The two estimates (0.02 and 0.001) sit 4.5× and 2.8× away from those limits.
+**Robustness reading.** The robot followed the replica track in the recorded run, which implies the real tape CTR is below $CTR_{tape,max}$ and the real white CTR above $CTR_{white,min}$ on that surface. The two estimates (0.02 and 0.001) sit 4.5× and 2.8× away from those limits.
 
 **LM358 + input over white (output high)**
 
@@ -478,7 +478,7 @@ M17 gives a 1.84 V drop, close to the 1.7 V datasheet figure (VBAT was not logge
 
 **Measured loaded VBAT (M18 = 5.3 V).** Solving $V_{BAT}$ = 5.3 V for $R_{bat}$ with the average-current model:
 
-A fresh 4×AA pack is ~0.6–1.2 Ω including holder and switch, so 5.3 V is best explained by a reading taken during start-up / heavy load rather than steady running — see the simulation calibration (analysis H).
+A fresh 4×AA pack is typically ~0.6–1.2 Ω including holder and switch, so the steady-running fit is high. Both values are kept as bounding cases. The likelier cause is that the estimated motor model (7 Ω winding) under-predicts the real TT-motor current; measuring VBAT, VL and motor current together (todo T04) resolves it. See the simulation calibration (analysis H).
 
 ## Summary of key results
 

@@ -10,19 +10,21 @@ date: "December 16, 2026"
 
 # Summary
 
-This robot follows a black tape line using only discrete analog parts: no microcontroller, no programmable device and no premade module. Two TCRT5000 reflective sensors feed an LM358 used as two comparators with hysteresis. Each comparator drives a PN2222A and TIP31C pair that switches one gear motor. An NE555 astable gates both drivers, so the speed is adjustable. The robot runs from one 4×AA pack, with no regulator.
+This robot follows a black tape line using only discrete analog parts: no microcontroller, no firmware, no programmable device and no premade module. Two TCRT5000 reflective sensors feed an LM358 used as two comparators with hysteresis. Each comparator drives a PN2222A and TIP31C pair that switches one gear motor. An NE555 astable gates both drivers, so the speed is adjustable. The robot runs from one 4×AA pack, with no regulator.
 
-| | Result |
-|---|---|
-| Track test | Completed a replica track (S-bend and two sharp curves) end to end without losing the line ([video](../../media/video/track_run.mp4)) |
-| Design size | 52 parts, 33 nets, one canonical netlist |
-| Schematics | KiCad (verified pin-for-pin by KiCad's own netlister) and wired LTspice (verified by re-simulation) |
-| Simulation | 200-run Monte Carlo and a battery-life sweep, 9 analyses in all, plus a line crossing at fresh and weak cells: zero false triggers |
-| Comparator thresholds | rise 1.71 V, fall 1.19 V (0.52 V hysteresis) |
-| PWM speed control | 125–145 Hz, duty 6–95 % |
-| Battery | works down to about 4.4 V under load (typical parts). Change cells below 4.6 V (worst-case parts) |
+| | Result | Source |
+|---|---|---|
+| Track test | Completed a replica track (S-bend and two sharp curves) end to end without losing the line ([video](../../media/video/track_run.mp4)) | recorded run |
+| Design size | 52 parts, 33 nets, one canonical netlist | design |
+| Schematics | KiCad (checked pin-for-pin against KiCad's own netlist export) and wired LTspice (checked by re-simulation) | verification |
+| Line crossing | zero false triggers at fresh and weak cells | simulated |
+| Comparator thresholds | rise 1.71 V, fall 1.09 V (0.62 V hysteresis, unloaded sensor voltage) | simulated + hand calc |
+| PWM speed control | 125–145 Hz, duty 6–95 % over the pot | simulated + hand calc |
+| Battery | passes every check down to 4.58 V under load. Change cells below 4.6 V (NE555 supply limit) | simulated |
 
-The key fix was mechanical, not electrical. The first discrete IR pairs sat 6–8 mm high with their lenses sideways, and the robot drove straight over the tape. TCRT5000s mounted lens-down at about 3 mm made it track flawlessly.
+**Status of the evidence.** The Rev C robot's behaviour is shown by the recorded track run. Its electrical figures are simulated or hand-calculated: the measurements in this report were taken on 2026-12-12 with the earlier discrete sensors. The readings that would confirm the Rev C numbers are listed in [todo_measurements.csv](../../data/todo_measurements.csv).
+
+The key fix was mechanical, not electrical. The first discrete IR pairs sat 6–8 mm high with their lenses sideways, and the robot drove straight over the tape. With TCRT5000s mounted lens-down at about 3 mm, it followed the replica track end to end.
 
 ![Track run on a replica course (frames from the demo video)](../../media/figures/track_filmstrip.jpg)
 
@@ -30,21 +32,23 @@ The key fix was mechanical, not electrical. The first discrete IR pairs sat 6–
 
 The assignment: build a line-following robot entirely from analog components that follows 3M black electrical tape on white poster board, runs on batteries, and uses no microcontrollers, FPGAs, programmable devices or premade boards. The report must let anyone rebuild the robot, show every calculation needed to understand it, include LTspice models and an original schematic drawn in a PCB tool, and include photos and a conclusion.
 
+**Timeline.** The course deadline was 2026-12-13. The sensor fix that produced Rev C (2026-12-16) and this repository were completed afterwards. The dated record is in the [project log](../history/project-log.md).
+
 | Requirement | How it is met | Where |
 |---|---|---|
 | Analog only, no programmable devices | LM358, NE555, BJTs, diodes, R/C only | [schematic](../../hardware/kicad/LineFollower_schematic.pdf) |
 | No premade boards or modules | TCRT5000 used as a bare 4-pin part, not a breakout board | [BOM](../build/BOM.md) |
-| Battery powered | one 4×AA pack | §3.1 |
-| Calculations | every stage below; full derivations in [calculations.md](../design/calculations.md) | §3 |
+| Battery powered | one 4×AA pack | Power |
+| Calculations | every stage below; full derivations in [calculations.md](../design/calculations.md) | Circuit design and calculations |
 | LTspice models | wired whole-robot schematic + 4 block benches | [hardware/ltspice](../../hardware/ltspice/README.md) |
 | Original PCB-tool schematic | KiCad 7, generated from the canonical netlist | [hardware/kicad](../../hardware/kicad/README.md) |
-| Construction, photos, testing | §5–6 | |
+| Construction, photos, testing | | Construction; Testing and results |
 
 # How it works
 
 ![System block diagram](../../media/figures/block_diagram.png)
 
-The robot straddles the tape, with one sensor on each side of it. While both sensors see white, both motors run and the robot drives straight. When the robot drifts, one sensor moves onto the tape and its comparator switches its own motor off. The other wheel keeps driving, so the robot pivots back over the line.
+The robot straddles the tape, with one sensor on each side of it. While both sensors see white, both motors run and the robot drives straight. When the robot drifts, one sensor moves onto the tape and its comparator switches its own motor off. The other wheel keeps driving, which turns the robot back toward the line.
 
 | Left sensor | Right sensor | Left motor | Right motor | Robot |
 |---|---|---|---|---|
@@ -57,25 +61,25 @@ The comparators decide *which* motor runs, and the 555 decides *how hard*.
 
 # Circuit design and calculations
 
-All values are the as-built values. The full derivations, with every substitution shown, are in [calculations.md](../design/calculations.md). Quoted inputs come from [`design/parameters.py`](../../design/parameters.py), where each one is tagged as measured, datasheet, design value or estimate.
+All values are the as-built values. The full derivations, with every substitution shown, are in [calculations.md](../design/calculations.md). Quoted inputs come from [`design/parameters.py`](../../design/parameters.py), where each one is tagged as measured, datasheet, design value, calibrated or estimate.
 
 ## Power
 
 BT1 (4×AA) feeds VBAT directly. SW1 sits in the negative lead. The 7805 from the original plan was dropped: it needs about 2 V of headroom, and four AA cells give at most about 6.4 V. Instead:
 
-* **D7 (1N4007) + C3 (100 µF)** make the logic rail VL ≈ VBAT − 0.7 V. When the motors start and VBAT dips, D7 blocks and C3 holds VL up: 1.2 ms for a 0.5 V droop at the logic load.
-* **The design is ratiometric.** The LED current, the sensor voltage and VREF all come from VL, so they scale together as the cells drain. That is why an unregulated rail works.
+* **D7 (1N4007)** feeds the logic rail, VL ≈ VBAT − 0.7 V. **C3 (100 µF)** smooths brush spikes and PWM edges on VL. It holds VL within 0.5 V for only about 1.2 ms, so it does not bridge a whole PWM on-phase or the motor start-up surge: VL follows VBAT down during those.
+* **Approximately ratiometric.** VREF is a fixed fraction of VL, and the LED drive and the comparator's high level also fall as VL falls (each with a fixed offset), so the thresholds and the signals drop together as the cells drain. That is why an unregulated rail works. The tracking is not exact: on weak cells the reflectance window between "white" and "tape" narrows (see Battery life).
 * **D8 (1N4007)** in series with the motor rail VM drops about 0.7 V for a fixed slow-down. It was fitted before the 555 existed and was left in.
 
-Fresh-cell operating point (simulated): VBAT 6.16 V, VL 5.44 V, VM 5.15 V, total battery current 281 mA.
+Fresh-cell operating point (simulated): VBAT 6.15 V, VL 5.43 V, VM 5.14 V, total battery current 288 mA.
 
 ## IR sensor (TCRT5000)
 
 The TCRT5000 holds an IR LED and a phototransistor side by side behind an optical barrier. The LED current is set by R1 = 220 Ω:
 
-$$I_F = \frac{V_L - V_F}{R_1} = \frac{ 5.44\ \text{V} - 1.2\ \text{V} }{220\ \Omega} = 19.3\ \text{mA}$$
+$$I_F = \frac{V_L - V_F}{R_1} = \frac{ 5.42\ \text{V} - 1.2\ \text{V} }{220\ \Omega} = 19.2\ \text{mA}$$
 
-The reflected light sets the phototransistor current, $I_E = \text{CTR}\cdot I_F$. The 20 kΩ load (R3 + R21) turns that current into the sensor voltage $V_S = I_E R_E$. Only about 262 µA is needed to saturate the 20 kΩ load, which corresponds to a surface CTR of 1.4 %. Over white at 3 mm, the sensor therefore sits close to VL (5.29 V simulated). Over tape it drops to 0.37 V (simulated with an estimated tape CTR of 0.1 %).
+The reflected light sets the phototransistor current, $I_E = \text{CTR}\cdot I_F$. The 20 kΩ load (R3 + R21) turns that current into the sensor voltage $V_S = I_E R_E$. Only about 261 µA is needed to saturate the 20 kΩ load, which corresponds to a surface CTR of 1.4 %. Over white at 3 mm the sensor is therefore expected to sit close to VL (5.29 V simulated). Over tape it drops to 0.37 V (simulated with an estimated tape CTR of 0.1 %).
 
 **Why 3 mm matters.** The TCRT5000 responds most strongly at about 2.5 mm. Reflected IR falls off quickly with distance. A higher sensor also sees a wider spot, picks up more ambient light and blurs the tape edge. At 6–8 mm with sideways lenses, the old sensors could not reliably tell the tape from white. At 3 mm the TCRT5000 makes this a near-digital signal.
 
@@ -85,31 +89,31 @@ The reflected light sets the phototransistor current, $I_E = \text{CTR}\cdot I_F
 
 $$V_{REF} = V_L\,\frac{R_{10} + x}{R_9 + R_{V1} + R_{10}}$$
 
-where x is the pot resistance below the wiper. The adjustment range is 0.10–4.95 V. The pot is set to VREF ≈ 1.5 V. C9 (100 nF) filters the wiper, with a corner at 71 Hz.
+where x is the pot resistance below the wiper. The adjustment range is 0.10–4.94 V. The build notes set VREF to about 1.5 V. It was last measured on 2026-12-12, before the sensor swap, and should be re-measured. With saturating sensors, the midpoint *in volts* of the white and tape readings would be near 2.8 V. 1.5 V instead puts the switching point at a surface CTR of about 0.28–0.45 %. That is close to the geometric midpoint of the estimated tape (0.1 %) and white (2 %) reflectances, which suits a sensor whose output spans decades of light. C9 (100 nF) filters the wiper, with a corner at 71 Hz.
 
-**Comparators.** Each LM358 half compares its sensor (through R5/R6 = 10 kΩ, on the + input) with VREF (on the − input). Over white the output is high (3.59 V), and over tape it is low (0.05 V).
+**Comparators.** Each LM358 half compares its sensor (through R5/R6 = 10 kΩ, on the + input) with VREF (on the − input). Over white the output is high (4.25 V, simulated), and over tape it is low (0.05 V). The model's high level is VL − 1.1 V, calibrated from the 4.4 V comparator reading taken with VL = 5.5 V on 2026-12-12.
 
-**Hysteresis.** R7 + R22 (200 kΩ) feed the output back to the + input, which gives two trip points. Measured on the sensor node (rows 15/25), with $k = R_5/(R_7+R_{22}) = 0.05$:
+**Hysteresis.** R7 + R22 (200 kΩ) feed the output back to the + input, which gives two trip points. Referred to the sensor node (rows 15/25), with $k = R_5/(R_7+R_{22}) = 0.05$:
 
-$$V_{rise} = V_{REF}(1+k) - k\,V_{OL} = 1.57\ \text{V} \qquad V_{fall} = V_{REF}(1+k) - k\,V_{OH} = 1.39\ \text{V}$$
+$$V_{rise} = V_{REF}(1+k) - k\,V_{OL} = 1.57\ \text{V} \qquad V_{fall} = V_{REF}(1+k) - k\,V_{OH} = 1.36\ \text{V}$$
 
-Because the phototransistor behaves as a current source into R_E, the meaningful quantity is the *unloaded* sensor voltage $I_E R_E$, which includes the 20 kΩ source resistance. Referred to that voltage, the thresholds are 1.71 V rising and 1.19 V falling, a **0.52 V** hysteresis band (simulated; hand calculation 1.72 / 1.18 V).
+Because the phototransistor behaves as a current source into R_E, the meaningful quantity is the *unloaded* sensor voltage $I_E R_E$, which includes the 20 kΩ source resistance. Referred to that voltage, the thresholds are 1.71 V rising and 1.09 V falling, a **0.62 V** hysteresis band (simulated; hand calculation 1.72 / 1.08 V).
 
 ![Hysteresis loop of one channel (ngspice)](../../media/figures/sim_hysteresis.png)
 
-**Margins.** Over white the sensor clears the rising trip by 3.5 V. Over tape it sits 0.79 V below the falling trip. Turned around, the robot needs a white surface with CTR ≥ 0.44 % and tape with CTR ≤ 0.32 %. The estimates used (2 % and 0.1 %) clear these limits by ×4.6 and ×3.2.
+**Margins.** Over white the sensor clears the rising trip by 3.5 V. Over tape it sits 0.69 V below the falling trip. Turned around, on fresh cells the robot needs a white surface with CTR ≥ 0.44 % and tape with CTR ≤ 0.31 %. The estimates used (2 % and 0.1 %) clear these limits by ×4.6 and ×3.1. These are margins on estimates, so measuring the real readings (T01, T02) is the next step.
 
 ![Sensor voltage vs surface reflectance, with the trip points](../../media/figures/sim_sensor_ctr.png)
 
-**LM358 input range.** Over white, the + input (≈5.2 V) is above the LM358's specified common-mode limit of VL − 1.5 V ≈ 3.9 V. TI's datasheet says the output phase stays correct as long as at least one input is in range. Here VREF always is, so the output still goes high correctly.
+**LM358 input range.** Over white the + input (≈5.2 V) is above the LM358's specified common-mode limit of VL − 1.5 V ≈ 3.9 V. TI's LM358 datasheet (Input Common-Mode Range) says the output phase stays correct as long as at least one input is in range, and TI note SLOA277 says the same for comparator use. VREF is always in range, so the output correctly goes high. The behavioural SPICE model does not model this limit. A 10 kΩ load would keep the white level inside the range.
 
 ## Motor driver
 
-An LM358 can source only about 20 mA, but a TIP31C needs tens of milliamps of base current to switch a motor that draws up to 0.58 A at start. Each channel is therefore a two-transistor cascade: LM358 output → R11 (1 kΩ) → Q3 PN2222A emitter follower → R13‖R23 (50 Ω) → Q5 TIP31C base, with R15 (470 Ω) pulling the base down. The motor sits between VM and the TIP31C collector (low-side switch).
+An LM358 can source only about 20 mA, but a TIP31C needs tens of milliamps of base current to switch a motor whose start-up current is several hundred milliamps (0.58 A in the motor model, an estimate). Each channel is therefore a two-transistor cascade: LM358 output → R11 (1 kΩ) → Q3 PN2222A emitter follower → R13‖R23 (50 Ω) → Q5 TIP31C base, with R15 (470 Ω) pulling the base down. The motor sits between VM and the TIP31C collector (low-side switch).
 
-$$I_{B5} = \frac{V_{E3} - V_{BE5}}{50\ \Omega} - \frac{V_{BE5}}{470\ \Omega} = 36.5\ \text{mA (hand)},\quad 33.3\ \text{mA (sim)}$$
+$$I_{B5} = \frac{V_{E3} - V_{BE5}}{50\ \Omega} - \frac{V_{BE5}}{470\ \Omega} = 48.6\ \text{mA (hand)},\quad 44.2\ \text{mA (sim)}$$
 
-That gives a forced β of 17 at start-up and 5 while running, both below the TIP31C's guaranteed minimum β of 25, so the transistor is driven hard into saturation (VCE ≈ 69 mV). Q3 dissipates 34 mW on average (PN2222A rating 625 mW). D5/D6 (1N4007) clamp the collector at turn-off to about 0.8 V above VM. C6/C7 (100 nF) absorb brush noise.
+That gives a forced β of 13 at start-up and 4 while running. Both are below the TIP31C's guaranteed minimum β of 25, so while running the transistor sits deep in saturation (VCE ≈ 66 mV, simulated). At the start-up surge, a minimum-gain TIP31C can briefly leave saturation (VCE up to 0.27 V in the tolerance study). Q3 dissipates 27 mW on average (PN2222A rating 625 mW). D5/D6 (1N4007) clamp the collector at turn-off to about 0.8 V above VM. C6/C7 (100 nF) absorb brush noise.
 
 ## PWM speed control (NE555)
 
@@ -120,20 +124,26 @@ $$t_H \approx 0.693\,(R_{17}+R_x)\,C_{10},\qquad t_L \approx 0.693\,R_y\,C_{10},
 | | Hand (ideal diodes) | Hand (diode drops) | Simulated |
 |---|---|---|---|
 | Frequency at the running setting | 143 Hz | 128 Hz | 128 Hz |
-| Duty at the running setting | 59.4 % | 60.4 % | 59.7 % |
-| Range over the pot | | | 125–145 Hz, 6–95 % |
+| Duty at the running setting | 59.4 % | 60.5 % | 59.7 % |
+| Range over Rx = 5–95 kΩ | | | 125–145 Hz, 6–95 % |
 
-The PWM period (7.8 ms) is much longer than the motor's electrical time constant L/R (0.29 ms), so current flows in pulses. It is far shorter than the mechanical time constant (80 ms), so the wheel speed stays smooth. At the running setting the wheels turn at 88 % of full-duty speed. The simulated 555 high time at Rx = 5 kΩ (0.408 ms) matches the 0.4106 ms read from the LTspice model with cursors.
+The PWM period (7.8 ms) is much longer than the motor's electrical time constant L/R (0.29 ms), so current flows in pulses. It is far shorter than the mechanical time constant (80 ms), so the wheel speed stays smooth. At the running setting the wheels turn at 88 % of full-duty speed (simulated). As a cross-check, the simulated 555 high time at Rx = 5 kΩ (0.408 ms) agrees with the 0.4106 ms read with cursors from an earlier LTspice model of the same timer stage.
 
 ![555 frequency and duty vs speed-pot position](../../media/figures/sim_pwm_sweep.png)
 
 ## Power budget
 
-Average battery current is about 303 mA, mostly the motors. AA alkalines deliver about 1.5 Ah at this drain, giving roughly 4.9 h of driving.
+Average battery current is about 317 mA, mostly the motors. AA alkalines deliver roughly 1.0–1.5 Ah at this drain before reaching the cell-change point, so expect about 3–5 h of driving (estimate).
 
 # Simulation and verification
 
-**Method.** Every simulation deck is *generated* from the same canonical netlist ([`design/circuit.py`](../../design/circuit.py)) that generates the KiCad and LTspice schematics, so the simulated circuit is the built circuit. Behavioural models ([`robot_models.lib`](../../simulation/models/robot_models.lib)) are shared by ngspice and LTspice: an LM358 calibrated to the measured output swing, an NE555, a TCRT5000 whose surface reflectance is a control voltage, and an electrical model of the TT motor.
+**Method.** Every simulation deck is *generated* from the same canonical netlist ([`design/circuit.py`](../../design/circuit.py)) that generates the KiCad and LTspice schematics, so the simulated circuit is the built circuit. Behavioural models ([`robot_models.lib`](../../simulation/models/robot_models.lib)) are shared by ngspice and LTspice: an LM358 calibrated to the measured output levels, an NE555, a TCRT5000 whose surface reflectance is a control voltage, and an electrical model of the TT motor (estimated, not yet validated). The simulation-only elements are labelled as such in every deck:
+
+* the battery's internal resistance;
+* sources standing in for the floor under each sensor;
+* a 100 kΩ resistor from each TIP31C collector to ground. When both switches are off, the motor loop is otherwise held only by junction capacitance, and these resistors give the solver a DC path.
+
+The solver runs at `reltol = 1e-4`. The independent review found that a looser setting produced false voltage spikes (see the design-review section).
 
 ## Full robot crossing the line
 
@@ -141,18 +151,38 @@ The left sensor crosses the tape from 300 to 400 ms, with the 555 at 60 % duty.
 
 ![Full-robot line crossing, fresh cells](../../media/figures/sim_line_crossing_fresh.png)
 
-* The left comparator switches **exactly twice**: off at 304.5 ms and on at 400.9 ms. The right comparator never switches. There are no false triggers from motor start, PWM ripple (0.55 V p-p on VL) or supply dips.
-* The same holds on weak cells: 2 and 0 transitions, with VL dipping to 3.34 V, still above the LM358's 3 V minimum.
+* The left comparator switches **exactly twice**: off at 304.6 ms and on at 400.9 ms. The right comparator never switches. There are no false triggers from motor start, PWM ripple (0.56 V p-p on VL) or supply dips.
+* The same holds on weak cells: 2 and 0 transitions, with VL dipping to 3.04 V, still above the LM358's 3 V minimum.
+* The tape edges in this test take 5 ms, so it does not probe chatter on a very slow edge. The hysteresis loop above covers that case.
 
 ## Battery life
 
-The battery EMF was swept from 6.44 V down to 4.0 V, with internal resistance rising from 1 Ω to 3 Ω. Steering stays correct throughout. The first failure is the motor drive: at EMF 4.41 V (about 4.0 V under load) the TIP31C leaves saturation. With worst-case parts (TIP31C β = 25), the base drive falls short of the 7.1 mA needed for the on-phase motor current at about 4.55 V. Hence the rule: **change cells when VBAT, measured with the motors running, falls below 4.6 V.**
+The battery EMF was swept from 6.44 V down to 4.0 V, with internal resistance rising from 1 Ω to 3 Ω. Each point is checked for:
+
+* correct steering;
+* VL ≥ 3 V (LM358);
+* loaded VBAT ≥ 4.5 V (NE555 rated supply);
+* TIP31C saturation;
+* the white and tape margins.
+
+Steering stays correct at every point. All checks pass down to EMF 5.02 V (4.58 V under load). The first failure is at EMF 4.81 V: NE555 below its rated 4.5 V supply (VBAT 4.37 V). On weak cells the reflectance window narrows: the comparator needs CTR ≥ 0.49 % for white and ≤ 0.40 % for tape, against 0.44 / 0.31 % on fresh cells.
+
+The binding limit is the NE555's rated 4.5 V minimum supply, which loaded VBAT reaches at an EMF of about 4.94 V. The TIP31C stays saturated throughout the sweep. As a worst-case cross-check, a TIP31C at its minimum β of 25 needs 7.0 mA of base drive for the fresh-cell on-phase motor current. Its base drive falls below that only at about 3.73 V, which is below the NE555 limit. The stricter of the two sets the rule: **change cells when VBAT, measured with the motors running, falls below 4.6 V.**
 
 ![Battery-life sweep](../../media/figures/sim_battery_sweep.png)
 
 ## Tolerances (Monte Carlo)
 
-200 runs varied every resistor by ±5 %, the VREF setting by ±50 mV, the TIP31C β over 25–60 and the PN2222A β over 75–300. Rising trip: 1.60–1.84 V. Falling trip: 1.07–1.33 V. Hysteresis never narrower than 0.50 V. Lowest TIP31C base current while running: 30.9 mA. Runs with chatter or a wrong output: **0**.
+200 runs of a reduced, single-channel deck varied every resistor by ±5 %, the VREF setting by ±50 mV, the TIP31C β over 25–60 and the PN2222A β over 75–300. The deck uses ideal DC rails, so it has no PWM ripple, and it does not vary the TCRT5000 gain (datasheet spread ×4, covered instead by the reflectance analysis above). Results:
+
+| Quantity | Range over the runs |
+|---|---|
+| Rising trip | 1.60–1.84 V |
+| Falling trip | 0.97–1.24 V |
+| Hysteresis width | ≥ 0.591 V |
+| TIP31C base current while running | ≥ 40.2 mA (nominal 47.0 mA) |
+| TIP31C VCE at start-up current | up to 0.27 V (low-β parts) |
+| Runs with chatter or a wrong output | **0** (95 % upper bound on the failure rate ≈ 1.5 %) |
 
 ![Monte Carlo distributions](../../media/figures/sim_monte_carlo.png)
 
@@ -162,41 +192,45 @@ Every hand-calculated quantity was compared with simulation. 29 of 31 agree with
 
 | Quantity | Hand | Simulated | Measured |
 |---|---|---|---|
-| VREF | 1.50 V | 1.50 V | 1.5 V (set) |
-| Comparator output low | 0.050 V | 0.050 V | 0.055 / 0.045 V |
-| 555 output high | – | 4.10 V (loaded) | 0 to 4.6 V (unloaded) |
-| IR LED current | 19.3 mA | 19.1 mA | – |
-| TIP31C base current | 36.5 mA | 33.3 mA | – |
+| VREF | 1.50 V (set point; model input) | 1.50 V | 1.5 V (12-12, old sensors) |
+| Comparator output low | 0.050 V (model input) | 0.050 V | 0.055 / 0.045 V |
+| 555 output high | – | 4.02 V (loaded) | 0 to 4.6 V (unloaded) |
+| IR LED current | 19.2 mA | 19.1 mA | – |
+| TIP31C base current | 48.6 mA | 44.2 mA | – |
 | PWM frequency | 128 Hz | 128 Hz | – |
 
-**Model calibration.** The pack read 5.3 V "under load". Reproducing that during steady running needs a 4.9 Ω pack, far more than fresh alkalines have. The reading most likely caught the motor start-up surge, so the model keeps 1 Ω. The remaining TCRT5000 inputs are estimates until they are measured on the robot ([to-measure list](../../data/todo_measurements.csv)).
+**Model calibration, and what is still open.** The pack read 5.3 V with fresh cells and the motors running. The model with a 1 Ω pack predicts 6.15 V. Reproducing 5.3 V needs 4.7 Ω, which is more than fresh alkalines plus a holder and switch normally have. The likelier explanation is that the estimated motor model draws less current than the real TT motors. The report treats 1 Ω and 4.7 Ω as two bounding cases. Measuring VBAT, VL and the motor current together (T04) would settle it, and the TCRT5000 readings (T01–T03) would replace the sensor estimates.
 
 ## Schematic verification
 
 | Check | Result |
 |---|---|
-| KiCad netlist (exported by `kicad-cli`) vs canonical netlist | 52 parts, 33 nets, 0 missing, 0 extra |
+| KiCad netlist (exported fresh by `kicad-cli`) vs canonical netlist | 52 parts, 33 nets, 0 missing, 0 extra |
 | KiCad structural checks (dangling wires, unconnected pins, junctions, crossings) | all pass |
 | LTspice whole-robot schematic: topology vs canonical | 52 parts, 33 nets match |
 | LTspice schematic re-simulated vs a deck written from the netlist | every compared quantity agrees within 0.01 % |
 
-[`verification/verify_all.py`](../../verification/verify_all.py) runs all of these, plus BOM, document-link and number-consistency checks, on every push via GitHub Actions.
+[`verification/verify_all.py`](../../verification/verify_all.py) runs all of these, plus BOM and document-link checks, and confirms that every simulation and calculation value published in this report is current with the result files. GitHub Actions runs it on every push. The LTspice files were verified structurally and in ngspice; they have not yet been opened in LTspice itself.
 
-## Design-review finding: motor-rail capacitor
+## Design review: the motor rail has no bypass capacitor
 
-The full-robot simulation exposed one weakness. D8 isolates the motor rail VM from VBAT, and C6/C7 sit *across* the motors, so nothing ties VM to ground. When the 555 turns both TIP31Cs off at the same instant, the motor loops float and only picofarads of junction capacitance hold them. In simulation, the transistors' turn-off charge then kicks VM to **92 V** for microseconds, with the collector reaching 93 V. The TIP31C is rated for 100 V.
+D8 isolates the motor rail VM from VBAT, and C6/C7 sit *across* the motors, so no capacitor ties VM to ground. When the 555 turns both TIP31Cs off together, the motor loops are referenced only through D8 and junction capacitance. VM then rides above the battery until the next on-phase.
 
-| VM to GND | Peak VM | Peak collector | Wheel speed at 300 ms |
-|---|---|---|---|
-| none (as built) | 92.1 V | 92.9 V | 3.33 V |
-| 100 nF | 6.7 V | 7.1 V | 3.33 V |
-| 10 µF | 5.9 V | 6.2 V | 3.34 V |
+| Case | Peak VM | Peak VM above VBAT (running) | Peak TIP31C collector | Wheel speed at 300 ms |
+|---|---|---|---|---|
+| as built | 7.50 V | 1.32 V | 7.92 V | 3.33 V |
+| + 100 nF VM→GND | 6.81 V | 0.63 V | 7.15 V | 3.33 V |
+| + 10 µF VM→GND | 5.91 V | -0.48 V | 6.25 V | 3.34 V |
+| + 10 µF ∥ 100 nF | 5.90 V | -0.48 V | 6.25 V | 3.34 V |
 
-The robot works as built: the simulated spike comes from the model's charge storage into an otherwise floating node, and the real circuit has more parasitic paths. Even so, one 100 nF capacitor from left-board row 16/17 to the blue rail removes it at no cost to behaviour. This is the first change for Rev D ([`eco_vm_cap.py`](../../simulation/scripts/eco_vm_cap.py)).
+
+The effect is modest. VM rises about 1.3 V above the battery, far below anything that could harm the parts, and the robot works as built. A 100 nF capacitor alone halves that rise. 10 µF pins VM below VBAT and leaves the wheel speed unchanged. A bypass capacitor (10 µF electrolytic plus 100 nF, from left-board row 16/17 to the blue rail) is therefore the first change planned for Rev D.
+
+**A lesson in verification.** The first run of this study used ngspice's looser `reltol = 1e-3` and showed VM spiking to 92 V. That was presented as a real finding until the independent review re-ran it and showed it was a numerical artifact: the spike moved with the timestep and vanished at `reltol = 1e-4`. At the loose setting the current deck still produces a false 34 V start-up spike, against 7.5 V at the tight setting. All decks now run at the tighter setting.
 
 # Schematic
 
-The original schematic was drawn in KiCad 7 (one A3 sheet, six functional blocks, truth table and design equations on the sheet). A full-resolution [PDF](../../hardware/kicad/LineFollower_schematic.pdf) and the [KiCad project](../../hardware/kicad/) are in the repository.
+The original schematic was drawn in KiCad 7: one A3 sheet with six functional blocks, plus a truth table and design equations on the sheet. A full-resolution [PDF](../../hardware/kicad/LineFollower_schematic.pdf) and the [KiCad project](../../hardware/kicad/) are in the repository.
 
 ![KiCad schematic, Rev C](../../hardware/kicad/LineFollower_schematic.png)
 
@@ -206,7 +240,7 @@ Paired resistors are value substitutions from the parts on hand: R3+R21 and R4+R
 
 * **Chassis:** a 2WD acrylic kit with two TT gear motors, a rear caster, the 4×AA holder and a rocker switch. The wide end, which carries the breadboards and sensors, is the front.
 * **Electronics:** two 30-row solderless breadboards side by side across the front, plus a mini breadboard under the front lip for the sensors. No soldering was used. The left board carries the motor drivers, the 555 straddles the seam, and the right board carries the LM358, the reference and the sensor resistors.
-* **Sensors:** TCRT5000s lens-down about 3 mm above the floor, about 35 mm apart (straddling the 19 mm tape), wired to the main boards through an 8-wire harness.
+* **Sensors:** TCRT5000s lens-down about 3 mm above the floor, about 35 mm apart (design spacing, straddling the 19 mm tape), wired to the main boards through an 8-wire harness.
 
 ![Breadboard map](../../media/figures/breadboard_map.png)
 
@@ -214,30 +248,30 @@ The row-by-row placement is in [breadboard-layout.md](../build/breadboard-layout
 
 # Testing and results
 
-**Bench measurements** (2026-12-12, multimeter, discrete sensors at about 7 mm): battery 6.44 V open-circuit; VL 6.18 V; sensors 2.6/2.7 V over white and 0.35/0.30 V over a dark surface; comparator 4.4 V high and 0.055/0.045 V low. The full log, with conditions, is in [measurements.csv](../../data/measurements.csv).
+**Bench measurements** (2026-12-12, multimeter, *earlier discrete sensors* at about 7 mm): battery 6.44 V open-circuit; VL 6.18 V at light load and 5.5 V with the sensors running; sensors 2.6/2.7 V over white and 0.35/0.30 V over a dark surface; comparator 4.4 V high and 0.055/0.045 V low. The full log, with conditions, is in [measurements.csv](../../data/measurements.csv).
 
 **Bring-up and debugging.** The circuit was built and tested one block at a time. The main faults and how each was found:
 
 | Symptom | Root cause | How it was found |
 |---|---|---|
 | Sensor ≈ 0 V over white | Phototransistor legs reversed | Measured the sensor node over white and black |
-| Front motor ran nonstop (≈5 h) | A 470 Ω leg and a flyback-diode leg swapped between rails | Photo review, then rail-by-rail checks |
+| Front motor ran nonstop (≈5 h to find) | A 470 Ω leg and a flyback-diode leg swapped between rails | Photo review, then rail-by-rail checks |
 | Right motor inconsistent | Right motor or its leads, not the circuit | **Swap test:** each motor on each driver |
-| Drove over black after the pot change | VREF no longer at the midpoint | Re-measured row 5, reset to ≈1.5 V |
+| Drove over black after the pot change | VREF no longer at its set point | Re-measured row 5, reset to ≈1.5 V |
 | Did not stop on tape | Sensors too high, lenses sideways | Replaced with TCRT5000 at ≈3 mm → fixed |
 
 The full log is in [debug_log.csv](../../data/debug_log.csv), and a dated timeline in [project-log.md](../history/project-log.md).
 
-**Track test.** On a replica track with an S-bend and two sharp curves, the robot followed the line end to end without losing it ([video](../../media/video/track_run.mp4)). That is the behaviour the line-crossing simulation predicts: one wheel stops while its sensor is over the tape, and the robot pivots back.
+**Track test.** On a replica track with an S-bend and two sharp curves, the robot followed the line end to end in the recorded run, without losing it ([video](../../media/video/track_run.mp4)). That is the behaviour the line-crossing simulation predicts: one wheel stops while its sensor is over the tape. The replica was laid on a grey table rather than the specified white poster board, and the official course is not part of this record.
 
 # Conclusion
 
-The robot meets every requirement of the assignment and follows the line reliably. The design is simple enough to explain part by part, and it was checked from four directions: hand calculation, ngspice simulation, two independently verified schematics, and the hardware itself. The biggest lesson was that the sensor's geometry mattered more than its circuit. The comparator design was right from the start, but the robot only worked once the sensors looked straight down from about 3 mm.
+The robot meets the assignment's requirements and completed the replica track in the recorded run. The design is simple enough to explain part by part, and it was checked four ways: hand calculation, ngspice simulation, two independently verified schematics, and the hardware itself. The biggest lesson was that the sensor's geometry mattered as much as its circuit. Several values changed during bring-up (sensor load, hysteresis resistors, threshold pot), but the robot only tracked reliably once the sensors looked straight down from about 3 mm. A second lesson came from the independent review: a simulation result is only as good as its solver settings.
 
 **With more time, in priority order:**
 
-1. **Add a 100 nF capacitor from VM to ground** (the design-review finding above).
-2. **Measure the remaining estimates on the robot**: the TCRT5000 white and tape voltages at 3 mm, the final VREF, VBAT under steady load, and the 555 frequency (the meter has Hz and duty modes). See [todo_measurements.csv](../../data/todo_measurements.csv).
+1. **Measure the Rev C electrical values**: the TCRT5000 white and tape voltages at 3 mm, the final VREF, VBAT/VL and motor current under steady load, comparator high with VL at the same moment, and the 555 frequency (the meter has Hz and duty modes). See [todo_measurements.csv](../../data/todo_measurements.csv).
+2. **Add a VM bypass capacitor** (10 µF + 100 nF to ground; see the design review).
 3. **Lost-line memory:** if both sensors end up on the same side of the tape, both read white and the robot drives straight off. An analog latch that remembers the last turn would fix it.
 4. **Proportional steering:** a differential amplifier and a PWM comparator per motor, for smoother and faster tracking than bang-bang control.
 5. **Lower the sensor load to 10 kΩ**, which keeps the white level inside the LM358's input range with margin, or use a rail-to-rail-input comparator.
@@ -258,4 +292,4 @@ make pdf        # this report as PDF (pandoc + xelatex)
 | `analysis/` | hand calculations |
 | `data/` | measurements, debug log, to-measure list |
 | `docs/` | this report, build guides, design history |
-| `verification/` | `verify_all.py` and its latest report |
+| `verification/` | `verify_all.py`, its latest report, and the independent audit |

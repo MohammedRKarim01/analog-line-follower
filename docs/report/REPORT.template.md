@@ -20,7 +20,7 @@ This robot follows a black tape line using only discrete analog parts: no microc
 | Line crossing | zero false triggers at fresh and weak cells | simulated |
 | Comparator thresholds | rise {{ f(R.hyst_rise) }} V, fall {{ f(R.hyst_fall) }} V ({{ f(R.hyst_width) }} V hysteresis, unloaded sensor voltage) | simulated + hand calc |
 | PWM speed control | {{ f(R.pwm_freq_min, 0) }}–{{ f(R.pwm_freq_max, 0) }} Hz, duty {{ f(R.pwm_duty_min, 0) }}–{{ f(R.pwm_duty_max, 0) }} % over the pot | simulated + hand calc |
-| Battery | passes every check down to {{ f(D.last_pass_vbat_loaded, 2) }} V under load (typical parts). Change cells below {{ f(D.change_cells_rec_v, 1) }} V (worst-case parts) | simulated |
+| Battery | passes every check down to {{ f(D.last_pass_vbat_loaded, 2) }} V under load. Change cells below {{ f(D.change_cells_rec_v, 1) }} V (NE555 supply limit) | simulated |
 
 **Status of the evidence.** The Rev C robot's behaviour is shown by the recorded track run. Its electrical figures are simulated or hand-calculated: the measurements in this report were taken on 2026-12-12 with the earlier discrete sensors. The readings that would confirm the Rev C numbers are listed in [todo_measurements.csv](../../data/todo_measurements.csv).
 
@@ -167,7 +167,7 @@ The battery EMF was swept from 6.44 V down to 4.0 V, with internal resistance ri
 
 Steering {{ "stays correct at every point" if D.steering_ok_all else "fails at some points (see the CSV)" }}. All checks pass down to EMF {{ f(R.last_pass_emf, 2) }} V ({{ f(D.last_pass_vbat_loaded, 2) }} V under load). The first failure is at EMF {{ f(R.fail_emf, 2) }} V: {{ D.fail_reason_text }}. On weak cells the reflectance window narrows: the comparator needs CTR ≥ {{ f(R.ctr_white_min_weak*100, 2) }} % for white and ≤ {{ f(R.ctr_tape_max_weak*100, 2) }} % for tape, against {{ f(R.ctr_white_min*100, 2) }} / {{ f(R.ctr_tape_max*100, 2) }} % on fresh cells.
 
-For a rule that holds with worst-case parts, take a TIP31C at its minimum β of 25. Its base drive falls short of the {{ f(D.ib_needed_worst_mA, 1) }} mA needed for the fresh-cell on-phase motor current at about {{ f(D.change_cells_worst_v, 2) }} V. That is conservative, because motor current also falls as the cells drain. Hence: **change cells when VBAT, measured with the motors running, falls below {{ f(D.change_cells_rec_v, 1) }} V.**
+The binding limit is the NE555's rated 4.5 V minimum supply, which loaded VBAT reaches at an EMF of about {{ f(R.ne555_limit_emf, 2) }} V. The TIP31C stays saturated throughout the sweep. As a worst-case cross-check, a TIP31C at its minimum β of 25 needs {{ f(D.ib_needed_worst_mA, 1) }} mA of base drive for the fresh-cell on-phase motor current. Its base drive falls below that only at about {{ f(D.change_cells_worst_v, 2) }} V, which is below the NE555 limit. The stricter of the two sets the rule: **change cells when VBAT, measured with the motors running, falls below {{ f(D.change_cells_rec_v, 1) }} V.**
 
 ![Battery-life sweep](../../media/figures/sim_battery_sweep.png)
 

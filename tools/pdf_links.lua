@@ -40,3 +40,16 @@ function Para(el)
     }
   end
 end
+
+-- pandoc >= 3 wraps a lone image in a Figure block
+function Figure(el)
+  local found
+  el:walk({Image = function(img) if img.src:match("LineFollower_schematic%.png$") then found = img end end})
+  if found then
+    return {
+      pandoc.RawBlock("latex", "\\begin{landscape}\\begin{figure}[p]\\centering"),
+      pandoc.RawBlock("latex", "\\includegraphics[width=\\linewidth,height=0.92\\textheight,keepaspectratio]{" .. found.src .. "}"),
+      pandoc.RawBlock("latex", "\\caption{KiCad schematic, Rev C (full-resolution PDF in hardware/kicad/)}\\end{figure}\\end{landscape}"),
+    }
+  end
+end

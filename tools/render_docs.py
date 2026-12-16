@@ -73,7 +73,13 @@ def derived(R, C):
             thr = v2 + (v1 - v2) * (need - i2) / (i1 - i2)
     D["ib_needed_worst_mA"] = need
     D["change_cells_worst_v"] = thr
-    D["change_cells_rec_v"] = round(thr + 0.05, 1)  # rounded up to 0.1 V
+    D["change_cells_worst_rounded_v"] = round(thr + 0.05, 1) if thr else 0.0  # rounded up to 0.1 V
+    # The rule is the stricter of: the typical-part limit from the sweep (every criterion,
+    # including the NE555's rated supply) and the worst-case TIP31C-gain drive limit.
+    D["change_cells_rec_v"] = max(R.change_cells_v, D["change_cells_worst_rounded_v"])
+    D["change_cells_binding"] = ("typical-part limit (every check, including the NE555 supply)"
+                                 if R.change_cells_v >= D["change_cells_worst_rounded_v"]
+                                 else "worst-case TIP31C gain")
     first_fail = next(r for r in rows if r["status"] != "PASS")
     D["fail_vbat_loaded"] = float(first_fail["vbat_loaded_avg_V"])
     D["fail_reason_text"] = first_fail["status"].replace("FAIL: ", "")
@@ -104,7 +110,7 @@ def render(pdf=False):
     D = Values(derived(R, C))
     M = {r["id"]: r for r in csv.DictReader(open(rel("data", "measurements.csv")))}
     ctx = dict(R=R, C=C, P=P, E=E, D=D, M=M, f=f,
-               change_cells_v="%.1f V (worst-case parts; see the battery-life simulation)" % D.change_cells_rec_v)
+               change_cells_v="%.1f V (the NE555 supply limit; see the battery-life simulation in the report)" % D.change_cells_rec_v)
     env = jinja2.Environment(undefined=jinja2.StrictUndefined, keep_trailing_newline=True,
                              loader=jinja2.FileSystemLoader(ROOT))
     done = []

@@ -604,9 +604,10 @@ for _ in range(60):
     else:
         hi = mid2
 res("rbat_for_5p3_stall", mid2, "ohm", "Rbat that gives 5.3 V with both motors stalled (start-up)")
-md("A fresh 4×AA pack is ~0.6–1.2 Ω including holder and switch, so 5.3 V is best explained by a "
-   "reading taken during start-up / heavy load rather than steady running — see the "
-   "simulation calibration (analysis H).")
+md("A fresh 4×AA pack is typically ~0.6–1.2 Ω including holder and switch, so the steady-running fit "
+   "is high. Both values are kept as bounding cases. The likelier cause is that the estimated motor "
+   "model (7 Ω winding) under-predicts the real TT-motor current; measuring VBAT, VL and motor "
+   "current together (todo T04) resolves it. See the simulation calibration (analysis H).")
 
 # ===========================================================================
 # write outputs

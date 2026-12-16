@@ -40,7 +40,7 @@ The track run is the hardware evidence. The electrical figures are **simulated o
 | Sensor margins | white needs CTR ≥ {{ f(R.ctr_white_min*100, 2) }} %, tape must be ≤ {{ f(R.ctr_tape_max*100, 2) }} % (×{{ f(R.ctr_margin_white_fresh, 1) }} / ×{{ f(R.ctr_margin_tape_fresh, 1) }} margin on the estimates) |
 | PWM speed control | {{ f(R.pwm_freq_min, 0) }}–{{ f(R.pwm_freq_max, 0) }} Hz, {{ f(R.pwm_duty_min, 0) }}–{{ f(R.pwm_duty_max, 0) }} % duty |
 | Motor drive | TIP31C base {{ f(R.op_fresh_q5_ib*1000, 0) }} mA, VCE(sat) {{ f(R.op_fresh_tip31_vce*1000, 0) }} mV; Monte Carlo base drive {{ f(R.mc_q5_ib_nominal*1000, 0) }} mA nominal, {{ f(R.mc_q5_ib_min*1000, 0) }} mA worst |
-| Battery | all checks pass to {{ f(D.last_pass_vbat_loaded, 2) }} V under load (typical parts); change cells below {{ f(D.change_cells_rec_v, 1) }} V (worst-case parts) |
+| Battery | all checks pass to {{ f(D.last_pass_vbat_loaded, 2) }} V under load; change cells below {{ f(D.change_cells_rec_v, 1) }} V (NE555 supply limit) |
 | Run time | ≈ {{ f(D.runtime_lo_h, 0) }}–{{ f(D.runtime_hi_h, 0) }} h on alkaline AAs (estimate) |
 
 <p align="center">
