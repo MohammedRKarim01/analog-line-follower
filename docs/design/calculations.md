@@ -54,81 +54,81 @@ with $V_{on} = V_{M,on} - V_{CE(sat)}$ and $V_{M,on} = V_{BAT,on} - V_{F(D8)}$. 
 **High time with diode drops and load-dependent VCC**
 
 $$t_H = (R_a+R_x)C_t\ln\frac{V_{on}-V_D-V_{off}/3}{V_{on}-V_D-2V_{on}/3}$$
-$$= 6\times10^{4}\times1\times10^{-7}\times\ln\frac{5.97-0.45-2.13}{5.97-0.45-3.98} = \mathbf{4.728\,ms}$$
+$$= 6\times10^{4}\times1\times10^{-7}\times\ln\frac{5.94-0.45-2.13}{5.94-0.45-3.96} = \mathbf{4.718\,ms}$$
 
 **Low time with diode drops and load-dependent VCC**
 
 $$t_L = R_yC_t\ln\frac{2V_{on}/3-V_D-V_{sat}}{V_{off}/3-V_D-V_{sat}}$$
-$$= 4.1\times10^{4}\times1\times10^{-7}\times\ln\frac{3.98-0.45-0.05}{2.13-0.45-0.05} = \mathbf{3.101\,ms}$$
+$$= 4.1\times10^{4}\times1\times10^{-7}\times\ln\frac{3.96-0.45-0.05}{2.13-0.45-0.05} = \mathbf{3.083\,ms}$$
 
 **PWM frequency with diode drops**
 
 $$f = 1/(t_H+t_L)$$
-$$= 1/(4.73+3.1)\,\text{ms} = \mathbf{127.7\,Hz}$$
+$$= 1/(4.72+3.08)\,\text{ms} = \mathbf{128.2\,Hz}$$
 
 **PWM duty with diode drops**
 
 $$D = t_H/(t_H+t_L)$$
-$$= 4.73/7.83 = \mathbf{60.39\,\%}$$
+$$= 4.72/7.8 = \mathbf{60.48\,\%}$$
 
-$V_{on}$ = 5.97 V and $V_{off}$ = 6.40 V come from the supply solution in section 2 (solved together with the duty).
+$V_{on}$ = 5.94 V and $V_{off}$ = 6.40 V come from the supply solution in section 2 (solved together with the duty).
 
 Pot sweep (each row re-solves the supply, because the motor load changes with duty):
 
 | $R_x$ | D ideal (%) | D with diodes (%) | f with diodes (Hz) | $V_{on}$ / $V_{off}$ (V) |
 |---|---|---|---|---|
-| 5 k | 5.9 | 6.8 | 155.3 | 5.35 / 6.40 |
-| 15 k | 15.8 | 17.2 | 142.6 | 5.60 / 6.40 |
-| 25 k | 25.7 | 27.3 | 136.3 | 5.74 / 6.40 |
-| 35 k | 35.6 | 37.1 | 132.6 | 5.83 / 6.40 |
-| 50 k | 50.5 | 51.7 | 129.1 | 5.93 / 6.40 |
-| 59 k | 59.4 | 60.4 | 127.7 | 5.97 / 6.40 |
-| 65 k | 65.3 | 66.2 | 127.0 | 5.99 / 6.40 |
-| 75 k | 75.2 | 75.9 | 126.0 | 6.02 / 6.40 |
-| 85 k | 85.1 | 85.5 | 125.2 | 6.05 / 6.40 |
-| 95 k | 95.0 | 95.2 | 124.5 | 6.07 / 6.40 |
+| 5 k | 5.9 | 6.8 | 156.3 | 5.33 / 6.39 |
+| 15 k | 15.8 | 17.3 | 143.4 | 5.57 / 6.40 |
+| 25 k | 25.7 | 27.3 | 137.0 | 5.72 / 6.40 |
+| 35 k | 35.6 | 37.2 | 133.2 | 5.81 / 6.40 |
+| 50 k | 50.5 | 51.8 | 129.6 | 5.90 / 6.40 |
+| 59 k | 59.4 | 60.5 | 128.2 | 5.94 / 6.40 |
+| 65 k | 65.3 | 66.3 | 127.4 | 5.97 / 6.40 |
+| 75 k | 75.2 | 75.9 | 126.3 | 6.00 / 6.40 |
+| 85 k | 85.1 | 85.5 | 125.5 | 6.03 / 6.40 |
+| 95 k | 95.0 | 95.2 | 124.8 | 6.05 / 6.40 |
 
 **VBAT, time average (what a DC meter shows)**
 
 $$\overline{V_{BAT}} = D\,V_{BAT,on} + (1-D)\,V_{BAT,off}$$
-$$= 0.604\times5.97 + 0.396\times6.4 = \mathbf{6.137\,V}$$
+$$= 0.605\times5.94 + 0.395\times6.4 = \mathbf{6.123\,V}$$
 
 **Logic rail VL (follows VBAT − V_F(D7))**
 
 $$V_L \approx \overline{V_{BAT}} - V_{F(D7)}$$
-$$= 6.14 - 0.7 = \mathbf{5.437\,V}$$
+$$= 6.12 - 0.7 = \mathbf{5.423\,V}$$
 
 **Motor rail VM during the on-phase**
 
 $$V_{M,on} = V_{BAT,on} - V_{F(D8)}$$
-$$= 5.97 - 0.7 = \mathbf{5.266\,V}$$
+$$= 5.94 - 0.7 = \mathbf{5.244\,V}$$
 
 **Motor back-EMF (speed) at nominal duty**
 
 $$E = \frac{D\,(V_{M,on}-V_{CE(sat)})}{D+R_w/R_m}$$
-$$= \frac{0.604\times(5.27-0.1)}{0.604+7/36.8} = \mathbf{3.928\,V}$$
+$$= \frac{0.605\times(5.24-0.1)}{0.605+7/36.8} = \mathbf{3.912\,V}$$
 
 **Motor current during the on-phase**
 
 $$I_{on} = \frac{V_{M,on}-V_{CE(sat)}-E}{R_w}$$
-$$= \frac{5.27-0.1-3.93}{7} = \mathbf{0.177\,A}$$
+$$= \frac{5.24-0.1-3.91}{7} = \mathbf{0.176\,A}$$
 
 **Motor current, average (per motor)**
 
 $$\overline{I_m} = D\,I_{on} = E/R_m$$
-$$= 0.604\times0.177 = \mathbf{0.1069\,A}$$
+$$= 0.605\times0.176 = \mathbf{0.1064\,A}$$
 
 **Speed at nominal duty relative to 100 % duty**
 
 $$\frac{E(D)}{E(1)} = \frac{D\,(1+R_w/R_m)}{D+R_w/R_m}$$
-$$= \frac{0.604\times1.19}{0.794} = \mathbf{90.5\,\%}$$
+$$= \frac{0.605\times1.19}{0.795} = \mathbf{90.53\,\%}$$
 
 Because the current is discontinuous, speed is **not** proportional to duty: above ~50 % duty the wheels run close to full speed, and the pot mainly acts at low settings. (With continuous conduction, $f \gg 1/\tau_e \approx 3.5$ kHz, speed would scale with $D$.)
 
 **Battery current, average (both motors running)**
 
 $$\overline{I_{BAT}} = D\,I_{on} + (1-D)\,I_{off}$$
-$$= 0.604\times0.474 + 0.396\times0.0432 = \mathbf{0.3032\,A}$$
+$$= 0.605\times0.496 + 0.395\times0.0432 = \mathbf{0.3171\,A}$$
 
 
 ## 3. TCRT5000 sensor
@@ -137,14 +137,14 @@ IR LED from VL through $R_1$ = 220 Ω; phototransistor collector on VL, emitter 
 **IR LED current at the running VL**
 
 $$I_{LED} = \frac{V_L - V_F}{R_1}$$
-$$= \frac{5.44-1.2}{220} = \mathbf{0.01926\,A}$$
+$$= \frac{5.42-1.2}{220} = \mathbf{0.0192\,A}$$
 
 | VL (V) | I_LED (mA) | P_LED (mW) | P_R1 (mW) |
 |---|---|---|---|
 | 4.00 | 12.7 | 15.3 | 35.6 |
 | 4.50 | 15.0 | 18.0 | 49.5 |
 | 5.00 | 17.3 | 20.7 | 65.6 |
-| 5.44 | 19.3 | 23.1 | 81.6 |
+| 5.42 | 19.2 | 23.0 | 81.1 |
 | 6.00 | 21.8 | 26.2 | 104.7 |
 
 All well inside the TCRT5000 emitter rating (60 mA) and the 1/4 W resistor rating.
@@ -152,22 +152,22 @@ All well inside the TCRT5000 emitter rating (60 mA) and the 1/4 W resistor ratin
 **Photocurrent that saturates the 20 k load**
 
 $$I_{sat} = \frac{V_L - V_{CE(sat)}}{R_E}$$
-$$= \frac{5.44-0.2}{2\times10^{4}} = \mathbf{0.0002618\,A}$$
+$$= \frac{5.42-0.2}{2\times10^{4}} = \mathbf{0.0002611\,A}$$
 
 **Surface CTR that saturates the sensor**
 
 $$CTR_{sat} = I_{sat}/I_{LED}$$
-$$= 2.62\times10^{-4}/0.0193 = \mathbf{0.0136\,A/A}$$
+$$= 2.61\times10^{-4}/0.0192 = \mathbf{0.0136\,A/A}$$
 
 **Sensor over white (estimated CTR 0.02 → saturated)**
 
 $$V_{s} = \min(CTR\,I_{LED}R_E,\;V_L - V_{CE(sat)})$$
-$$= \min(7.7,\;5.24) = \mathbf{5.237\,V}$$
+$$= \min(7.68,\;5.22) = \mathbf{5.223\,V}$$
 
 **Sensor over tape, unloaded (estimated CTR 0.001)**
 
 $$V_{s0} = CTR\,I_{LED}R_E$$
-$$= 0.001\times0.0193\times2\times10^{4} = \mathbf{0.3852\,V}$$
+$$= 0.001\times0.0192\times2\times10^{4} = \mathbf{0.3839\,V}$$
 
 The datasheet test (mirror, 12 mm) implies a mirror CTR of ~0.10; white board at 3 mm (near the 2.5 mm peak) is assumed at 0.02, comfortably above $CTR_{sat}$.
 
@@ -178,32 +178,32 @@ $R_9$ = 10 k, RV1 = B100K, $R_{10}$ = 2 k across VL; $x$ = RV1 resistance from w
 **RV1 wiper-to-pin-3 resistance for VREF = 1.50 V**
 
 $$x = V_{REF}\frac{R_9+R_{V1}+R_{10}}{V_L} - R_{10}$$
-$$= 1.5\times\frac{1.12\times10^{5}}{5.44} - 2e+03 = \mathbf{28901\,ohm}$$
+$$= 1.5\times\frac{1.12\times10^{5}}{5.42} - 2e+03 = \mathbf{28980\,ohm}$$
 
 **VREF range, minimum**
 
 $$V_{REF,min} = V_L\frac{R_{10}}{R_9+R_{V1}+R_{10}}$$
-$$= 5.44\times\frac{2e+03}{1.12\times10^{5}} = \mathbf{0.09709\,V}$$
+$$= 5.42\times\frac{2e+03}{1.12\times10^{5}} = \mathbf{0.09684\,V}$$
 
 **VREF range, maximum**
 
 $$V_{REF,max} = V_L\frac{R_{10}+R_{V1}}{R_9+R_{V1}+R_{10}}$$
-$$= 5.44\times\frac{1.02\times10^{5}}{1.12\times10^{5}} = \mathbf{4.951\,V}$$
+$$= 5.42\times\frac{1.02\times10^{5}}{1.12\times10^{5}} = \mathbf{4.939\,V}$$
 
 **Thevenin resistance at the wiper**
 
 $$R_{th} = (R_9 + R_{V1} - x)\,\|\,(x + R_{10})$$
-$$= 8.11\times10^{4}\,\|\,3.09\times10^{4} = \mathbf{22375\,ohm}$$
+$$= 8.1\times10^{4}\,\|\,3.1\times10^{4} = \mathbf{22410\,ohm}$$
 
 **C9 filter corner**
 
 $$f_c = \frac{1}{2\pi R_{th} C_9}$$
-$$= \frac{1}{2\pi\times2.24\times10^{4}\times1\times10^{-7}} = \mathbf{71.13\,Hz}$$
+$$= \frac{1}{2\pi\times2.24\times10^{4}\times1\times10^{-7}} = \mathbf{71.02\,Hz}$$
 
 **C9 attenuation of VL ripple at the PWM frequency**
 
 $$|H| = 1/\sqrt{1+(f_{PWM}/f_c)^2}$$
-$$= 1/\sqrt{1+(128/71.1)^2} = \mathbf{0.4865}$$
+$$= 1/\sqrt{1+(128/71)^2} = \mathbf{0.4846}$$
 
 **Historical cross-check (2026-12-12, old 10 k pot + 10 k/2 k).** The measured range 0.50–3.08 V implies
 
@@ -225,8 +225,8 @@ Both agree with the 5.5 V measured on LM358 pin 8 (M04) within meter and resisto
 The phototransistor is a current source, so the sensor's Thevenin source is $V_{s0} = I_{ph}R_E$ behind $R_E$. With $R_s = R_E + R_5$ and $R_h = R_7+R_{22}$, the + input is $V_+ = (V_{s0}R_h + V_{out}R_s)/(R_s+R_h)$. Trip when $V_+ = V_{REF}$:
 **LM358 output high**
 
-$$V_{OH} = V_L - 1.78$$
-$$= 5.44 - 1.78 = \mathbf{3.657\,V}$$
+$$V_{OH} = V_L - 1.10$$
+$$= 5.42 - 1.10 = \mathbf{4.323\,V}$$
 
 **Rising trip (tape → white), unloaded sensor voltage**
 
@@ -236,12 +236,12 @@ $$= 1.5\times1.15 - 0.05\times0.15 = \mathbf{1.717\,V}$$
 **Falling trip (white → tape), unloaded sensor voltage**
 
 $$V_{fall} = V_{REF}\left(1+\frac{R_s}{R_h}\right) - V_{OH}\frac{R_s}{R_h}$$
-$$= 1.5\times1.15 - 3.66\times0.15 = \mathbf{1.176\,V}$$
+$$= 1.5\times1.15 - 4.32\times0.15 = \mathbf{1.077\,V}$$
 
 **Hysteresis width**
 
 $$\Delta V = (V_{OH}-V_{OL})\frac{R_s}{R_h}$$
-$$= (3.66-0.05)\times0.15 = \mathbf{0.541\,V}$$
+$$= (4.32-0.05)\times0.15 = \mathbf{0.6409\,V}$$
 
 **Rising trip as read on the sensor node (row 15/25)**
 
@@ -251,41 +251,41 @@ $$= 1.5 + (1.5-0.05)\times0.05 = \mathbf{1.573\,V}$$
 **Falling trip as read on the sensor node**
 
 $$V_{node,fall} = V_{REF} - (V_{OH}-V_{REF})\frac{R_5}{R_h}$$
-$$= 1.5 - (3.66-1.5)\times0.05 = \mathbf{1.392\,V}$$
+$$= 1.5 - (4.32-1.5)\times0.05 = \mathbf{1.359\,V}$$
 
 **Minimum surface CTR that reads white**
 
 $$CTR_{white,min} = \frac{V_{rise}}{R_E\,I_{LED}}$$
-$$= \frac{1.72}{2\times10^{4}\times0.0193} = \mathbf{0.004459\,A/A}$$
+$$= \frac{1.72}{2\times10^{4}\times0.0192} = \mathbf{0.004474\,A/A}$$
 
 **Maximum surface CTR that still reads tape**
 
 $$CTR_{tape,max} = \frac{V_{fall}}{R_E\,I_{LED}}$$
-$$= \frac{1.18}{2\times10^{4}\times0.0193} = \mathbf{0.003054\,A/A}$$
+$$= \frac{1.08}{2\times10^{4}\times0.0192} = \mathbf{0.002804\,A/A}$$
 
 **White margin in volts (saturated sensor − V_rise)**
 
 $$M_w = (V_L - V_{CE(sat)}) - V_{rise}$$
-$$= 5.24 - 1.72 = \mathbf{3.519\,V}$$
+$$= 5.22 - 1.72 = \mathbf{3.505\,V}$$
 
 **Tape margin in volts (V_fall − tape reading)**
 
 $$M_t = V_{fall} - V_{s0,tape}$$
-$$= 1.18 - 0.385 = \mathbf{0.7913\,V}$$
+$$= 1.08 - 0.384 = \mathbf{0.6927\,V}$$
 
-**Robustness reading.** The robot tracks flawlessly, so the real tape CTR is below $CTR_{tape,max}$ and the real white CTR above $CTR_{white,min}$. The two estimates (0.02 and 0.001) sit 4.5× and 3.1× away from those limits.
+**Robustness reading.** The robot tracks flawlessly, so the real tape CTR is below $CTR_{tape,max}$ and the real white CTR above $CTR_{white,min}$. The two estimates (0.02 and 0.001) sit 4.5× and 2.8× away from those limits.
 
 **LM358 + input over white (output high)**
 
 $$V_+ = \frac{V_{s}R_h + V_{OH}R_5}{R_5+R_h}$$
-$$= \frac{5.24\times2\times10^{5} + 3.66\times1\times10^{4}}{2.1\times10^{5}} = \mathbf{5.162\,V}$$
+$$= \frac{5.22\times2\times10^{5} + 4.32\times1\times10^{4}}{2.1\times10^{5}} = \mathbf{5.18\,V}$$
 
 **LM358 common-mode limit**
 
 $$V_{CM,max} = V_L - 1.5$$
-$$= 5.44 - 1.5 = \mathbf{3.937\,V}$$
+$$= 5.42 - 1.5 = \mathbf{3.923\,V}$$
 
-**Flag:** over white the + input sits 1.22 V above the LM358's specified common-mode range. The inverting input (VREF ≈ 1.5 V) stays inside it, the input stage is not damaged (inputs tolerate up to 32 V) and in practice the output stays in the correct (high) state — consistent with the robot's behaviour — but this is outside the guaranteed region. A fix that costs one resistor: a divider (e.g. 20 k + 20 k for $R_E$ with the tap to $R_5$) or a clamp diode to keep $V_+ < V_L-1.5$ V.
+**Flag:** over white the + input sits 1.26 V above the LM358's specified common-mode range. The inverting input (VREF ≈ 1.5 V) stays inside it, the input stage is not damaged (inputs tolerate up to 32 V). TI's LM358 datasheet (Input Common-Mode Range) states that the output phase is correct as long as at least one input is within the valid range, and TI application note SLOA277 confirms that in comparator use the other input may sit above it; VREF always does, so the output correctly goes high. The behavioural SPICE model does not model the common-mode limit. Lowering $R_E$ to 10 k would bring the white level back inside the range with margin.
 
 
 ## 6. Motor driver chain (LM358 → PN2222A → TIP31C)
@@ -294,76 +294,76 @@ Q3 is an emitter follower fed by the LM358 through $R_{11}$; its collector is th
 **Q3 emitter voltage (β = 200)**
 
 $$V_{E3} = \frac{V_{OH} - V_{BE3} + \frac{R_{11}}{R_{b5}(\beta_3+1)}V_{BE5}}{1+\frac{R_{11}}{R_{b5}(\beta_3+1)}}$$
-$$= \frac{3.66 - 0.7 + 0.0995\times0.85}{1+0.0995} = \mathbf{2.766\,V}$$
+$$= \frac{4.32 - 0.7 + 0.0995\times0.85}{1+0.0995} = \mathbf{3.372\,V}$$
 
 **TIP31C base current (β3 = 200)**
 
 $$I_{B5} = \frac{V_{E3}-V_{BE5}}{R_{b5}} - \frac{V_{BE5}}{R_{15}}$$
-$$= \frac{2.77-0.85}{50} - \frac{0.85}{470} = \mathbf{0.03651\,A}$$
+$$= \frac{3.37-0.85}{50} - \frac{0.85}{470} = \mathbf{0.04863\,A}$$
 
 **LM358 output current into Q3 base**
 
 $$I_{B3} = I_{E3}/(\beta_3+1)$$
-$$= 0.0383/201 = \mathbf{0.0001907\,A}$$
+$$= 0.0504/201 = \mathbf{0.0002509\,A}$$
 
 **VBAT with both motors stalled (start-up)**
 
 $$V_{BAT,stall} = \frac{EMF + R_{bat}\left(2\frac{V_F+V_{CE(sat)}}{R_w} - I_{other}\right)}{1+2R_{bat}/R_w}$$
-$$= \frac{6.44 + 1\times(2\times0.8/7 - 0.12)}{1+2\times1/7} = \mathbf{5.093\,V}$$
+$$= \frac{6.44 + 1\times(2\times0.8/7 - 0.144)}{1+2\times1/7} = \mathbf{5.075\,V}$$
 
 **Motor start (stall) current per motor, incl. battery sag**
 
 $$I_{start} = \frac{V_{BAT,stall}-V_F-V_{CE(sat)}}{R_w}$$
-$$= \frac{5.09-0.7-0.1}{7} = \mathbf{0.6134\,A}$$
+$$= \frac{5.07-0.7-0.1}{7} = \mathbf{0.6107\,A}$$
 
 **TIP31C forced β while running**
 
 $$\beta_F = I_{C}/I_{B5}$$
-$$= 0.177/0.0365 = \mathbf{4.846}$$
+$$= 0.176/0.0486 = \mathbf{3.619}$$
 
 **TIP31C forced β at start-up**
 
 $$\beta_F = I_{start}/I_{B5}$$
-$$= 0.613/0.0365 = \mathbf{16.8}$$
+$$= 0.611/0.0486 = \mathbf{12.56}$$
 
-Both are below the TIP31C's minimum β of 25, so Q5 saturates even at start-up — with the least margin (×1.5) at the start-up current, and less with a low-β PN2222A ($I_{B5}$ = 31.5 mA).
+Both are below the TIP31C's minimum β of 25, so Q5 saturates even at start-up — with the least margin (×2.0) at the start-up current, and less with a low-β PN2222A ($I_{B5}$ = 42.1 mA).
 
 **Q3 VCE in the on-phase (555 high = VBAT − 1.7 V)**
 
 $$V_{CE3} = (V_{BAT,on} - 1.7) - V_{E3}$$
-$$= 4.27 - 2.77 = \mathbf{1.5\,V}$$
+$$= 4.24 - 3.37 = \mathbf{0.8719\,V}$$
 
 **Q3 dissipation, on-phase**
 
 $$P_{Q3} = V_{CE3}\,I_{E3}$$
-$$= 1.5\times0.0383 = \mathbf{0.05749\,W}$$
+$$= 0.872\times0.0504 = \mathbf{0.04398\,W}$$
 
 **Q3 dissipation, average**
 
 $$\overline{P_{Q3}} = D\,P_{Q3}$$
-$$= 0.604\times0.0575 = \mathbf{0.03472\,W}$$
+$$= 0.605\times0.044 = \mathbf{0.0266\,W}$$
 
 **TIP31C dissipation, average**
 
 $$\overline{P_{Q5}} = D\,(V_{CE(sat)}I_C + V_{BE}I_B)$$
-$$= 0.604\times(0.1\times0.177 + 0.85\times0.0365) = \mathbf{0.02943\,W}$$
+$$= 0.605\times(0.1\times0.176 + 0.85\times0.0486) = \mathbf{0.03564\,W}$$
 
 **Dissipation in each 100 Ω base resistor, on-phase**
 
 $$P = (I_{E3}/2)^2\times100$$
-$$= (0.0192)^2\times100 = \mathbf{0.03672\,W}$$
+$$= (0.0252)^2\times100 = \mathbf{0.0636\,W}$$
 
 **555 output current (both Q3 collectors)**
 
 $$I_{555} = 2I_{C3}$$
-$$= 2\times0.0383 = \mathbf{0.07665\,A}$$
+$$= 2\times0.0504 = \mathbf{0.1009\,A}$$
 
 Well inside the NE555's 200 mA rating. Off-phase: with pin 3 low, Q3's base–collector junction conducts from the LM358 through $R_{11}$ into pin 3:
 
 **LM358 output current while the 555 is low**
 
 $$I = \frac{V_{OH} - V_{BC3} - V_{OL,555}}{R_{11}}$$
-$$= \frac{3.66 - 0.7 - 0.1}{1e+03} = \mathbf{0.002857\,A}$$
+$$= \frac{4.32 - 0.7 - 0.1}{1e+03} = \mathbf{0.003523\,A}$$
 
 
 ## 7. Flyback clamp and time constants
@@ -371,17 +371,17 @@ $$= \frac{3.66 - 0.7 - 0.1}{1e+03} = \mathbf{0.002857\,A}$$
 **Collector clamp at turn-off**
 
 $$V_{C,peak} \approx V_M + V_{F(D5)}$$
-$$= 5.27 + 0.7 = \mathbf{5.966\,V}$$
+$$= 5.24 + 0.7 = \mathbf{5.944\,V}$$
 
 **Inductive energy per turn-off**
 
 $$W = \tfrac12 L I_{on}^2$$
-$$= 0.5\times0.002\times0.177^2 = \mathbf{3.131e-05\,J}$$
+$$= 0.5\times0.002\times0.176^2 = \mathbf{3.098e-05\,J}$$
 
 **Average power into D5 from flyback**
 
 $$P = W f_{PWM}$$
-$$= 3.13\times10^{-5}\times128 = \mathbf{0.004\,W}$$
+$$= 3.1\times10^{-5}\times128 = \mathbf{0.003971\,W}$$
 
 **Electrical time constant**
 
@@ -391,7 +391,7 @@ $$= 0.002/7 = \mathbf{0.2857\,ms}$$
 **PWM period**
 
 $$T = 1/f$$
-$$= 1/128 = \mathbf{7.829\,ms}$$
+$$= 1/128 = \mathbf{7.801\,ms}$$
 
 **Mechanical time constant (motor on)**
 
@@ -411,7 +411,7 @@ $\tau_e$ (0.29 ms) ≪ $t_{off}$ (3.1 ms): the winding current falls to zero eve
 **C3 droop rate when D7 is reverse biased**
 
 $$\frac{dV}{dt} = \frac{I_{logic}}{C_3}$$
-$$= \frac{0.0402}{1\times10^{-4}} = \mathbf{401.7\,V/s}$$
+$$= \frac{0.0402}{1\times10^{-4}} = \mathbf{401.6\,V/s}$$
 
 **Time C3 holds VL within 0.5 V**
 
@@ -421,53 +421,54 @@ $$= \frac{1\times10^{-4}\times0.5}{0.0402} = \mathbf{1.245\,ms}$$
 **VBAT step between PWM phases**
 
 $$\Delta V_{BAT} = R_{bat}(I_{on}-I_{off})$$
-$$= 1\times(0.474-0.0432) = \mathbf{0.4306\,V}$$
+$$= 1\times(0.496-0.0432) = \mathbf{0.4529\,V}$$
 
 C3 bridges about 1.2 ms, shorter than the 4.7 ms on-phase, so VL follows VBAT − $V_F$ through each on-phase and the VL ripple is roughly the VBAT step above. It does ride through brush spikes and PWM edges.
 
 **VL during a two-motor start (dip longer than C3 hold-up)**
 
 $$V_{L,min} \approx V_{BAT,start} - V_F$$
-$$= 5.09 - 0.7 = \mathbf{4.393\,V}$$
+$$= 5.07 - 0.7 = \mathbf{4.375\,V}$$
 
 
 ## 9. Power budget and run time (fresh cells, nominal duty, both motors running)
 
 | Load | Current (mA) | From |
 |---|---|---|
-| IR LEDs (2) | 38.52 | VL |
+| IR LEDs (2) | 38.39 | VL |
 | Phototransistors (2, saturated) | 0.52 | VL |
 | LM358 quiescent | 0.70 | VL |
-| Q3 base drive (2, avg) | 0.23 | VL |
+| Q3 base drive (2, avg) | 0.30 | VL |
 | VREF divider | 0.05 | VL |
 | NE555 quiescent | 3.00 | VBAT |
-| Q3/TIP31C base current via 555 (2, avg) | 46.29 | VBAT |
-| Motors (2, avg) | 213.74 | VM |
-| **Total** | **303.1** |  |
+| Q3/TIP31C base current via 555 (2, avg) | 61.01 | VBAT |
+| Motors (2, avg) | 212.89 | VM |
+| **Total** | **316.9** |  |
 
 **Average power drawn from the cells**
 
 $$P = EMF\times\overline{I}$$
-$$= 6.44\times0.303 = \mathbf{1.952\,W}$$
+$$= 6.44\times0.317 = \mathbf{2.041\,W}$$
 
 **Estimated run time (1.5 Ah effective at this drain)**
 
 $$t = C_{eff}/\overline{I}$$
-$$= 1.5/0.303 = \mathbf{4.95\,h}$$
+$$= 1.5/0.317 = \mathbf{4.734\,h}$$
 
 **Run time with the nominal 2000 mAh label capacity**
 
 $$t = C/\overline{I}$$
-$$= 2/0.303 = \mathbf{6.6\,h}$$
+$$= 2/0.317 = \mathbf{6.312\,h}$$
 
 
 ## 10. Cross-checks against bench data
 
-**LM358 VOH drop implied by M03/M13 (VL 6.18 V, VOH 4.4 V)**
+**LM358 VOH drop implied by M04/M13 (VL 5.5 V with sensors running, VOH 4.4 V)**
 
 $$V_L - V_{OH}$$
-$$= 6.18 - 4.4 = \mathbf{1.78\,V}$$
+$$= 5.5 - 4.4 = \mathbf{1.1\,V}$$
 
+Pairing M13 with the light-load VL of M03 (6.18 V, before the sensors were connected) would give 1.78 V; that is kept as the pessimistic bracket in design/parameters.py. Measuring VOH and VL at the same moment (todo T07) settles it.
 **555 pin-3 drop implied by M17 (4.6 V high, assuming VBAT ≈ open-circuit 6.44 V)**
 
 $$V_{BAT} - V_{OH,555}$$
@@ -487,89 +488,89 @@ A fresh 4×AA pack is ~0.6–1.2 Ω including holder and switch, so 5.3 V is bes
 | `pwm_tl_ideal` | 2.841 | ms | Low time, ideal diodes |
 | `pwm_freq_ideal` | 142.9 | Hz | Frequency, ideal diodes |
 | `pwm_duty_ideal` | 59.41 | % | Duty cycle, ideal diodes |
-| `pwm_th` | 4.728 | ms | High time with diode drops and load-dependent VCC |
-| `pwm_tl` | 3.101 | ms | Low time with diode drops and load-dependent VCC |
-| `pwm_freq` | 127.7 | Hz | PWM frequency with diode drops |
-| `pwm_duty` | 60.39 | % | PWM duty with diode drops |
-| `vbat_on` | 5.966 | V | VBAT while the motors conduct (555 high) |
+| `pwm_th` | 4.718 | ms | High time with diode drops and load-dependent VCC |
+| `pwm_tl` | 3.083 | ms | Low time with diode drops and load-dependent VCC |
+| `pwm_freq` | 128.2 | Hz | PWM frequency with diode drops |
+| `pwm_duty` | 60.48 | % | PWM duty with diode drops |
+| `vbat_on` | 5.944 | V | VBAT while the motors conduct (555 high) |
 | `vbat_off` | 6.397 | V | VBAT while the 555 output is low |
-| `vbat_avg` | 6.137 | V | VBAT, time average (what a DC meter shows) |
-| `vl` | 5.437 | V | Logic rail VL (follows VBAT − V_F(D7)) |
-| `vm_on` | 5.266 | V | Motor rail VM during the on-phase |
-| `motor_emf` | 3.928 | V | Motor back-EMF (speed) at nominal duty |
-| `motor_i_on` | 0.177 | A | Motor current during the on-phase |
-| `motor_i_avg` | 0.1069 | A | Motor current, average (per motor) |
-| `speed_rel_100` | 90.5 | % | Speed at nominal duty relative to 100 % duty |
-| `ibat_on` | 0.4737 | A | Battery current, on-phase (both motors) |
-| `ibat_avg` | 0.3032 | A | Battery current, average (both motors running) |
-| `i_logic` | 0.04017 | A | Logic-rail current (LEDs, phototransistors, LM358, Q3 bases, VREF divider) |
-| `i_led` | 0.01926 | A | IR LED current at the running VL |
-| `i_pt_sat` | 0.0002618 | A | Photocurrent that saturates the 20 k load |
+| `vbat_avg` | 6.123 | V | VBAT, time average (what a DC meter shows) |
+| `vl` | 5.423 | V | Logic rail VL (follows VBAT − V_F(D7)) |
+| `vm_on` | 5.244 | V | Motor rail VM during the on-phase |
+| `motor_emf` | 3.912 | V | Motor back-EMF (speed) at nominal duty |
+| `motor_i_on` | 0.176 | A | Motor current during the on-phase |
+| `motor_i_avg` | 0.1064 | A | Motor current, average (per motor) |
+| `speed_rel_100` | 90.53 | % | Speed at nominal duty relative to 100 % duty |
+| `ibat_on` | 0.4961 | A | Battery current, on-phase (both motors) |
+| `ibat_avg` | 0.3171 | A | Battery current, average (both motors running) |
+| `i_logic` | 0.04016 | A | Logic-rail current (LEDs, phototransistors, LM358, Q3 bases, VREF divider) |
+| `i_led` | 0.0192 | A | IR LED current at the running VL |
+| `i_pt_sat` | 0.0002611 | A | Photocurrent that saturates the 20 k load |
 | `ctr_sat` | 0.0136 | A/A | Surface CTR that saturates the sensor |
-| `vsens_white` | 5.237 | V | Sensor over white (estimated CTR 0.02 → saturated) |
-| `vsens_tape_open` | 0.3852 | V | Sensor over tape, unloaded (estimated CTR 0.001) |
-| `ic_test_scaled` | 0.001926 | A | Datasheet IC (1 mA at 10 mA, 12 mm mirror) scaled to I_LED - a mirror, not paper |
-| `rv1_low` | 2.89e+04 | ohm | RV1 wiper-to-pin-3 resistance for VREF = 1.50 V |
-| `vref_ratio` | 0.2759 |  | VREF / VL (ratiometric: tracks the battery) |
-| `vref_min` | 0.09709 | V | VREF range, minimum |
-| `vref_max` | 4.951 | V | VREF range, maximum |
-| `vref_rth` | 2.238e+04 | ohm | Thevenin resistance at the wiper |
-| `c9_fc` | 71.13 | Hz | C9 filter corner |
-| `c9_atten_pwm` | 0.4865 |  | C9 attenuation of VL ripple at the PWM frequency |
+| `vsens_white` | 5.223 | V | Sensor over white (estimated CTR 0.02 → saturated) |
+| `vsens_tape_open` | 0.3839 | V | Sensor over tape, unloaded (estimated CTR 0.001) |
+| `ic_test_scaled` | 0.00192 | A | Datasheet IC (1 mA at 10 mA, 12 mm mirror) scaled to I_LED - a mirror, not paper |
+| `rv1_low` | 2.898e+04 | ohm | RV1 wiper-to-pin-3 resistance for VREF = 1.50 V |
+| `vref_ratio` | 0.2766 |  | VREF / VL (ratiometric: tracks the battery) |
+| `vref_min` | 0.09684 | V | VREF range, minimum |
+| `vref_max` | 4.939 | V | VREF range, maximum |
+| `vref_rth` | 2.241e+04 | ohm | Thevenin resistance at the wiper |
+| `c9_fc` | 71.02 | Hz | C9 filter corner |
+| `c9_atten_pwm` | 0.4846 |  | C9 attenuation of VL ripple at the PWM frequency |
 | `hist_vl_from_vref_min` | 5.5 | V | VL implied by VREF_min = 0.50 V (old 10 k pot) |
 | `hist_vl_from_vref_max` | 5.647 | V | VL implied by VREF_max = 3.08 V (old 10 k pot) |
 | `rs` | 3e+04 | ohm | Source resistance R_E + R_5 |
-| `voh` | 3.657 | V | LM358 output high |
+| `voh` | 4.323 | V | LM358 output high |
 | `v_rise` | 1.717 | V | Rising trip (tape → white), unloaded sensor voltage |
-| `v_fall` | 1.176 | V | Falling trip (white → tape), unloaded sensor voltage |
-| `v_hyst` | 0.541 | V | Hysteresis width |
+| `v_fall` | 1.077 | V | Falling trip (white → tape), unloaded sensor voltage |
+| `v_hyst` | 0.6409 | V | Hysteresis width |
 | `v_rise_node` | 1.573 | V | Rising trip as read on the sensor node (row 15/25) |
-| `v_fall_node` | 1.392 | V | Falling trip as read on the sensor node |
-| `ctr_white_min` | 0.004459 | A/A | Minimum surface CTR that reads white |
-| `ctr_tape_max` | 0.003054 | A/A | Maximum surface CTR that still reads tape |
-| `margin_white_ctr` | 4.485 | x | White margin: assumed CTR / CTR_white_min |
-| `margin_tape_ctr` | 3.054 | x | Tape margin: CTR_tape_max / assumed CTR |
-| `margin_white_v` | 3.519 | V | White margin in volts (saturated sensor − V_rise) |
-| `margin_tape_v` | 0.7913 | V | Tape margin in volts (V_fall − tape reading) |
-| `lm358_vin_white` | 5.162 | V | LM358 + input over white (output high) |
-| `lm358_cm_max` | 3.937 | V | LM358 common-mode limit |
-| `lm358_cm_excess` | 1.225 | V | Amount the + input exceeds the common-mode range over white |
-| `ve3` | 2.766 | V | Q3 emitter voltage (β = 200) |
-| `q5_ib` | 0.03651 | A | TIP31C base current (β3 = 200) |
-| `q5_ib_min_beta` | 0.03155 | A | TIP31C base current with PN2222A at β_min = 75 |
-| `q3_ib` | 0.0001907 | A | LM358 output current into Q3 base |
-| `vbat_start_dip` | 5.093 | V | VBAT with both motors stalled (start-up) |
-| `motor_i_start` | 0.6134 | A | Motor start (stall) current per motor, incl. battery sag |
-| `beta_forced_run` | 4.846 |  | TIP31C forced β while running |
-| `beta_forced_start` | 16.8 |  | TIP31C forced β at start-up |
-| `q3_vce` | 1.5 | V | Q3 VCE in the on-phase (555 high = VBAT − 1.7 V) |
-| `q3_p_on` | 0.05749 | W | Q3 dissipation, on-phase |
-| `q3_p_avg` | 0.03472 | W | Q3 dissipation, average |
-| `q5_p_avg` | 0.02943 | W | TIP31C dissipation, average |
-| `r13_p_on` | 0.03672 | W | Dissipation in each 100 Ω base resistor, on-phase |
-| `i555_out` | 0.07665 | A | 555 output current (both Q3 collectors) |
-| `lm358_i_offphase` | 0.002857 | A | LM358 output current while the 555 is low |
-| `flyback_clamp` | 5.966 | V | Collector clamp at turn-off |
-| `flyback_energy` | 3.131e-05 | J | Inductive energy per turn-off |
-| `flyback_p_d5` | 0.004 | W | Average power into D5 from flyback |
+| `v_fall_node` | 1.359 | V | Falling trip as read on the sensor node |
+| `ctr_white_min` | 0.004474 | A/A | Minimum surface CTR that reads white |
+| `ctr_tape_max` | 0.002804 | A/A | Maximum surface CTR that still reads tape |
+| `margin_white_ctr` | 4.47 | x | White margin: assumed CTR / CTR_white_min |
+| `margin_tape_ctr` | 2.804 | x | Tape margin: CTR_tape_max / assumed CTR |
+| `margin_white_v` | 3.505 | V | White margin in volts (saturated sensor − V_rise) |
+| `margin_tape_v` | 0.6927 | V | Tape margin in volts (V_fall − tape reading) |
+| `lm358_vin_white` | 5.18 | V | LM358 + input over white (output high) |
+| `lm358_cm_max` | 3.923 | V | LM358 common-mode limit |
+| `lm358_cm_excess` | 1.257 | V | Amount the + input exceeds the common-mode range over white |
+| `ve3` | 3.372 | V | Q3 emitter voltage (β = 200) |
+| `q5_ib` | 0.04863 | A | TIP31C base current (β3 = 200) |
+| `q5_ib_min_beta` | 0.0421 | A | TIP31C base current with PN2222A at β_min = 75 |
+| `q3_ib` | 0.0002509 | A | LM358 output current into Q3 base |
+| `vbat_start_dip` | 5.075 | V | VBAT with both motors stalled (start-up) |
+| `motor_i_start` | 0.6107 | A | Motor start (stall) current per motor, incl. battery sag |
+| `beta_forced_run` | 3.619 |  | TIP31C forced β while running |
+| `beta_forced_start` | 12.56 |  | TIP31C forced β at start-up |
+| `q3_vce` | 0.8719 | V | Q3 VCE in the on-phase (555 high = VBAT − 1.7 V) |
+| `q3_p_on` | 0.04398 | W | Q3 dissipation, on-phase |
+| `q3_p_avg` | 0.0266 | W | Q3 dissipation, average |
+| `q5_p_avg` | 0.03564 | W | TIP31C dissipation, average |
+| `r13_p_on` | 0.0636 | W | Dissipation in each 100 Ω base resistor, on-phase |
+| `i555_out` | 0.1009 | A | 555 output current (both Q3 collectors) |
+| `lm358_i_offphase` | 0.003523 | A | LM358 output current while the 555 is low |
+| `flyback_clamp` | 5.944 | V | Collector clamp at turn-off |
+| `flyback_energy` | 3.098e-05 | J | Inductive energy per turn-off |
+| `flyback_p_d5` | 0.003971 | W | Average power into D5 from flyback |
 | `tau_e` | 0.2857 | ms | Electrical time constant |
-| `t_pwm` | 7.829 | ms | PWM period |
-| `t_off` | 3.101 | ms | PWM off-time |
+| `t_pwm` | 7.801 | ms | PWM period |
+| `t_off` | 3.083 | ms | PWM off-time |
 | `tau_m` | 79.97 | ms | Mechanical time constant (motor on) |
 | `tau_m_coast` | 499.8 | ms | Mechanical time constant while coasting |
-| `c3_droop_rate` | 401.7 | V/s | C3 droop rate when D7 is reverse biased |
+| `c3_droop_rate` | 401.6 | V/s | C3 droop rate when D7 is reverse biased |
 | `c3_hold_0p5v` | 1.245 | ms | Time C3 holds VL within 0.5 V |
-| `vbat_ripple_pwm` | 0.4306 | V | VBAT step between PWM phases |
-| `vl_start_dip` | 4.393 | V | VL during a two-motor start (dip longer than C3 hold-up) |
-| `i_total_budget` | 0.3031 | A | Total average battery current (budget) |
-| `p_total` | 1.952 | W | Average power drawn from the cells |
-| `p_motors_share` | 70.53 | % | Share of current used by the motors |
-| `runtime_h` | 4.95 | h | Estimated run time (1.5 Ah effective at this drain) |
-| `runtime_h_nominal` | 6.6 | h | Run time with the nominal 2000 mAh label capacity |
-| `lm358_drop_check` | 1.78 | V | LM358 VOH drop implied by M03/M13 (VL 6.18 V, VOH 4.4 V) |
+| `vbat_ripple_pwm` | 0.4529 | V | VBAT step between PWM phases |
+| `vl_start_dip` | 4.375 | V | VL during a two-motor start (dip longer than C3 hold-up) |
+| `i_total_budget` | 0.3169 | A | Total average battery current (budget) |
+| `p_total` | 2.041 | W | Average power drawn from the cells |
+| `p_motors_share` | 67.19 | % | Share of current used by the motors |
+| `runtime_h` | 4.734 | h | Estimated run time (1.5 Ah effective at this drain) |
+| `runtime_h_nominal` | 6.312 | h | Run time with the nominal 2000 mAh label capacity |
+| `lm358_drop_check` | 1.1 | V | LM358 VOH drop implied by M04/M13 (VL 5.5 V with sensors running, VOH 4.4 V) |
 | `pwm_voh_meas_drop` | 1.84 | V | 555 pin-3 drop implied by M17 (4.6 V high, assuming VBAT ≈ open-circuit 6.44 V) |
-| `rbat_for_5p3_avg` | 5.104 | ohm | Rbat that gives an average 5.3 V at nominal duty (hand model) |
-| `rbat_for_5p3_stall` | 0.8111 | ohm | Rbat that gives 5.3 V with both motors stalled (start-up) |
+| `rbat_for_5p3_avg` | 4.783 | ohm | Rbat that gives an average 5.3 V at nominal duty (hand model) |
+| `rbat_for_5p3_stall` | 0.7973 | ohm | Rbat that gives 5.3 V with both motors stalled (start-up) |
 
 ## Inputs not yet in `design/parameters.py`
 

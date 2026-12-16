@@ -545,7 +545,7 @@ def notes(L, X, Y):
     sh.text("TRUTH TABLE (each side)", X, ty, size=1.5, bold=True)
     cols = [0, 22.86, 48.26, 78.74, 116.84, 147.32]
     hdr = ["Sensor over", "SENS vs VREF", "U2 output", "Q3 / Q5  (Q4 / Q6)", "Motor"]
-    rows = [["WHITE board", "above", "HIGH (≈ VL − 1.8 V)", "on, gated by PWM", "ON"],
+    rows = [["WHITE board", "above", "HIGH (≈ VL − 1.1 V)", "on, gated by PWM", "ON"],
             ["black TAPE", "below", "LOW (≈ 0.05 V)", "off", "OFF"]]
     top = ty + 1.27
     rh = 3.81

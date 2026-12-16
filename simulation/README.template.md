@@ -48,7 +48,7 @@ Hand calculations agree with simulation within a few percent; see [calc vs sim](
 |---|---|---|
 | Battery EMF (fresh) | 6.44 V | measured |
 | Pack internal resistance | 1 Ω fresh → 3 Ω weak | estimate (fitted value to the 5.3 V reading: {{ f(R.cal_rbat, 1) }} Ω, see below) |
-| LM358 output high | VL − 1.78 V | calibrated to the measured 4.4 V at VL = 6.18 V |
+| LM358 output high | VL − 1.1 V | calibrated: 4.4 V measured with VL = 5.5 V, sensors running (pessimistic bracket VL − 1.78 V) |
 | LM358 output low | 0.05 V | measured |
 | TCRT5000 surface CTR, white / tape | 0.02 / 0.001 | **estimates**; the robot works, so the true values lie on the right side of the limits above |
 | Motor model (7 Ω, 2 mH, 80 ms) | – | estimate |

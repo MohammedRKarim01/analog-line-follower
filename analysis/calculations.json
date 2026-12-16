@@ -20,147 +20,147 @@
   "desc": "Duty cycle, ideal diodes"
  },
  "pwm_th": {
-  "value": 4.728487969577634,
+  "value": 4.717852737050403,
   "unit": "ms",
   "desc": "High time with diode drops and load-dependent VCC"
  },
  "pwm_tl": {
-  "value": 3.1009969238348862,
+  "value": 3.083399598909598,
   "unit": "ms",
   "desc": "Low time with diode drops and load-dependent VCC"
  },
  "pwm_freq": {
-  "value": 127.722323194131,
+  "value": 128.184547420737,
   "unit": "Hz",
   "desc": "PWM frequency with diode drops"
  },
  "pwm_duty": {
-  "value": 60.39334686699548,
+  "value": 60.47558178964911,
   "unit": "%",
   "desc": "PWM duty with diode drops"
  },
  "vbat_on": {
-  "value": 5.966264938809445,
+  "value": 5.943931883296676,
   "unit": "V",
   "desc": "VBAT while the motors conduct (555 high)"
  },
  "vbat_off": {
-  "value": 6.396830133494515,
+  "value": 6.396837049332721,
   "unit": "V",
   "desc": "VBAT while the 555 output is low"
  },
  "vbat_avg": {
-  "value": 6.1367974019798055,
+  "value": 6.122940015217046,
   "unit": "V",
   "desc": "VBAT, time average (what a DC meter shows)"
  },
  "vl": {
-  "value": 5.436797401979805,
+  "value": 5.422940015217046,
   "unit": "V",
   "desc": "Logic rail VL (follows VBAT \u2212 V_F(D7))"
  },
  "vm_on": {
-  "value": 5.266264938809445,
+  "value": 5.243931883296676,
   "unit": "V",
   "desc": "Motor rail VM during the on-phase"
  },
  "motor_emf": {
-  "value": 3.927545780242292,
+  "value": 3.9118429597077378,
   "unit": "V",
   "desc": "Motor back-EMF (speed) at nominal duty"
  },
  "motor_i_on": {
-  "value": 0.1769598797953076,
+  "value": 0.17601270336984834,
   "unit": "A",
   "desc": "Motor current during the on-phase"
  },
  "motor_i_avg": {
-  "value": 0.10687199402019837,
+  "value": 0.10644470638660511,
   "unit": "A",
   "desc": "Motor current, average (per motor)"
  },
  "speed_rel_100": {
-  "value": 90.5034835372027,
+  "value": 90.5330010207949,
   "unit": "%",
   "desc": "Speed at nominal duty relative to 100 % duty"
  },
  "ibat_on": {
-  "value": 0.4737351231239198,
+  "value": 0.49606818191710583,
   "unit": "A",
   "desc": "Battery current, on-phase (both motors)"
  },
  "ibat_avg": {
-  "value": 0.3032026421107736,
+  "value": 0.31706003047086423,
   "unit": "A",
   "desc": "Battery current, average (both motors running)"
  },
  "i_logic": {
-  "value": 0.04016988338888088,
+  "value": 0.040162966479015245,
   "unit": "A",
   "desc": "Logic-rail current (LEDs, phototransistors, LM358, Q3 bases, VREF divider)"
  },
  "i_led": {
-  "value": 0.019258170008999115,
+  "value": 0.01919518188735021,
   "unit": "A",
   "desc": "IR LED current at the running VL"
  },
  "i_pt_sat": {
-  "value": 0.00026183987009899024,
+  "value": 0.0002611470007608523,
   "unit": "A",
   "desc": "Photocurrent that saturates the 20 k load"
  },
  "ctr_sat": {
-  "value": 0.013596300685716014,
+  "value": 0.013604820329050929,
   "unit": "A/A",
   "desc": "Surface CTR that saturates the sensor"
  },
  "vsens_white": {
-  "value": 5.236797401979805,
+  "value": 5.222940015217046,
   "unit": "V",
   "desc": "Sensor over white (estimated CTR 0.02 \u2192 saturated)"
  },
  "vsens_tape_open": {
-  "value": 0.3851634001799823,
+  "value": 0.3839036377470042,
   "unit": "V",
   "desc": "Sensor over tape, unloaded (estimated CTR 0.001)"
  },
  "ic_test_scaled": {
-  "value": 0.0019258170008999115,
+  "value": 0.0019195181887350212,
   "unit": "A",
   "desc": "Datasheet IC (1 mA at 10 mA, 12 mm mirror) scaled to I_LED - a mirror, not paper"
  },
  "rv1_low": {
-  "value": 28900.544489449418,
+  "value": 28979.505494912988,
   "unit": "ohm",
   "desc": "RV1 wiper-to-pin-3 resistance for VREF = 1.50 V"
  },
  "vref_ratio": {
-  "value": 0.2758977186557984,
+  "value": 0.2766027276331517,
   "unit": "",
   "desc": "VREF / VL (ratiometric: tracks the battery)"
  },
  "vref_min": {
-  "value": 0.09708566789249654,
+  "value": 0.09683821455744725,
   "unit": "V",
   "desc": "VREF range, minimum"
  },
  "vref_max": {
-  "value": 4.951369062517323,
+  "value": 4.93874894242981,
   "unit": "V",
   "desc": "VREF range, maximum"
  },
  "vref_rth": {
-  "value": 22375.154759588324,
+  "value": 22410.489774293845,
   "unit": "ohm",
   "desc": "Thevenin resistance at the wiper"
  },
  "c9_fc": {
-  "value": 71.13020884188226,
+  "value": 71.01805658636495,
   "unit": "Hz",
   "desc": "C9 filter corner"
  },
  "c9_atten_pwm": {
-  "value": 0.4865488346066169,
+  "value": 0.4846227407273988,
   "unit": "",
   "desc": "C9 attenuation of VL ripple at the PWM frequency"
  },
@@ -180,7 +180,7 @@
   "desc": "Source resistance R_E + R_5"
  },
  "voh": {
-  "value": 3.656797401979805,
+  "value": 4.322940015217046,
   "unit": "V",
   "desc": "LM358 output high"
  },
@@ -190,12 +190,12 @@
   "desc": "Rising trip (tape \u2192 white), unloaded sensor voltage"
  },
  "v_fall": {
-  "value": 1.1764803897030292,
+  "value": 1.0765589977174428,
   "unit": "V",
   "desc": "Falling trip (white \u2192 tape), unloaded sensor voltage"
  },
  "v_hyst": {
-  "value": 0.5410196102969707,
+  "value": 0.640941002282557,
   "unit": "V",
   "desc": "Hysteresis width"
  },
@@ -205,142 +205,142 @@
   "desc": "Rising trip as read on the sensor node (row 15/25)"
  },
  "v_fall_node": {
-  "value": 1.3921601299010098,
+  "value": 1.3588529992391476,
   "unit": "V",
   "desc": "Falling trip as read on the sensor node"
  },
  "ctr_white_min": {
-  "value": 0.0044591464277172555,
+  "value": 0.00447377891514497,
   "unit": "A/A",
   "desc": "Minimum surface CTR that reads white"
  },
  "ctr_tape_max": {
-  "value": 0.0030544968425174194,
+  "value": 0.0028042427626770875,
   "unit": "A/A",
   "desc": "Maximum surface CTR that still reads tape"
  },
  "margin_white_ctr": {
-  "value": 4.485163320873157,
+  "value": 4.47049359821839,
   "unit": "x",
   "desc": "White margin: assumed CTR / CTR_white_min"
  },
  "margin_tape_ctr": {
-  "value": 3.0544968425174193,
+  "value": 2.8042427626770876,
   "unit": "x",
   "desc": "Tape margin: CTR_tape_max / assumed CTR"
  },
  "margin_white_v": {
-  "value": 3.5192974019798053,
+  "value": 3.505440015217046,
   "unit": "V",
   "desc": "White margin in volts (saturated sensor \u2212 V_rise)"
  },
  "margin_tape_v": {
-  "value": 0.7913169895230469,
+  "value": 0.6926553599704386,
   "unit": "V",
   "desc": "Tape margin in volts (V_fall \u2212 tape reading)"
  },
  "lm358_vin_white": {
-  "value": 5.16155930674171,
+  "value": 5.180082872359904,
   "unit": "V",
   "desc": "LM358 + input over white (output high)"
  },
  "lm358_cm_max": {
-  "value": 3.9367974019798053,
+  "value": 3.922940015217046,
   "unit": "V",
   "desc": "LM358 common-mode limit"
  },
  "lm358_cm_excess": {
-  "value": 1.2247619047619045,
+  "value": 1.257142857142858,
   "unit": "V",
   "desc": "Amount the + input exceeds the common-mode range over white"
  },
  "ve3": {
-  "value": 2.766137003610592,
+  "value": 3.3719952174598475,
   "unit": "V",
   "desc": "Q3 emitter voltage (\u03b2 = 200)"
  },
  "q5_ib": {
-  "value": 0.03651422943391396,
+  "value": 0.04863139371089908,
   "unit": "A",
   "desc": "TIP31C base current (\u03b23 = 200)"
  },
  "q5_ib_min_beta": {
-  "value": 0.03154911489304905,
+  "value": 0.04209637293597202,
   "unit": "A",
   "desc": "TIP31C base current with PN2222A at \u03b2_min = 75"
  },
  "q3_ib": {
-  "value": 0.0001906603983692131,
+  "value": 0.00025094479775719875,
   "unit": "A",
   "desc": "LM358 output current into Q3 base"
  },
  "vbat_start_dip": {
-  "value": 5.0934769394740975,
+  "value": 5.074633397084238,
   "unit": "V",
   "desc": "VBAT with both motors stalled (start-up)"
  },
  "motor_i_start": {
-  "value": 0.6133538484962997,
+  "value": 0.6106619138691769,
   "unit": "A",
   "desc": "Motor start (stall) current per motor, incl. battery sag"
  },
  "beta_forced_run": {
-  "value": 4.846326556488947,
+  "value": 3.619322621436635,
   "unit": "",
   "desc": "TIP31C forced \u03b2 while running"
  },
  "beta_forced_start": {
-  "value": 16.797666498929985,
+  "value": 12.556948655417987,
   "unit": "",
   "desc": "TIP31C forced \u03b2 at start-up"
  },
  "q3_vce": {
-  "value": 1.500127935198853,
+  "value": 0.8719366658368282,
   "unit": "V",
   "desc": "Q3 VCE in the on-phase (555 high = VBAT \u2212 1.7 V)"
  },
  "q3_p_on": {
-  "value": 0.05748901293568948,
+  "value": 0.04398040202336732,
   "unit": "W",
   "desc": "Q3 dissipation, on-phase"
  },
  "q3_p_avg": {
-  "value": 0.03471953899266285,
+  "value": 0.026597403997057994,
   "unit": "W",
   "desc": "Q3 dissipation, average"
  },
  "q5_p_avg": {
-  "value": 0.029431539854178925,
+  "value": 0.03564307117587941,
   "unit": "W",
   "desc": "TIP31C dissipation, average"
  },
  "r13_p_on": {
-  "value": 0.036715810166057766,
+  "value": 0.06360459876890343,
   "unit": "W",
   "desc": "Dissipation in each 100 \u03a9 base resistor, on-phase"
  },
  "i555_out": {
-  "value": 0.07664548014442367,
+  "value": 0.1008798086983939,
   "unit": "A",
   "desc": "555 output current (both Q3 collectors)"
  },
  "lm358_i_offphase": {
-  "value": 0.002856797401979805,
+  "value": 0.003522940015217046,
   "unit": "A",
   "desc": "LM358 output current while the 555 is low"
  },
  "flyback_clamp": {
-  "value": 5.966264938809445,
+  "value": 5.943931883296676,
   "unit": "V",
   "desc": "Collector clamp at turn-off"
  },
  "flyback_energy": {
-  "value": 3.131479905716972e-05,
+  "value": 3.098047174756222e-05,
   "unit": "J",
   "desc": "Inductive energy per turn-off"
  },
  "flyback_p_d5": {
-  "value": 0.0039995988859391,
+  "value": 0.003971217749842193,
   "unit": "W",
   "desc": "Average power into D5 from flyback"
  },
@@ -350,12 +350,12 @@
   "desc": "Electrical time constant"
  },
  "t_pwm": {
-  "value": 7.829484893412519,
+  "value": 7.80125233596,
   "unit": "ms",
   "desc": "PWM period"
  },
  "t_off": {
-  "value": 3.1009969238348862,
+  "value": 3.083399598909598,
   "unit": "ms",
   "desc": "PWM off-time"
  },
@@ -370,54 +370,54 @@
   "desc": "Mechanical time constant while coasting"
  },
  "c3_droop_rate": {
-  "value": 401.6988338888088,
+  "value": 401.62966479015245,
   "unit": "V/s",
   "desc": "C3 droop rate when D7 is reverse biased"
  },
  "c3_hold_0p5v": {
-  "value": 1.244713595903545,
+  "value": 1.2449279618357998,
   "unit": "ms",
   "desc": "Time C3 holds VL within 0.5 V"
  },
  "vbat_ripple_pwm": {
-  "value": 0.4305652397350389,
+  "value": 0.4529052154380906,
   "unit": "V",
   "desc": "VBAT step between PWM phases"
  },
  "vl_start_dip": {
-  "value": 4.393476939474097,
+  "value": 4.374633397084238,
   "unit": "V",
   "desc": "VL during a two-motor start (dip longer than C3 hold-up)"
  },
  "i_total_budget": {
-  "value": 0.30305161370548533,
+  "value": 0.31686166152817885,
   "unit": "A",
   "desc": "Total average battery current (budget)"
  },
  "p_total": {
-  "value": 1.9516523922633258,
+  "value": 2.0405891002414718,
   "unit": "W",
   "desc": "Average power drawn from the cells"
  },
  "p_motors_share": {
-  "value": 70.53055597589379,
+  "value": 67.18686373936019,
   "unit": "%",
   "desc": "Share of current used by the motors"
  },
  "runtime_h": {
-  "value": 4.949651914600082,
+  "value": 4.733927079614848,
   "unit": "h",
   "desc": "Estimated run time (1.5 Ah effective at this drain)"
  },
  "runtime_h_nominal": {
-  "value": 6.5995358861334426,
+  "value": 6.3119027728197965,
   "unit": "h",
   "desc": "Run time with the nominal 2000 mAh label capacity"
  },
  "lm358_drop_check": {
-  "value": 1.7799999999999994,
+  "value": 1.0999999999999996,
   "unit": "V",
-  "desc": "LM358 VOH drop implied by M03/M13 (VL 6.18 V, VOH 4.4 V)"
+  "desc": "LM358 VOH drop implied by M04/M13 (VL 5.5 V with sensors running, VOH 4.4 V)"
  },
  "pwm_voh_meas_drop": {
   "value": 1.8400000000000007,
@@ -425,12 +425,12 @@
   "desc": "555 pin-3 drop implied by M17 (4.6 V high, assuming VBAT \u2248 open-circuit 6.44 V)"
  },
  "rbat_for_5p3_avg": {
-  "value": 5.103830471194923,
+  "value": 4.783189237555556,
   "unit": "ohm",
   "desc": "Rbat that gives an average 5.3 V at nominal duty (hand model)"
  },
  "rbat_for_5p3_stall": {
-  "value": 0.8110821430271973,
+  "value": 0.7973382549962846,
   "unit": "ohm",
   "desc": "Rbat that gives 5.3 V with both motors stalled (start-up)"
  },

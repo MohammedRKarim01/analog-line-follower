@@ -203,7 +203,7 @@ def crossings(t, y, level, direction=+1):
 
 def transitions(run, out_key, t_from):
     """Schmitt-style count of comparator output transitions after t_from.
-    The expected high level follows VL (VOH = VL - 1.78 V), so the thresholds do too."""
+    The expected high level follows VL (VOH = VL - 1.1 V), so the thresholds do too."""
     mk = run.t >= t_from
     t, y, vl = run.t[mk], run[out_key][mk], run["vl"][mk]
     voh = np.maximum(vl - v("lm358_voh_drop"), 0.3)
@@ -854,6 +854,8 @@ def g_eval(o):
         fails.append("wrong comparator transitions (L %d, R %d)" % (o["nL"], o["nR"]))
     if o["vl_min"] < v("lm358_vcc_min"):
         fails.append("VL < %.1f V" % v("lm358_vcc_min"))
+    if o["vbat_avg"] < v("ne555_vcc_min"):
+        fails.append("NE555 below its rated %.1f V supply (VBAT %.2f V)" % (v("ne555_vcc_min"), o["vbat_avg"]))
     if o["tip31_vce"] > VCE_SAT_LIMIT:
         fails.append("TIP31C out of saturation (VCE %.2f V)" % o["tip31_vce"])
     if o["ctr_white_min"] > EST_WHITE:
@@ -1379,7 +1381,7 @@ def calc_vs_sim(calc, ops, hyst, Couts, onom, ref, F, cal, Drows):
         ("Sensor node over tape (output low)", "V", vs_tape_node_calc, of["vsens_tape"], None,
          "Estimated tape CTR 0.001; not yet measured (todo T02)."),
         ("Comparator output high", "V", c["voh"], of["cmp_high"], 4.4,
-         "Measured 4.4 V at VL = 6.18 V (light load, 12-12); VOH = VL - 1.78 V reproduces it by construction."),
+         "Measured 4.4 V with VL = 5.5 V (M04, sensors running, 12-12); VOH = VL - 1.1 V reproduces it by construction (input, not an independent check)."),
         ("Comparator output low", "V", v("lm358_vol"), of["cmp_low"], 0.05, ""),
         ("Rising trip (unloaded sensor V)", "V", c["v_rise"], hyst["rise"], None, ""),
         ("Falling trip (unloaded sensor V)", "V", c["v_fall"], hyst["fall"], None, ""),

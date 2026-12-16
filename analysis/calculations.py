@@ -381,7 +381,7 @@ RS = RE + RIN
 voh = VL - VOH_DROP
 vref = v("vref_set")
 res("rs", RS, "ohm", "Source resistance R_E + R_5", fmt="%.0f")
-res("voh", voh, "V", "LM358 output high", "V_{OH} = V_L - 1.78", "%s - 1.78" % f(VL))
+res("voh", voh, "V", "LM358 output high", "V_{OH} = V_L - %.2f" % v("lm358_voh_drop"), "%s - %.2f" % (f(VL), v("lm358_voh_drop")))
 vr = res("v_rise", vref * (1 + RS / RH) - VOL * RS / RH, "V",
          "Rising trip (tape → white), unloaded sensor voltage",
          "V_{rise} = V_{REF}\\left(1+\\frac{R_s}{R_h}\\right) - V_{OL}\\frac{R_s}{R_h}",
@@ -425,10 +425,12 @@ res("lm358_cm_max", cm, "V", "LM358 common-mode limit", "V_{CM,max} = V_L - 1.5"
 res("lm358_cm_excess", vin_w - cm, "V", "Amount the + input exceeds the common-mode range over white")
 md("**Flag:** over white the + input sits %.2f V above the LM358's specified common-mode "
    "range. The inverting input (VREF ≈ 1.5 V) stays inside it, the input stage is not damaged "
-   "(inputs tolerate up to 32 V) and in practice the output stays in the correct (high) state — "
-   "consistent with the robot's behaviour — but this is outside the guaranteed region. A fix "
-   "that costs one resistor: a divider (e.g. 20 k + 20 k for $R_E$ with the tap to $R_5$) or a "
-   "clamp diode to keep $V_+ < V_L-1.5$ V." % (vin_w - cm))
+   "(inputs tolerate up to 32 V). TI's LM358 datasheet (Input Common-Mode Range) states that the "
+   "output phase is correct as long as at least one input is within the valid range, and TI "
+   "application note SLOA277 confirms that in comparator use the other input may sit above it; "
+   "VREF always does, so the output correctly goes high. The behavioural SPICE model does not "
+   "model the common-mode limit. Lowering $R_E$ to 10 k would bring the white level back inside "
+   "the range with margin." % (vin_w - cm))
 md("")
 
 # ===========================================================================
@@ -573,8 +575,10 @@ res("runtime_h_nominal", L("bat_capacity") / tot, "h", "Run time with the nomina
 # 10. Measured-data cross checks
 # ===========================================================================
 section("10. Cross-checks against bench data")
-res("lm358_drop_check", 6.18 - 4.4, "V", "LM358 VOH drop implied by M03/M13 (VL 6.18 V, VOH 4.4 V)",
-    "V_L - V_{OH}", "6.18 - 4.4")
+res("lm358_drop_check", 5.5 - 4.4, "V", "LM358 VOH drop implied by M04/M13 (VL 5.5 V with sensors running, VOH 4.4 V)",
+    "V_L - V_{OH}", "5.5 - 4.4")
+md("Pairing M13 with the light-load VL of M03 (6.18 V, before the sensors were connected) would give 1.78 V; "
+   "that is kept as the pessimistic bracket in design/parameters.py. Measuring VOH and VL at the same moment (todo T07) settles it.")
 res("pwm_voh_meas_drop", EMF - v("pwm_pin3_swing_meas"), "V",
     "555 pin-3 drop implied by M17 (4.6 V high, assuming VBAT ≈ open-circuit 6.44 V)",
     "V_{BAT} - V_{OH,555}", "%s - %s" % (f(EMF), f(v("pwm_pin3_swing_meas"))))

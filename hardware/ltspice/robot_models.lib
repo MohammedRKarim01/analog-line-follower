@@ -14,11 +14,11 @@
 * ---------------------------------------------------------------------------
 * LM358 half, behavioural comparator.  Pin order matches LTspice "opamp2":
 *   inp inm vcc vee out
-* Output high = VCC - 1.78 V (fitted to 4.4 V measured at VL = 6.18 V),
+* Output high = VCC - 1.1 V (4.4 V measured with VL = 5.5 V, both sensors running),
 * output low = 0.05 V (measured), ~5 us edge, 50 ohm output, 0.5 mA quiescent.
 * ---------------------------------------------------------------------------
 .subckt LM358_BEH inp inm vcc vee out
-Bo  oi vee V = 0.05 + max(0, V(vcc,vee) - 1.78 - 0.05) * 0.5 * (1 + tanh(500 * (V(inp) - V(inm))))
+Bo  oi vee V = 0.05 + max(0, V(vcc,vee) - 1.1 - 0.05) * 0.5 * (1 + tanh(500 * (V(inp) - V(inm))))
 Rd  oi od 1k
 Cd  od vee 5n
 Eb  ob vee od vee 1

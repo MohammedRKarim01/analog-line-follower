@@ -48,10 +48,12 @@ p("r10", 2e3, "ohm", "design", "")
 p("vref_set", 1.5, "V", "design", "Set point (row 5) per build notes, 2026-12-14; not re-measured after the TCRT5000 swap")
 p("r_in", 10e3, "ohm", "design", "R5, R6")
 p("r_hys", 200e3, "ohm", "design", "R7+R22, R8+R25")
-p("lm358_voh_drop", 1.78, "V", "calibrated", "VOH = VL - 1.78 V reproduces measured 4.4 V at VL = 6.18 V")
+p("lm358_voh_drop", 1.1, "V", "calibrated", "VOH = VL - 1.1 V: comparator high 4.4 V (M13) with VL 5.5 V (M04), both taken with the sensors running on 2026-12-12; pairing with the light-load 6.18 V (M03) would give 1.78 V, kept as the pessimistic bracket")
+p("lm358_voh_drop_pess", 1.78, "V", "calibrated", "Pessimistic bracket: 4.4 V (M13) paired with VL 6.18 V (M03)")
 p("lm358_vol", 0.05, "V", "measured", "0.045 to 0.055 V measured 2026-12-12")
 p("lm358_cm_headroom", 1.5, "V", "datasheet", "Input common-mode range to V+ - 1.5 V (25 C)")
 p("lm358_vcc_min", 3.0, "V", "datasheet", "")
+p("ne555_vcc_min", 4.5, "V", "datasheet", "Bipolar NE555 rated supply 4.5-16 V")
 
 # --- Motor driver ---------------------------------------------------------
 p("r_b3", 1e3, "ohm", "design", "R11, R12")

@@ -199,7 +199,7 @@ def robot_deck(title, emf, rbat, rx, rv1, surf_L, surf_R, analysis, control,
           "RLK_L_SIM MOT_L 0 %s" % eng(R_LEAK_SIM),
           "RLK_R_SIM MOT_R 0 %s" % eng(R_LEAK_SIM),
           "",
-          ".options method=gear reltol=1e-3 abstol=1e-10 vntol=1e-5 itl4=50",
+          ".options method=gear reltol=1e-4 abstol=1e-11 vntol=1e-6 itl4=100",
           analysis,
           ".control",
           "set wr_singlescale", "set wr_vecnames", "option numdgt=7"]
