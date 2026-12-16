@@ -19,4 +19,4 @@ M17,2026-12-14,555 pin 3 output swing,-,0 to 4.6,V,"pin 3 test before connecting
 M18,2026-12-14,VBAT under load,-,5.3,V,"fresh AA cells, motors running",-,Crenova MS8233D,bench log
 M19,2026-12-15,555 high time in LTspice (Rx = 5k),-,0.4106,ms,"LTspice cursor reading, whole-robot schematic",-,LTspice,student simulation
 M20,2026-12-16,Sensor height above floor,-,3,mm,approximate,TCRT5000,ruler / estimate,build log
-M21,2026-12-16,Track test,-,PASS,-,"replica track: S-bend + two sharp curves, ~1.5 m, completed end to end without losing the line (video media/video/track_run.mp4)",TCRT5000,video,demo video
+M21,2026-12-16,Track test,-,PASS,-,"replica track (not the official course): S-bend and two sharp curves, completed end to end without losing the line (video media/video/track_run.mp4)",TCRT5000,video,demo video
