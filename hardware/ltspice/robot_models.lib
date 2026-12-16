@@ -1,0 +1,78 @@
+* robot_models.lib - shared SPICE models for the analog line-following robot (Rev C)
+* Runs unchanged in ngspice (42+) and LTspice XVII / 24.
+* Only functions common to both simulators are used: u(), tanh(), min(), max().
+* Values and their sources are listed in design/parameters.py.
+*
+* Discrete semiconductors (generic models)
+.model D1N4007 D(IS=7.03n RS=0.034 N=1.81 CJO=10p BV=1000 IBV=5u)
+.model D1N4148 D(IS=2.52n RS=0.568 N=1.752 CJO=4p BV=100 IBV=100u)
+.model IRLED   D(IS=1.4p N=2 RS=1)
+.model PN2222  NPN(IS=14.3f BF=200 VAF=74 IKF=0.28 RB=10 RC=1 ISE=14f NE=1.3 CJE=22p CJC=7p TF=0.4n TR=46n)
+.model TIP31C  NPN(IS=1p BF=60 VAF=100 IKF=1.5 RB=1.5 RC=0.15 RE=0.05 BR=4 CJE=150p CJC=60p TF=10n TR=1u)
+.model SW555   SW(RON=10 ROFF=10Meg VT=0.5 VH=0.05)
+
+* ---------------------------------------------------------------------------
+* LM358 half, behavioural comparator.  Pin order matches LTspice "opamp2":
+*   inp inm vcc vee out
+* Output high = VCC - 1.78 V (fitted to 4.4 V measured at VL = 6.18 V),
+* output low = 0.05 V (measured), ~5 us edge, 50 ohm output, 0.5 mA quiescent.
+* ---------------------------------------------------------------------------
+.subckt LM358_BEH inp inm vcc vee out
+Bo  oi vee V = 0.05 + max(0, V(vcc,vee) - 1.78 - 0.05) * 0.5 * (1 + tanh(500 * (V(inp) - V(inm))))
+Rd  oi od 1k
+Cd  od vee 5n
+Eb  ob vee od vee 1
+Ro  ob out 50
+Bq  vcc vee I = max(0, (V(ob) - V(out)) / 50) + 0.5m
+Rinp inp vee 100Meg
+Rinm inm vee 100Meg
+.ends LM358_BEH
+
+* ---------------------------------------------------------------------------
+* NE555 (bipolar), behavioural.  Pins in DIP order:
+*   gnd trig out reset ctrl thr dis vcc
+* Comparators at VCC/3 and 2VCC/3, SR latch, open-collector discharge,
+* output high = VCC - 1.7 V, low = 0.1 V, 3 ohm output.  RESET and CTRL are
+* modelled as tied high / open (as built).
+* ---------------------------------------------------------------------------
+.subckt NE555_BEH gnd trig out reset ctrl thr dis vcc
+Bst stx gnd V = (1 - u(V(thr,gnd) - 2*V(vcc,gnd)/3)) * max(u(V(vcc,gnd)/3 - V(trig,gnd)), u(V(st,gnd) - 0.5))
+Rst stx st 1
+Cst st gnd 1n
+Bnst nst gnd V = 1 - V(st,gnd)
+Sdis dis gnd nst gnd SW555
+Bo  oo gnd V = 0.1 + u(V(st,gnd) - 0.5) * max(0, V(vcc,gnd) - 1.7 - 0.1)
+Ro  oo out 3
+Bq  vcc gnd I = 3m + 0.5 * max(0, (V(oo) - V(out)) / 3)
+Rct ctrl gnd 1Meg
+Rrs reset gnd 1Meg
+.ends NE555_BEH
+
+* ---------------------------------------------------------------------------
+* TCRT5000 reflective sensor, behavioural.  Pins: a k c e refl
+*   a, k : IR LED (real diode model, so LED current follows VL)
+*   c, e : phototransistor, I_C = CTR * I_LED, collapsing as VCE -> 0
+*   refl : control input; its voltage IS the surface CTR (A/A), e.g. 0.02
+*          over white board, 0.001 over black tape.  Drive it with a PWL
+*          source to move the sensor across the line.
+* ---------------------------------------------------------------------------
+.subckt TCRT5000_BEH a k c e refl
+Vs  a ad 0
+D1  ad k IRLED
+Bpt c e I = max(0, I(Vs)) * max(0, V(refl)) * min(1, max(0, V(c,e) / 0.2))
+Rl  c e 100Meg
+Rr  refl 0 1Meg
+.ends TCRT5000_BEH
+
+* ---------------------------------------------------------------------------
+* TT gear motor, electrical twin.  Pins: p n spd
+*   winding 7 ohm + 2 mH; rotor = 13.6 mF || 36.75 ohm (back-EMF on the cap).
+*   spd = back-EMF (V) relative to ground, proportional to wheel speed.
+* ---------------------------------------------------------------------------
+.subckt TT_MOTOR p n spd
+Lw  p x 2m
+Rw  x y 7
+Cm  y n 13.6m
+Rm  y n 36.75
+Es  spd 0 y n 1
+.ends TT_MOTOR
