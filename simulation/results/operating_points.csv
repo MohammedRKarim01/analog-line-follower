@@ -1,0 +1,34 @@
+quantity,unit,fresh,half,weak,calibrated
+battery EMF,V,6.440,5.600,4.800,6.440
+battery Rbat,ohm,1.000,1.500,2.500,4.856
+"Battery terminal voltage, average, both motors running",V,6.159,5.2591,4.3571,5.3001
+"Logic rail VL, average",V,5.4365,4.559,3.7031,4.7934
+Motor rail VM (after D8) while the motors conduct (on-phase median),V,5.1541,4.2434,3.3331,4.1132
+"Threshold VREF, average",V,1.4993,1.2573,1.0212,1.3219
+"IR LED current, average",A,0.019137,0.01522,0.011415,0.016266
+"Sensor node over white, average",V,5.2939,4.4088,3.5407,4.6453
+"Sensor node over tape (comparator low), average",V,0.3731,0.30428,0.23838,0.35904
+"Comparator output high, average",V,3.5917,2.7338,1.897,2.9652
+Comparator output low,V,0.050077,0.050061,0.050045,0.050074
+TIP31C VCE while on (median of on-phase),V,0.069438,0.068267,0.097323,0.06355
+TIP31C base current while on (median of on-phase),A,0.033278,0.018411,0.0044133,0.02329
+"Motor current, average (one motor)",A,0.10667,0.088438,0.071696,0.089601
+"Battery current, average, both motors running",A,0.28103,0.22728,0.17716,0.23474
+Motor current during the on-phase (median),A,0.18314,0.14928,0.11784,0.13971
+"Motor terminal voltage, average",V,4.5448,3.746,2.9149,3.6969
+"Motor speed as back-EMF, average",V,3.7998,3.1283,2.4135,3.0714
+Battery current with both sensors on tape (motors off),A,0.047088,0.039193,0.031631,0.045483
+555 output high level,V,4.0905,3.2568,2.4167,3.1157
+PWM frequency,Hz,127.63,127.58,128.82,154.84
+PWM duty,%,59.725,60.113,60.854,62.103
+"VL ripple, peak-to-peak",V,0.37955,0.44855,0.55057,1.1471
+"VREF ripple, peak-to-peak",V,0.067301,0.077126,0.087269,0.12627
+VM time average (off-phase level depends on leakage - see README),V,5.5004,4.6052,3.7105,4.6377
+VBAT during the on-phase,V,5.9983,5.0756,4.152,4.9422
+"Q3 (PN2222A) dissipation, average",W,0.034287,0.019614,0.0064944,0.01861
+"Q5 (TIP31C) dissipation, average",W,0.022509,0.014362,0.0089725,0.016358
+"Min. surface CTR read as white (trip formula, simulated rails)",A/A,0.0044853,0.0047254,0.0051114,0.0046499
+"Max. surface CTR read as tape (trip formula, simulated rails)",A/A,0.0030719,0.0033806,0.0038807,0.0032835
+LM358 + input over white,V,5.2123,4.3286,3.4621,4.5649
+vbat_start_min,V,5.23,4.2768,3.2178,3.2473
+vl_start_min,V,4.5341,3.7311,3.3356,3.4852
