@@ -10,7 +10,7 @@
         (rev "C (as built)")
         (date "2026-12-16")
         (source "LineFollower.kicad_sch")
-        (comment (number "1") (value "Author: Red"))
+        (comment (number "1") (value "Author: Mohammed R Karim"))
         (comment (number "2") (value "TCRT5000 sensors ~3 mm above floor; sides are the robot's own (breadboard end forward)"))
         (comment (number "3") (value "Paired: R3+R21 = 20k, R7+R22 = 200k, R13||R23 = 50 ohm (same for right channel)"))
         (comment (number "4") (value "Generated from design/circuit.py by hardware/kicad/generate_kicad.py"))

@@ -4,7 +4,7 @@
 
 **A line follower built entirely from discrete analog parts: no microcontroller, no firmware. It is designed, simulated, verified and documented like a real hardware product.**
 
-<!-- After the first push, add the live CI badge: [![verify](https://github.com/<user>/<repo>/actions/workflows/verify.yml/badge.svg)](https://github.com/<user>/<repo>/actions/workflows/verify.yml) -->
+[![verify](https://github.com/MohammedRKarim01/analog-line-follower/actions/workflows/verify.yml/badge.svg)](https://github.com/MohammedRKarim01/analog-line-follower/actions/workflows/verify.yml)
 ![KiCad](https://img.shields.io/badge/KiCad-7-314cb0)
 ![ngspice](https://img.shields.io/badge/ngspice-42-orange)
 ![LTspice](https://img.shields.io/badge/LTspice-wired%20schematics-blue)
@@ -81,4 +81,4 @@ make pdf     # report PDF
 All analog; no microcontrollers, FPGAs or programmable parts; no premade modules (the TCRT5000 is used as a bare component); battery powered; original schematic drawn in a PCB tool (KiCad). Built on solderless breadboards.
 
 ---
-*Red · Computer Engineering, California State University, Long Beach · MIT License*
+*Mohammed R Karim · Computer Engineering, California State University, Long Beach · MIT License*

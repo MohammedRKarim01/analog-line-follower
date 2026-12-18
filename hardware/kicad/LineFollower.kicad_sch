@@ -6,7 +6,7 @@
     (date "2026-12-16")
     (rev "C (as built)")
     (company "CSULB - CECS 311")
-    (comment 1 "Author: Red")
+    (comment 1 "Author: Mohammed R Karim")
     (comment 2 "TCRT5000 sensors ~3 mm above floor; sides are the robot's own (breadboard end forward)")
     (comment 3 "Paired: R3+R21 = 20k, R7+R22 = 200k, R13||R23 = 50 ohm (same for right channel)")
     (comment 4 "Generated from design/circuit.py by hardware/kicad/generate_kicad.py")

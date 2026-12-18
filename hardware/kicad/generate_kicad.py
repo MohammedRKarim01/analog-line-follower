@@ -640,7 +640,7 @@ TITLE = dict(
     rev="C (as built)",
     company="CSULB - CECS 311",
     comments=[
-        "Author: Red",
+        "Author: Mohammed R Karim",
         "TCRT5000 sensors ~3 mm above floor; sides are the robot's own (breadboard end forward)",
         "Paired: R3+R21 = 20k, R7+R22 = 200k, R13||R23 = 50 ohm (same for right channel)",
         "Generated from design/circuit.py by hardware/kicad/generate_kicad.py",

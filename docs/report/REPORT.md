@@ -1,7 +1,7 @@
 ---
 title: "All-Analog Line-Following Robot"
 subtitle: "CECS 311 Final Project, California State University, Long Beach. Rev C (as built), technical report"
-author: "Red"
+author: "Mohammed R Karim"
 date: "December 16, 2026"
 ---
 
